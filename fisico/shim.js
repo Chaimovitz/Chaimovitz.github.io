@@ -4,6 +4,7 @@ var store=null;
 try{store=JSON.parse(localStorage.getItem(KEY));}catch(e){}
 if(!store||typeof store!=='object')store={};
 ['dias','testes','meus'].forEach(function(k){if(!store[k]||typeof store[k]!=='object')store[k]={};});
+try{var sd=window.__pfSeed;if(sd&&!localStorage.getItem('fisico8m:seeded')){['dias','testes','meus'].forEach(function(k){Object.keys(sd[k]||{}).forEach(function(id){if(!store[k][id])store[k][id]=sd[k][id];});});localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem('fisico8m:seeded','1');}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
 window.__pfStore={get:function(){return store;},replace:function(s){store={dias:s.dias||{},testes:s.testes||{},meus:s.meus||{}};persist();api._all();}};
 var draws={},calcs={},onData=[],cache={};
