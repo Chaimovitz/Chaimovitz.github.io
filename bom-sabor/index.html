@@ -4,252 +4,286 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bom Sabor · Comida caseira em Ubatuba</title>
-<meta name="description" content="Restaurante e marmitaria de comida caseira no Acaraú, Ubatuba. Pedido direto pelo WhatsApp.">
+<meta name="description" content="Restaurante e marmitaria de comida caseira com tempero mineiro no Acaraú, Ubatuba. Monte seu pedido e envie pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#24122b;--bg2:#2f1838;--bg3:#3b1f46;--tx:#fbf3e4;--tx2:#d9c7d9;--am:#f6c33b;--am2:#ffd866;--linha:rgb(251 243 228/.13);--tit:"Fraunces",Georgia,serif;--txt:"Figtree",system-ui,sans-serif}
+:root{--tijolo:#9b2c1f;--tijolo2:#7d2116;--mostarda:#f4b731;--verde:#1d3b2a;--verde2:#264b36;--papel:#ffffff;--tinta:#2a1712;--cinza:#6b5a52;--claro:#fff6e8;
+--tit:"Fraunces",Georgia,serif;--mao:"Caveat",cursive;--txt:"Figtree",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--tx);font:400 17px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--tijolo);color:var(--claro);font:400 17px/1.55 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
-.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
-.topo{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,calc((100% - 1120px)/2));transition:background .3s}
-.topo.solido{background:rgb(36 18 43/.92);backdrop-filter:blur(10px)}
-.marca{font:700 22px var(--tit);text-decoration:none;letter-spacing:-.01em}
-.marca span{color:var(--am)}
-.botao{display:inline-flex;align-items:center;gap:8px;background:var(--am);color:#24122b;font:700 15px var(--txt);padding:12px 20px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
-.botao:hover{background:var(--am2);transform:translateY(-1px)}
-.botao.linha{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--linha)}
-.abre{position:relative;min-height:100svh;display:flex;align-items:flex-end;padding:120px 0 64px}
-.abre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.abre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(36 18 43/.55),rgb(36 18 43/.2) 35%,rgb(36 18 43/.95))}
-.abre .wrap{position:relative;z-index:1}
-.rot{font:700 13px var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--am)}
-h1{font:700 clamp(44px,8vw,92px)/.98 var(--tit);letter-spacing:-.025em;margin:14px 0 18px;max-width:12ch}
-h1 em{font-style:normal;color:var(--am)}
-.sub{font-size:clamp(17px,2vw,20px);color:var(--tx2);max-width:46ch}
-.selos{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
-.selo{font-size:14px;padding:6px 12px;border-radius:999px;background:rgb(251 243 228/.1)}
-.acoes{display:flex;flex-wrap:wrap;gap:10px}
-.credito{position:absolute;right:12px;bottom:10px;z-index:1;font-size:11px;color:rgb(251 243 228/.6)}
-.sec{padding:96px 0}
-h2{font:700 clamp(34px,5vw,56px)/1.05 var(--tit);letter-spacing:-.02em;margin:10px 0 14px}
-.cab p:not(.rot){color:var(--tx2);max-width:56ch}
-.vitrine{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:240px;gap:12px;margin-top:40px}
-.vitrine figure{position:relative;border-radius:18px;overflow:hidden;background:var(--bg3)}
-.vitrine figure:first-child{grid-row:span 2}
-.vitrine img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.vitrine figure:hover img{transform:scale(1.04)}
-.vitrine figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgb(20 8 24/.88));font-size:12px;color:rgb(251 243 228/.75)}
-.vitrine figcaption b{display:block;font:700 18px var(--tit);color:var(--tx)}
-.cardapio{background:var(--bg2)}
-.card-grid{display:grid;grid-template-columns:1fr 340px;gap:40px;margin-top:36px;align-items:start}
-.itens{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:var(--bg3);box-shadow:inset 0 0 0 1px var(--linha)}
-.item h3{font:700 19px var(--tit)}
-.item p{font-size:14px;color:var(--tx2)}
-.preco{font:700 18px var(--txt);color:var(--am);white-space:nowrap}
-.mais{width:40px;height:40px;border-radius:50%;border:0;background:var(--am);color:#24122b;font:700 22px/1 var(--txt);cursor:pointer}
-.qtd{display:none;align-items:center;gap:8px}
-.item.tem .mais{display:none}.item.tem .qtd{display:flex}
-.qtd button{width:34px;height:34px;border-radius:50%;border:0;background:rgb(251 243 228/.12);color:var(--tx);font:700 18px var(--txt);cursor:pointer}
-.qtd span{min-width:18px;text-align:center;font-weight:700}
-.grupo{font:700 13px var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--am);margin:26px 0 4px}
-.grupo:first-child{margin-top:0}
-.pedido{position:sticky;top:90px;padding:24px;border-radius:20px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--linha)}
-.pedido h3{font:700 24px var(--tit);margin-bottom:4px}
-.pedido .vazio{color:var(--tx2);font-size:15px}
-.lista{margin:14px 0;display:grid;gap:6px;font-size:15px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+/* toalha xadrez */
+.xadrez{background-color:var(--tijolo);background-image:linear-gradient(90deg,rgb(255 255 255/.07) 50%,transparent 50%),linear-gradient(rgb(255 255 255/.07) 50%,transparent 50%);background-size:56px 56px}
+.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px max(16px,calc((100% - 1160px)/2));transition:background .3s,box-shadow .3s}
+.topo.solido{background:var(--tijolo2);box-shadow:0 6px 20px rgb(0 0 0/.25)}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo-marca{width:44px;height:44px;border-radius:50%;background:var(--mostarda);color:var(--tijolo2);display:grid;place-items:center;font:800 15px/1 var(--tit);transform:rotate(-8deg);box-shadow:0 3px 0 var(--tijolo2)}
+.marca b{font:800 22px var(--tit);letter-spacing:-.01em}
+.topo nav{display:flex;gap:24px;font-weight:600;font-size:15px}
+.topo nav a{text-decoration:none;opacity:.85}.topo nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--mostarda);color:var(--tinta);font:800 16px var(--txt);padding:14px 22px;border-radius:14px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 #b9831a;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #b9831a}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #b9831a}
+.btn.branco{background:var(--claro);box-shadow:0 4px 0 #d9c9b0}
+/* hero */
+.abre{min-height:100svh;padding:120px 0 80px;display:flex;align-items:center;position:relative;overflow:hidden}
+.abre .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hoje{display:inline-flex;align-items:center;gap:10px;background:var(--claro);color:var(--tinta);padding:8px 16px 8px 8px;border-radius:999px;font-weight:800;font-size:15px;box-shadow:0 4px 0 rgb(0 0 0/.18)}
+.hoje i{font-style:normal;background:var(--tijolo);color:#fff;padding:4px 10px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+h1{font:800 clamp(52px,8.4vw,108px)/.92 var(--tit);letter-spacing:-.035em;margin:22px 0 14px}
+h1 span{color:var(--mostarda);display:block}
+.mao{font:700 clamp(26px,3vw,34px)/1.1 var(--mao);color:var(--mostarda)}
+.sub{font-size:clamp(17px,1.8vw,20px);max-width:44ch;margin:18px 0 28px;opacity:.92}
+.acoes{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.nota-g{display:flex;align-items:center;gap:10px;margin-top:26px;font-weight:600}
+.nota-g b{font:800 30px var(--tit);color:var(--mostarda)}
+.polas{position:relative;height:min(620px,72vh)}
+.pola{position:absolute;background:#fff;padding:12px 12px 46px;box-shadow:0 18px 40px rgb(0 0 0/.35);border-radius:4px;color:var(--tinta)}
+.pola img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+.pola figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font:700 22px var(--mao)}
+.pola::before{content:"";position:absolute;top:-12px;left:50%;width:90px;height:26px;transform:translateX(-50%) rotate(-3deg);background:rgb(244 183 49/.75)}
+.p1{width:58%;height:66%;left:4%;top:2%;transform:rotate(-6deg)}
+.p2{width:50%;height:52%;right:0;top:20%;transform:rotate(5deg)}
+.p3{width:46%;height:44%;left:22%;bottom:0;transform:rotate(-2deg)}
+.credito{font-size:11px;opacity:.6;margin-top:10px}
+/* faixa */
+.faixa{background:var(--mostarda);color:var(--tinta);overflow:hidden;white-space:nowrap;border-block:3px solid var(--tinta)}
+.faixa div{display:inline-block;padding:14px 0;font:800 22px var(--tit);animation:rola 32s linear infinite}
+.faixa span{margin:0 18px}
+@keyframes rola{to{transform:translateX(-50%)}}
+/* cardapio */
+.cardapio{background:var(--verde);padding:100px 0}
+.cab{text-align:center;margin-bottom:42px}
+.cab h2{font:800 clamp(40px,6vw,72px)/1 var(--tit);letter-spacing:-.03em;margin-top:6px}
+.cab p{opacity:.85;margin-top:12px}
+.mesa{display:grid;grid-template-columns:1fr 360px;gap:32px;align-items:start}
+.menu{background:var(--papel);color:var(--tinta);border-radius:6px;padding:44px clamp(20px,4vw,56px);box-shadow:0 24px 60px rgb(0 0 0/.35);position:relative}
+.menu::before{content:"";position:absolute;inset:12px;border:2px solid var(--tijolo);border-radius:3px;pointer-events:none;opacity:.35}
+.menu h3{font:800 30px var(--tit);color:var(--tijolo);text-align:center;margin:30px 0 4px}
+.menu h3:first-child{margin-top:0}
+.menu .quando{text-align:center;font:700 22px var(--mao);color:var(--cinza);margin-bottom:12px}
+.it{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:14px 0;border-bottom:1px dashed #e3d6cc;align-items:center}
+.it .linha{display:flex;align-items:baseline;gap:8px}
+.it .linha b{font:600 20px var(--tit)}
+.it .linha i{flex:1;border-bottom:2px dotted #cbb9ad;transform:translateY(-5px)}
+.it .linha em{font-style:normal;font-weight:800;color:var(--tijolo)}
+.it p{grid-column:1;font-size:14px;color:var(--cinza)}
+.it .acao{grid-row:1/span 2;grid-column:2}
+.mais{width:44px;height:44px;border-radius:50%;border:0;background:var(--tijolo);color:#fff;font:800 24px/1 var(--txt);cursor:pointer;box-shadow:0 3px 0 var(--tijolo2)}
+.mais:active{transform:translateY(2px);box-shadow:none}
+.qtd{display:none;align-items:center;gap:6px;background:#f6ece6;border-radius:999px;padding:4px}
+.it.tem .mais{display:none}.it.tem .qtd{display:flex}
+.qtd button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:var(--tinta);font:800 18px var(--txt);cursor:pointer}
+.qtd span{min-width:20px;text-align:center;font-weight:800}
+.obs{text-align:center;font:700 20px var(--mao);color:var(--tijolo);margin-top:22px}
+/* comanda */
+.comanda{position:sticky;top:90px;background:var(--claro);color:var(--tinta);padding:26px 22px 30px;border-radius:6px 6px 0 0;box-shadow:0 20px 50px rgb(0 0 0/.35);
+--z:12px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/var(--z) 100%;padding-bottom:40px}
+.comanda h4{font:800 13px var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--tijolo)}
+.comanda .t{font:700 34px/1 var(--mao);margin:2px 0 12px}
+.vazio{color:var(--cinza);font-size:15px}
+.lista{display:grid;gap:6px;font-size:15px;margin:10px 0}
 .lista div{display:flex;justify-content:space-between;gap:10px}
-.total{display:flex;justify-content:space-between;font-weight:700;padding-top:10px;border-top:1px solid var(--linha);margin-bottom:16px}
-.pedido label{display:block;font-size:13px;color:var(--tx2);margin:10px 0 4px}
-.pedido input,.pedido select{width:100%;padding:11px 12px;border-radius:10px;border:0;background:var(--bg3);color:var(--tx);font:500 15px var(--txt)}
-.pedido .botao{width:100%;justify-content:center;margin-top:16px}
-.erro{color:#ff9d8a;font-size:14px;min-height:20px;margin-top:8px}
-.nota-form{font-size:12px;color:var(--tx2);margin-top:10px}
-.historia{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.historia figure{border-radius:20px;overflow:hidden;aspect-ratio:4/5}
-.historia img{width:100%;height:100%;object-fit:cover}
-.historia blockquote{font:500 clamp(22px,2.6vw,30px)/1.35 var(--tit);margin:24px 0 10px}
-.historia cite{font-style:normal;color:var(--tx2);font-size:14px}
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
-.rev{padding:24px;border-radius:18px;background:var(--bg2)}
-.est{color:var(--am);letter-spacing:2px}
-.rev q{display:block;margin:12px 0;font-size:16px}
-.rev p{font-size:13px;color:var(--tx2)}
-.nota{display:flex;align-items:baseline;gap:12px}
-.nota .num{font:700 72px/1 var(--tit);color:var(--am)}
-.onde{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.onde figure{border-radius:20px;overflow:hidden;aspect-ratio:3/4;max-height:560px}
-.onde img{width:100%;height:100%;object-fit:cover}
-.info{display:grid;gap:18px;margin:24px 0}
-.info h3{font:700 13px var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--am);margin-bottom:4px}
-.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none}
-.barra a{width:100%;justify-content:center;box-shadow:0 10px 30px rgb(0 0 0/.4)}
-footer{padding:48px 0 110px;text-align:center;color:var(--tx2);font-size:13px;border-top:1px solid var(--linha)}
-footer .marca{display:block;margin-bottom:8px;color:var(--tx)}
-.surge{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.total{display:flex;justify-content:space-between;font:800 18px var(--txt);border-top:2px dashed #d8c7b3;padding-top:10px;margin-bottom:8px}
+.comanda label{display:block;font-size:13px;font-weight:600;color:var(--cinza);margin:12px 0 4px}
+.comanda input,.comanda select{width:100%;padding:12px;border-radius:10px;border:2px solid #e8dccd;background:#fff;color:var(--tinta);font:600 15px var(--txt)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{padding:11px 6px;border-radius:10px;border:2px solid #e8dccd;background:#fff;font:700 14px var(--txt);color:var(--tinta);cursor:pointer}
+.seg button[aria-pressed=true]{border-color:var(--tijolo);background:var(--tijolo);color:#fff}
+.comanda .btn{width:100%;margin-top:18px}
+.erro{color:var(--tijolo);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+.miuda{font-size:12px;color:var(--cinza);margin-top:10px;text-align:center}
+/* casa */
+.casa{padding:110px 0}
+.casa .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.casa .pola{position:relative;transform:rotate(-3deg);width:min(420px,100%);aspect-ratio:3/4;margin-inline:auto}
+.casa h2{font:800 clamp(38px,5vw,62px)/1.02 var(--tit);letter-spacing:-.03em;margin:8px 0 18px}
+.casa blockquote{font:700 clamp(28px,3.2vw,38px)/1.15 var(--mao);color:var(--mostarda);margin:26px 0 8px}
+.casa cite{font-style:normal;opacity:.7;font-size:14px}
+.fatos{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.fatos span{background:rgb(255 255 255/.12);padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px}
+/* avaliacoes */
+.aval{background:var(--mostarda);color:var(--tinta);padding:100px 0}
+.aval .cab h2{color:var(--tijolo2)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{background:#fff;padding:28px;border-radius:6px;box-shadow:0 6px 0 var(--tijolo2);position:relative}
+.rev:nth-child(2){transform:rotate(1.2deg)}.rev:nth-child(1){transform:rotate(-1deg)}
+.rev .est{color:var(--tijolo);letter-spacing:3px;font-size:18px}
+.rev q{display:block;font:600 19px/1.4 var(--tit);margin:12px 0}
+.rev p{font-size:13px;color:var(--cinza)}
+/* onde */
+.onde{background:var(--verde);padding:100px 0}
+.onde .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.onde h2{font:800 clamp(38px,5vw,60px)/1 var(--tit);letter-spacing:-.03em;margin:8px 0 24px}
+.info{display:grid;gap:16px;margin-bottom:28px}
+.info h3{font:800 12px var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--mostarda);margin-bottom:2px}
+.horas{background:var(--verde2);border-radius:14px;padding:22px}
+.horas li{list-style:none;display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgb(255 255 255/.15)}
+.horas li.hj{color:var(--mostarda);font-weight:800}
+footer{padding:40px 0 120px;text-align:center;font-size:13px;opacity:.85}
+footer b{font:800 22px var(--tit);display:block;margin-bottom:6px}
+/* barra movel */
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;display:none}
+.barra a{width:100%;justify-content:space-between}
+.surge{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .surge.visto{opacity:1;transform:none}
 html:not(.js) .surge{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-@media (max-width:900px){
- .card-grid,.historia,.onde{grid-template-columns:1fr}
- .pedido{position:static}
+@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}.faixa div{animation:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+ .abre .wrap,.mesa,.casa .wrap,.onde .wrap{grid-template-columns:1fr}
+ .polas{height:440px;max-width:480px;width:100%;margin:10px auto 0}
+ .comanda{position:static}
  .revs{grid-template-columns:1fr}
- .vitrine{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
- .vitrine figure:first-child{grid-column:span 2;grid-row:span 1}
- .topo nav{display:none!important}
+ .topo nav{display:none}
 }
 @media (max-width:600px){
- .sec{padding:72px 0}
- .topo .botao{display:none}
+ .abre{padding-top:100px}
+ .polas{height:360px}
+ .topo .btn{display:none}
  .barra{display:block}
- .item{grid-template-columns:1fr auto;grid-template-areas:"t a" "p a"}
- .item>div:first-child{grid-area:t}.item .preco{grid-area:p}.item .acao{grid-area:a}
+ .menu{padding:34px 18px}
+ .it .linha b{font-size:18px}
 }
-.topo nav{display:flex;gap:22px;font-size:15px}
-.topo nav a{text-decoration:none;color:var(--tx2)}
-.topo nav a:hover{color:var(--tx)}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <header class="topo" id="topo">
-  <a class="marca" href="#inicio">Bom <span>Sabor</span></a>
+  <a class="marca" href="#inicio"><span class="selo-marca">BS</span><b>Bom Sabor</b></a>
   <nav aria-label="Seções"><a href="#cardapio">Cardápio</a><a href="#casa">A casa</a><a href="#avaliacoes">Avaliações</a><a href="#onde">Onde fica</a></nav>
-  <a class="botao" href="#cardapio">Fazer pedido</a>
+  <a class="btn" href="#cardapio">Fazer pedido</a>
 </header>
+
 <main id="inicio">
-  <section class="abre">
-    <img src="f1.webp" alt="Mesa com várias marmitas de arroz, feijão, legumes e salada prontas para entrega" fetchpriority="high">
-    <div class="wrap">
-      <p class="rot">Restaurante e marmitaria · Acaraú, Ubatuba</p>
-      <h1>Comida de vó, <em>feita na hora.</em></h1>
-      <p class="sub">Almoço caseiro com tempero mineiro, servido no salão ou na marmita para levar. Escolha o prato aqui e o pedido chega pronto no nosso WhatsApp.</p>
-      <div class="selos"><span class="selo">★ 4,9 no Google · 119 avaliações</span><span class="selo">Seg a sáb · 9h30 às 18h</span><span class="selo">Marmita para levar</span></div>
-      <div class="acoes"><a class="botao" href="#cardapio">Ver cardápio e pedir</a><a class="botao linha" href="#casa">Conhecer a casa</a></div>
+<section class="abre xadrez">
+  <div class="wrap">
+    <div>
+      <span class="hoje" id="hoje"><i>Hoje</i><span id="hoje-t">Pratos do dia e marmitas</span></span>
+      <h1>Comida de vó,<span>feita na hora.</span></h1>
+      <p class="mao">tempero mineiro, da panela pra sua mesa</p>
+      <p class="sub">Restaurante e marmitaria no Acaraú, em Ubatuba. Prato cheio com arroz, feijão, salada, legumes e farofa. Monte seu pedido aqui e ele chega pronto no nosso WhatsApp.</p>
+      <div class="acoes"><a class="btn" href="#cardapio">Ver cardápio e pedir</a><a class="btn branco" href="#casa">Conhecer a casa</a></div>
+      <div class="nota-g"><b>4,9</b> ★★★★★ <span style="opacity:.8">119 avaliações no Google</span></div>
     </div>
-    <span class="credito">Foto: Restaurante Bom Sabor (Google)</span>
-  </section>
-
-  <section class="sec wrap">
-    <div class="cab surge"><p class="rot">Da cozinha</p><h2>Prato cheio, do jeito de casa.</h2><p>Arroz, feijão, salada, legumes e farofa acompanham quase tudo. É o tipo de almoço que faz a gente voltar no dia seguinte.</p></div>
-    <div class="vitrine">
-      <figure class="surge"><img src="f7.webp" alt="Mesa servida com vários pratos caseiros" loading="lazy"><figcaption><b>Almoço servido na mesa</b>Foto: Leticia Ballot (Google)</figcaption></figure>
-      <figure class="surge"><img src="f9.webp" alt="Prato de frango à parmegiana com arroz e feijão" loading="lazy"><figcaption><b>Filé de frango à parmegiana</b>Foto: Leticia Ballot (Google)</figcaption></figure>
-      <figure class="surge"><img src="f3.webp" alt="Bisteca acebolada com banana e salada" loading="lazy"><figcaption><b>Bisteca com salada</b>Foto: Daiane D. D. Rodrigues (Google)</figcaption></figure>
-      <figure class="surge"><img src="f2.webp" alt="Pratos de peixe empanado, arroz e fritas" loading="lazy"><figcaption><b>Filé de peixe</b>Foto: Rodrigo Oliveira (Google)</figcaption></figure>
-      <figure class="surge"><img src="f5.webp" alt="Prato com salada e acompanhamentos caseiros" loading="lazy"><figcaption><b>Feito na hora</b>Foto: Adr Penna (Google)</figcaption></figure>
+    <div class="polas" aria-hidden="true">
+      <figure class="pola p1"><img src="f1.webp" alt=""><figcaption>marmitas saindo</figcaption></figure>
+      <figure class="pola p2"><img src="f9.webp" alt=""><figcaption>a parmegiana</figcaption></figure>
+      <figure class="pola p3"><img src="f3.webp" alt=""><figcaption>bisteca da casa</figcaption></figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec cardapio" id="cardapio">
-    <div class="wrap">
-      <div class="cab surge"><p class="rot">Cardápio</p><h2>Escolha seu prato.</h2><p>Toque no + para montar o pedido. No fim, é só dizer se vai comer aqui ou levar a marmita.</p></div>
-      <div class="card-grid">
-        <div class="itens" id="itens"></div>
-        <aside class="pedido" aria-live="polite">
-          <h3>Seu pedido</h3>
-          <p class="vazio" id="vazio">Nenhum prato ainda. Toque no + ao lado do prato.</p>
-          <div class="lista" id="lista"></div>
-          <div class="total" id="total" hidden><span>Total</span><span id="soma"></span></div>
-          <form id="pf" novalidate>
-            <label for="pf-n">Seu nome</label><input id="pf-n" autocomplete="name">
-            <label for="pf-t">Como vai ser?</label>
-            <select id="pf-t"><option>Marmita para retirar</option><option>Comer no restaurante</option></select>
-            <label for="pf-h">Horário</label>
-            <select id="pf-h"><option>Agora</option><option>11h30</option><option>12h00</option><option>12h30</option><option>13h00</option><option>13h30</option><option>14h00</option></select>
-            <p class="erro" id="pf-e" role="alert"></p>
-            <button class="botao" type="submit">Enviar pedido no WhatsApp</button>
-            <p class="nota-form">Abre o WhatsApp com o pedido pronto. A casa confirma por lá.</p>
-          </form>
-        </aside>
+<div class="faixa" aria-hidden="true"><div><span>Virado à paulista ✦</span><span>Feijoada de quarta e sábado ✦</span><span>Costela com mandioca ✦</span><span>Galinha caipira de quinta ✦</span><span>Filé de peixe ✦</span><span>Bisteca ✦</span><span>Frango assado ✦</span><span>Virado à paulista ✦</span><span>Feijoada de quarta e sábado ✦</span><span>Costela com mandioca ✦</span><span>Galinha caipira de quinta ✦</span><span>Filé de peixe ✦</span><span>Bisteca ✦</span><span>Frango assado ✦</span></div></div>
+
+<section class="cardapio" id="cardapio">
+  <div class="wrap">
+    <div class="cab surge"><p class="mao">o que tem na panela</p><h2>Cardápio</h2><p>Toque no + para montar seu pedido. No fim, é só dizer se é marmita ou se vai comer aqui.</p></div>
+    <div class="mesa">
+      <div class="menu surge" id="menu"></div>
+      <aside class="comanda" aria-live="polite">
+        <h4>Comanda</h4><p class="t">Seu pedido</p>
+        <p class="vazio" id="vazio">Ainda vazio. Toque no + ao lado do prato.</p>
+        <div class="lista" id="lista"></div>
+        <div class="total" id="total" hidden><span>Total</span><span id="soma"></span></div>
+        <form id="pf" novalidate>
+          <label>Como vai ser?</label>
+          <div class="seg" id="tipo"><button type="button" aria-pressed="true">Marmita</button><button type="button" aria-pressed="false">Comer aqui</button></div>
+          <label for="pf-h">Horário</label>
+          <select id="pf-h"><option>O quanto antes</option><option>11h30</option><option>12h00</option><option>12h30</option><option>13h00</option><option>13h30</option><option>14h00</option></select>
+          <label for="pf-n">Seu nome</label><input id="pf-n" autocomplete="name" placeholder="Como te chamamos?">
+          <p class="erro" id="pf-e" role="alert"></p>
+          <button class="btn" type="submit">Enviar pedido no WhatsApp</button>
+          <p class="miuda">Abre o WhatsApp com tudo escrito. A casa confirma por lá.</p>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="casa xadrez" id="casa">
+  <div class="wrap">
+    <figure class="pola surge"><img src="f0.webp" alt="Fachada do Restaurante Bom Sabor, com banner roxo e amarelo na porta"><figcaption>Rua Virgínia Lefèvre, 31</figcaption></figure>
+    <div class="surge">
+      <p class="mao">a casa</p>
+      <h2>Pequena no tamanho, enorme no tempero.</h2>
+      <p>Poucas mesas, comida feita na hora e um casal mineiro cuidando de tudo, da panela ao atendimento. É o almoço que faz a gente voltar no dia seguinte.</p>
+      <blockquote>"Esse casal de mineiros que comanda o Bom Sabor merece todo o reconhecimento do mundo!"</blockquote>
+      <cite>Lugar da Hora Brasil · avaliação no Google</cite>
+      <div class="fatos"><span>🍲 Feito na hora</span><span>🥡 Marmita para levar</span><span>👵 Receita de família</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="aval" id="avaliacoes">
+  <div class="wrap">
+    <div class="cab surge"><p class="mao" style="color:var(--tijolo2)">quem provou, conta</p><h2>4,9 no Google</h2></div>
+    <div class="revs">
+      <figure class="rev surge"><span class="est">★★★★★</span><q>A comida é super saborosa, parece comida de vó, feita com todo carinho e cuidado.</q><p>Alessandra Soares</p></figure>
+      <figure class="rev surge"><span class="est">★★★★★</span><q>Sem dúvida foi o melhor filé de frango à parmegiana que eu comi. Irei voltar mais vezes!</q><p>Caroline Barbosa</p></figure>
+      <figure class="rev surge"><span class="est">★★★★★</span><q>Lugar bem simples, mas melhor que diversos restaurantes chiques por aí!</q><p>Matheus Jacob</p></figure>
+    </div>
+  </div>
+</section>
+
+<section class="onde" id="onde">
+  <div class="wrap">
+    <div class="surge">
+      <p class="mao">vem almoçar</p>
+      <h2>No Acaraú, em Ubatuba.</h2>
+      <div class="info">
+        <div><h3>Endereço</h3><p>Rua Virgínia Lefèvre, 31 · Acaraú, Ubatuba (SP)</p></div>
+        <div><h3>WhatsApp</h3><p>(12) 99200-3861</p></div>
       </div>
+      <div class="acoes"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Restaurante+Bom+Sabor+Rua+Virginia+Lefevre+31+Ubatuba" target="_blank" rel="noopener">Como chegar</a><a class="btn branco" href="https://wa.me/5512992003861" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
     </div>
-  </section>
-
-  <section class="sec wrap" id="casa">
-    <div class="historia">
-      <figure class="surge"><img src="f0.webp" alt="Fachada do Restaurante Bom Sabor com banner roxo e amarelo" loading="lazy"></figure>
-      <div class="surge">
-        <p class="rot">A casa</p>
-        <h2>Pequena no tamanho, enorme no tempero.</h2>
-        <p style="color:var(--tx2)">São poucas mesas, comida feita na hora e um casal mineiro cuidando de tudo, da panela ao atendimento. Quem passa uma vez costuma voltar.</p>
-        <blockquote>"Esse casal de idosos mineiros que comanda o Restaurante Bom Sabor merece todo o reconhecimento do mundo!"</blockquote>
-        <cite>Lugar da Hora Brasil · avaliação no Google</cite>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec cardapio" id="avaliacoes">
-    <div class="wrap">
-      <div class="nota surge"><span class="num">4,9</span><span style="color:var(--tx2)">de 5 · 119 avaliações no Google</span></div>
-      <div class="revs">
-        <figure class="rev surge"><span class="est" aria-label="5 estrelas">★★★★★</span><q>A comida é super saborosa, parece comida de vó, feita com todo carinho e cuidado.</q><p>Alessandra Soares · Google</p></figure>
-        <figure class="rev surge"><span class="est" aria-label="5 estrelas">★★★★★</span><q>Sem dúvida foi o melhor filé de frango à parmegiana que eu comi. Irei voltar mais vezes!</q><p>Caroline Barbosa · Google</p></figure>
-        <figure class="rev surge"><span class="est" aria-label="5 estrelas">★★★★★</span><q>A comida é feita na hora. Lugar bem simples, mas melhor que diversos restaurantes chiques por aí!</q><p>Matheus Jacob · Google</p></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec wrap" id="onde">
-    <div class="onde">
-      <div class="surge">
-        <p class="rot">Onde fica</p>
-        <h2>No Acaraú, em Ubatuba.</h2>
-        <div class="info">
-          <div><h3>Endereço</h3><p>Rua Virgínia Lefèvre, 31 · Acaraú, Ubatuba (SP)</p></div>
-          <div><h3>Horário</h3><p>Segunda a sábado, das 9h30 às 18h<br>Domingo fechado</p></div>
-          <div><h3>WhatsApp</h3><p>(12) 99200-3861</p></div>
-        </div>
-        <div class="acoes"><a class="botao" href="https://www.google.com/maps/search/?api=1&query=Restaurante+Bom+Sabor+Rua+Virginia+Lefevre+31+Ubatuba" target="_blank" rel="noopener">Abrir no Google Maps</a><a class="botao linha" href="https://wa.me/5512992003861" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
-      </div>
-      <figure class="surge"><img src="f7.webp" alt="Mesa do restaurante com pratos servidos" loading="lazy" style="object-position:50% 40%"></figure>
-    </div>
-  </section>
+    <ul class="horas surge" id="horas"></ul>
+  </div>
+</section>
 </main>
-<div class="barra"><a class="botao" href="#cardapio">Ver cardápio e pedir</a></div>
-<footer>
-  <span class="marca">Bom Sabor</span>
+
+<div class="barra"><a class="btn" href="#cardapio" id="barra"><span id="barra-t">Ver cardápio e pedir</span><span>→</span></a></div>
+<footer class="xadrez">
+  <b>Bom Sabor</b>
   <p>Rua Virgínia Lefèvre, 31 · Acaraú, Ubatuba · (12) 99200-3861</p>
-  <p style="margin-top:8px">Prévia de site feita por Thomas para apresentação. Fotos de clientes publicadas no Google (créditos em cada foto). Preços do cardápio fotografado por cliente; a casa confirma no pedido.</p>
+  <p style="margin-top:8px">Prévia de site feita por Thomas para apresentação. Fotos de clientes no Google: Restaurante Bom Sabor, Leticia Ballot, Daiane D. D. Rodrigues. Preços conforme cardápio publicado por cliente; a casa confirma no pedido.</p>
 </footer>
 <script>
 (function(){
   var W='5512992003861';
-  var M=[
-   {g:'Pratos do dia',n:'Carne com batata',d:'Arroz, feijão, salada, legumes e farofa',p:29},
-   {n:'Frango ao molho',d:'Arroz, feijão, salada, legumes e farofa',p:29},
-   {n:'Bisteca',d:'Arroz, feijão, salada, farofa e legumes',p:29},
-   {n:'Fígado',d:'Arroz, feijão, salada, farofa e legumes',p:29},
-   {n:'Toscana e ovo',d:'Arroz, feijão, salada, farofa e legumes',p:29},
-   {n:'Omelete',d:'Arroz, feijão, salada e batata',p:30},
-   {n:'Frango à passarinho',d:'',p:32},
-   {n:'Carne assada',d:'Arroz, feijão, salada e farofa',p:34},
-   {n:'Costela com mandioca',d:'Arroz, feijão, salada e farofa',p:35},
-   {n:'Filé de peixe',d:'Arroz, feijão, salada, farofa e legumes',p:37},
-   {n:'Frango assado',d:'Arroz, feijão, salada, farofa e legumes',p:37},
-   {n:'Virado à paulista',d:'Arroz, feijão, tutu, torresmo, bisteca, toscana, ovo, salada, farofa e legumes',p:37},
-   {g:'Quartas e sábados',n:'Feijoada (P)',d:'',p:36},
-   {n:'Feijoada (M)',d:'',p:42},
-   {n:'Feijoada (G)',d:'',p:50},
-   {g:'Quinta-feira',n:'Galinha caipira',d:'',p:35}
+  var G=[
+   {h:'Pratos do dia',q:'acompanham arroz, feijão, salada e farofa',i:[
+    ['Carne com batata','com legumes',29],['Frango ao molho','com legumes',29],['Bisteca','com legumes',29],['Fígado','com legumes',29],['Toscana e ovo','com legumes',29],['Omelete','arroz, feijão, salada e batata',30],['Frango à passarinho','',32],['Carne assada','',34],['Costela com mandioca','',35],['Filé de peixe','com legumes',37],['Frango assado','com legumes',37],['Virado à paulista','tutu, torresmo, bisteca, toscana e ovo',37]]},
+   {h:'Feijoada',q:'quartas e sábados',i:[['Feijoada pequena','',36],['Feijoada média','',42],['Feijoada grande','',50]]},
+   {h:'Galinha caipira',q:'só às quintas',i:[['Galinha caipira','',35]]}
   ];
-  var q={},el=document.getElementById('itens');
+  var M=[],html='';
   function r(v){return 'R$ '+v.toFixed(2).replace('.',',')}
-  el.innerHTML=M.map(function(m,i){return (m.g?'<p class="grupo">'+m.g+'</p>':'')+'<div class="item" data-i="'+i+'"><div><h3>'+m.n+'</h3>'+(m.d?'<p>'+m.d+'</p>':'')+'</div><span class="preco">'+r(m.p)+'</span><div class="acao"><button class="mais" aria-label="Adicionar '+m.n+'">+</button><div class="qtd"><button data-d="-1" aria-label="Tirar um">−</button><span>0</span><button data-d="1" aria-label="Pôr mais um">+</button></div></div></div>'}).join('');
-  function pinta(){var t=0,h='';Object.keys(q).forEach(function(i){var m=M[i];t+=m.p*q[i];h+='<div><span>'+q[i]+'× '+m.n+'</span><span>'+r(m.p*q[i])+'</span></div>'});
+  G.forEach(function(g){html+='<h3>'+g.h+'</h3><p class="quando">'+g.q+'</p>';g.i.forEach(function(x){var k=M.length;M.push({n:x[0],p:x[2]});
+    html+='<div class="it" data-i="'+k+'"><div class="linha"><b>'+x[0]+'</b><i></i><em>'+r(x[2])+'</em></div>'+(x[1]?'<p>'+x[1]+'</p>':'')+'<div class="acao"><button class="mais" aria-label="Adicionar '+x[0]+'">+</button><div class="qtd"><button data-d="-1" aria-label="Tirar um">−</button><span>0</span><button data-d="1" aria-label="Mais um">+</button></div></div></div>'})});
+  html+='<p class="obs">não dividimos prato para duas pessoas ♥</p>';
+  var menu=document.getElementById('menu');menu.innerHTML=html;
+  var q={},tipo='Marmita para retirar';
+  function pinta(){var t=0,n=0,h='';Object.keys(q).forEach(function(i){t+=M[i].p*q[i];n+=q[i];h+='<div><span>'+q[i]+'× '+M[i].n+'</span><span>'+r(M[i].p*q[i])+'</span></div>'});
     document.getElementById('lista').innerHTML=h;document.getElementById('vazio').hidden=!!h;document.getElementById('total').hidden=!h;document.getElementById('soma').textContent=r(t);
-    document.querySelectorAll('.item').forEach(function(it){var i=it.dataset.i;it.classList.toggle('tem',!!q[i]);it.querySelector('.qtd span').textContent=q[i]||0})}
-  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.closest('.item').dataset.i;var d=b.classList.contains('mais')?1:+b.dataset.d;q[i]=(q[i]||0)+d;if(q[i]<=0)delete q[i];pinta()});
-  document.getElementById('pf').addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('pf-e'),n=document.getElementById('pf-n').value.trim();
-    if(!Object.keys(q).length){er.textContent='Escolha pelo menos um prato.';return}
-    if(!n){er.textContent='Coloque seu nome.';document.getElementById('pf-n').focus();return}er.textContent='';
+    document.getElementById('barra-t').textContent=n?(n+(n>1?' pratos':' prato')+' · '+r(t)+' · finalizar'):'Ver cardápio e pedir';
+    document.getElementById('barra').href=n?'#pf':'#cardapio';
+    menu.querySelectorAll('.it').forEach(function(it){var i=it.dataset.i;it.classList.toggle('tem',!!q[i]);it.querySelector('.qtd span').textContent=q[i]||0})}
+  menu.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.closest('.it').dataset.i;q[i]=(q[i]||0)+(b.classList.contains('mais')?1:+b.dataset.d);if(q[i]<=0)delete q[i];pinta()});
+  var seg=document.getElementById('tipo');seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;seg.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});tipo=b.textContent==='Marmita'?'Marmita para retirar':'Comer no restaurante'});
+  document.getElementById('pf').addEventListener('submit',function(e){e.preventDefault();var er=document.getElementById('pf-e'),nm=document.getElementById('pf-n');
+    if(!Object.keys(q).length){er.textContent='Escolha pelo menos um prato.';menu.scrollIntoView({behavior:'smooth'});return}
+    if(!nm.value.trim()){er.textContent='Coloque seu nome.';nm.focus();return}er.textContent='';
     var t=0,l=Object.keys(q).map(function(i){t+=M[i].p*q[i];return '• '+q[i]+'× '+M[i].n});
-    var msg='Olá, Bom Sabor! Quero fazer um pedido:\n\n'+l.join('\n')+'\n\nTotal: '+r(t)+'\nNome: '+n+'\n'+document.getElementById('pf-t').value+' · '+document.getElementById('pf-h').value;
-    location.href='https://wa.me/'+W+'?text='+encodeURIComponent(msg)});
+    location.href='https://wa.me/'+W+'?text='+encodeURIComponent('Olá, Bom Sabor! Quero fazer um pedido:\n\n'+l.join('\n')+'\n\nTotal: '+r(t)+'\nNome: '+nm.value.trim()+'\n'+tipo+' · '+document.getElementById('pf-h').value)});
+  // hoje tem
+  var d=new Date().getDay(),T={0:'Domingo fechado, volta segunda',3:'Tem feijoada!',4:'Tem galinha caipira!',6:'Tem feijoada!'};
+  document.getElementById('hoje-t').textContent=T[d]||'Pratos do dia e marmitas';
+  var dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+  document.getElementById('horas').innerHTML=[1,2,3,4,5,6,0].map(function(k){return '<li'+(k===d?' class="hj"':'')+'><span>'+dias[k]+(k===d?' · hoje':'')+'</span><span>'+(k===0?'Fechado':'9h30 às 18h')+'</span></li>'}).join('');
   var topo=document.getElementById('topo');function s(){topo.classList.toggle('solido',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.surge').forEach(function(x){io.observe(x)})}else document.querySelectorAll('.surge').forEach(function(x){x.classList.add('visto')});
 })();
