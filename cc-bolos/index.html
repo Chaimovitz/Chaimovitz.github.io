@@ -67,7 +67,7 @@ h1 span{color:var(--lar)}
 .card p{color:var(--cre2);font-size:15px}
 .card small{display:block;margin-top:10px;font-size:12px;color:rgb(241 217 189/.6)}
 /* destaque buffet */
-.buffet{background:var(--cre);color:var(--tinta)}
+.buffet{background:#fff;color:var(--tinta)}
 .buffet .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .buffet .fotos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .buffet .fotos figure{border-radius:24px;overflow:hidden;aspect-ratio:3/4}
@@ -81,13 +81,47 @@ h1 span{color:var(--lar)}
 .quote{border-left:4px solid var(--lar);padding:6px 0 6px 18px;margin-top:8px;font:600 18px/1.45 var(--tit);color:var(--tinta)}
 .quote cite{display:block;font:600 13px var(--txt);color:#8a6a58;margin-top:6px;font-style:normal}
 .buffet .creditos{font-size:12px;color:#9b7c6a;margin-top:10px}
+/* historia */
+.hist{background:var(--lar);color:var(--choc)}
+.hist .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hist .mao{color:var(--choc)}
+.hist h2{font:800 clamp(34px,4.6vw,58px)/1.02 var(--tit);letter-spacing:-.03em;margin:6px 0 18px}
+.hist p+p{margin-top:12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nums div{background:var(--choc);color:var(--cre);border-radius:24px;padding:22px}
+.nums b{display:block;font:800 clamp(34px,4vw,46px)/1 var(--tit);color:var(--lar2)}
+.nums span{font-size:14px;color:var(--cre2)}
+/* bolos */
+.bolos .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.sumiu{aspect-ratio:4/5;border-radius:200px 200px 28px 28px;border:3px dashed rgb(232 137 43/.6);display:grid;place-items:center;text-align:center;padding:40px;background:radial-gradient(circle at 50% 35%,rgb(232 137 43/.18),transparent 65%)}
+.sumiu p{font:400 clamp(22px,2.6vw,30px)/1.3 var(--mao);color:var(--lar2)}
+.sumiu small{display:block;margin-top:16px;font:600 14px var(--txt);color:var(--cre2)}
+.bolos h2{font:800 clamp(34px,4.6vw,58px)/1.02 var(--tit);letter-spacing:-.03em;margin:6px 0 16px}
+.bolos p{color:var(--cre2)}
+.ok{list-style:none;display:grid;gap:12px;margin:22px 0 28px}
+.ok li{padding-left:34px;position:relative}
+.ok li::before{content:"";position:absolute;left:0;top:4px;width:20px;height:20px;border-radius:50%;background:var(--lar);box-shadow:inset 0 0 0 5px var(--choc2)}
+/* passos */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:46px;counter-reset:p}
+.passos li{list-style:none;background:var(--choc3);border-radius:24px;padding:24px;counter-increment:p}
+.passos li::before{content:counter(p);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--lar);color:var(--choc);font:800 20px var(--tit);margin-bottom:12px}
+.passos b{display:block;font:800 20px var(--tit);margin-bottom:4px}
+.passos span{color:var(--cre2);font-size:15px}
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.faq details{background:var(--choc2);border-radius:20px;padding:0 24px}
+.faq summary{cursor:pointer;list-style:none;padding:20px 0;font:800 19px var(--tit);display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--lar);font-size:26px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--cre2)}
 /* encomenda */
 .encomenda{background:var(--choc2)}
-.form-box{max-width:780px;margin:0 auto;background:var(--cre);color:var(--tinta);border-radius:32px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 60px rgb(0 0 0/.35)}
+.form-box{max-width:780px;margin:0 auto;background:#fff;color:var(--tinta);border-radius:32px;padding:clamp(24px,4vw,44px);box-shadow:0 30px 60px rgb(0 0 0/.35)}
 .passo{font:800 13px var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--fita);margin:22px 0 10px}
 .passo:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{border:2px solid #ecd6bd;background:#fff;color:var(--tinta);font:800 15px var(--txt);padding:11px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.chips button{border:2px solid #ecd6bd;background:#fff8f0;color:var(--tinta);font:800 15px var(--txt);padding:11px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
 .chips button[aria-pressed=true]{background:var(--lar);border-color:var(--lar);color:var(--choc)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-box label{display:block;font-size:13px;font-weight:700;color:#7a5a48;margin-bottom:5px}
@@ -120,9 +154,10 @@ footer b{display:block;font:400 28px var(--mao);margin-bottom:6px}
 html:not(.js) .surge{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none;transition:none}.fita div{animation:none}html{scroll-behavior:auto}}
 @media (max-width:960px){
- .abre .wrap,.buffet .wrap,.onde .wrap{grid-template-columns:1fr}
+ .abre .wrap,.buffet .wrap,.onde .wrap,.hist .wrap,.bolos .wrap{grid-template-columns:1fr}
  .vitrine-hero{max-width:460px;width:100%;margin:0 auto}
- .cards,.revs{grid-template-columns:1fr}
+ .cards,.revs,.passos{grid-template-columns:1fr}
+ .sumiu{max-width:420px;width:100%;margin:0 auto;aspect-ratio:1}
  .topo nav{display:none}
 }
 @media (max-width:600px){
@@ -139,7 +174,7 @@ html:not(.js) .surge{opacity:1;transform:none}
 <script>document.documentElement.classList.add('js')</script>
 <header class="topo" id="topo">
   <a class="marca" href="#inicio"><img src="f6.webp" alt="Logo C&amp;C Doces, Bolos e Salgados"><span><b>C&amp;C Bolos</b><small>Doces e Salgados</small></span></a>
-  <nav aria-label="Seções"><a href="#delicias">Delícias</a><a href="#festas">Festas</a><a href="#encomenda">Encomendar</a><a href="#onde">Onde fica</a></nav>
+  <nav aria-label="Seções"><a href="#historia">Quem somos</a><a href="#bolos">Bolos</a><a href="#festas">Buffet</a><a href="#encomenda">Encomendar</a><a href="#onde">Onde fica</a></nav>
   <a class="btn" href="#encomenda">Fazer encomenda</a>
 </header>
 <main id="inicio">
@@ -150,7 +185,7 @@ html:not(.js) .surge{opacity:1;transform:none}
       <h1>Bolo bom<br>some <span>antes da foto.</span></h1>
       <p class="sub">Bolos, docinhos, salgados e buffet de café da tarde com gostinho caseiro, bem recheados e feitos sob encomenda no Jardim Atlântico, em Florianópolis.</p>
       <div class="acoes"><a class="btn" href="#encomenda">Montar minha encomenda</a><a class="btn linha" href="#festas">Ver festas</a></div>
-      <div class="nota"><b>5,0</b> ★★★★★ <span>no Google</span></div>
+      <div class="nota"><b>5,0</b> ★★★★★ <span>33 avaliações no Google</span></div>
     </div>
     <div class="vitrine-hero" aria-hidden="true">
       <figure class="grande"><img src="f3.webp" alt=""></figure>
@@ -161,6 +196,36 @@ html:not(.js) .surge{opacity:1;transform:none}
 </section>
 
 <div class="fita" aria-hidden="true"><div><span>Bolos de festa ✦</span><span>Brigadeiro ✦</span><span>Bolinha de queijo ✦</span><span>Coxinha ✦</span><span>Tortas frias ✦</span><span>Empadão ✦</span><span>Mini churros ✦</span><span>Cucas ✦</span><span>Bolos de festa ✦</span><span>Brigadeiro ✦</span><span>Bolinha de queijo ✦</span><span>Coxinha ✦</span><span>Tortas frias ✦</span><span>Empadão ✦</span><span>Mini churros ✦</span><span>Cucas ✦</span></div></div>
+
+<section class="sec hist" id="historia">
+  <div class="wrap">
+    <div class="surge">
+      <p class="mao">quem faz</p>
+      <h2>C de Carol.<br>C de Cris.</h2>
+      <p>A C&amp;C são duas: a Carol e a Cris. Tudo sai da cozinha delas no Jardim Atlântico, feito sob encomenda, do jeito que se faz pra família.</p>
+      <p>E dá pra sentir no atendimento. Quem encomenda conta que elas explicam com calma, ajudam a escolher e não ficam pressionando. Por isso tanta gente volta e indica.</p>
+    </div>
+    <div class="nums surge">
+      <div><b>5,0</b><span>nota no Google</span></div>
+      <div><b>33</b><span>avaliações de clientes no Google</span></div>
+      <div><b>140</b><span>convidados numa festa só (110 adultos e 30 crianças)</span></div>
+      <div><b>0</b><span>pressão: provas antes, escolha com calma</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bolos" id="bolos">
+  <div class="wrap">
+    <div class="sumiu surge"><div><p>Aqui ia a foto do bolo.<br>Mas ele sumiu antes.</p><small>Maya Chedid, no Google: "estava tão bom que ele sumiu em poucos instantes"</small></div></div>
+    <div class="surge">
+      <p class="mao">bolos de festa</p>
+      <h2>O bolo que todo mundo pede o contato.</h2>
+      <p>Aniversário, chá, batizado ou só porque sim. Bem recheado, com gostinho caseiro e no tamanho da sua festa.</p>
+      <ul class="ok"><li>Feito sob encomenda, para a sua data</li><li>Sabor e tema combinados com você no WhatsApp</li><li>Retirada no Jardim Atlântico ou entrega combinada</li></ul>
+      <a class="btn" href="#encomenda">Encomendar meu bolo</a>
+    </div>
+  </div>
+</section>
 
 <section class="sec wrap" id="delicias">
   <div class="cab surge"><p class="mao">da nossa cozinha</p><h2>Tem pra todo momento.</h2><p>Do bolinho do café da tarde à festa de 140 convidados.</p></div>
@@ -177,7 +242,7 @@ html:not(.js) .surge{opacity:1;transform:none}
     <div class="surge">
       <p class="mao">buffet de café da tarde</p>
       <h2>A festa inteira, do salgado ao docinho.</h2>
-      <p>A gente monta o buffet completo e ainda leva provas antes, sem custo, pra você escolher com calma.</p>
+      <p>Doce e salgado na mesma mesa, pensado para o seu número de convidados. Para festas grandes, a Carol e a Cris já levaram provas antes, sem custo, pra cliente escolher com calma.</p>
       <ul class="lista-b"><li>Assados</li><li>Bolos</li><li>Tortas frias</li><li>Empadões</li><li>Mini churros</li><li>Cucas</li><li>Docinhos</li></ul>
       <blockquote class="quote">"Fiz um pedido para mais de 110 adultos e 30 crianças. Carol e Cris me atenderam com muita gentileza e não ficaram no meu pé enquanto eu me decidia."<cite>Gabriella Albino Correa · avaliação no Google</cite></blockquote>
       <p class="creditos">Fotos: Gabriella Albino Correa (Google)</p>
@@ -187,7 +252,8 @@ html:not(.js) .surge{opacity:1;transform:none}
 
 <section class="sec encomenda" id="encomenda">
   <div class="wrap">
-    <div class="cab surge"><p class="mao">é rapidinho</p><h2>Monte sua encomenda</h2><p>Escolha o que quer, a data e quantas pessoas. A mensagem chega pronta no nosso WhatsApp e a gente responde com o orçamento.</p></div>
+    <div class="cab surge"><p class="mao">é rapidinho</p><h2>Monte sua encomenda</h2><p>Leva menos de um minuto e você já recebe o orçamento direto com a Carol ou a Cris.</p></div>
+    <ol class="passos surge"><li><b>Escolha aqui</b><span>O que você quer, a data e para quantas pessoas.</span></li><li><b>Receba o orçamento</b><span>A mensagem chega pronta no WhatsApp e elas respondem com valores.</span></li><li><b>Retire ou receba</b><span>Busque no Jardim Atlântico ou combine a entrega.</span></li></ol>
     <form class="form-box surge" id="ef" novalidate>
       <p class="passo">1. O que você quer?</p>
       <div class="chips" id="tipos"><button type="button" aria-pressed="false">Bolo de festa</button><button type="button" aria-pressed="false">Docinhos</button><button type="button" aria-pressed="false">Salgados</button><button type="button" aria-pressed="false">Buffet de café da tarde</button><button type="button" aria-pressed="false">Bolinhos do café</button></div>
@@ -215,6 +281,17 @@ html:not(.js) .surge{opacity:1;transform:none}
     <figure class="rev surge"><span class="est">★★★★★</span><q>Queria ter uma foto bonita do bolo, mas estava tão bom que ele sumiu em poucos instantes.</q><p>Maya Chedid · Google</p></figure>
     <figure class="rev surge"><span class="est">★★★★★</span><q>O melhor brigadeiro e bolinha de queijo que já comi na vida! Gostinho caseiro e bem recheados.</q><p>Jessica Rodrigues · Google</p></figure>
     <figure class="rev surge"><span class="est">★★★★★</span><q>A coxinha foi super elogiada e o bolo teve vários pedidos de indicação!</q><p>Franciele Volpato · Google</p></figure>
+  </div>
+</section>
+
+<section class="sec wrap" id="duvidas">
+  <div class="cab surge"><p class="mao">antes de pedir</p><h2>Dúvidas comuns</h2></div>
+  <div class="faq surge">
+    <details><summary>Com quanto tempo de antecedência eu encomendo?</summary><p>Quanto antes, melhor, principalmente para festas e buffet. Mande a data pelo formulário e a Carol ou a Cris confirma se a agenda está livre.</p></details>
+    <details><summary>Vocês entregam ou eu retiro?</summary><p>Você pode retirar no Jardim Atlântico, em Florianópolis, de terça a domingo. Se precisar de entrega, marque "Entrega" no formulário e o valor é combinado no WhatsApp.</p></details>
+    <details><summary>Dá para provar antes de fechar o buffet?</summary><p>Para festas grandes, elas já levaram provas antes, sem custo, para a cliente escolher com calma. Pergunte no WhatsApp ao pedir o orçamento.</p></details>
+    <details><summary>Atendem festa grande?</summary><p>Sim. Já montaram buffet de café da tarde para mais de 140 convidados, com assados, bolos, tortas frias, empadões, mini churros e cucas.</p></details>
+    <details><summary>Abrem que dias?</summary><p>De terça a domingo, das 9h às 17h30. Segunda é dia de descanso.</p></details>
   </div>
 </section>
 
