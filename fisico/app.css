@@ -155,3 +155,4 @@ html,body{margin:0;background:#07080B;overscroll-behavior-y:none}
 .nav button.on{color:var(--fg)}.nav button.on svg{stroke:url(#gr);color:var(--fire)}
 .nav svg{width:24px;height:24px}
 @media (prefers-reduced-motion:no-preference){.arc{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}.pf-scr{animation:pfin .22s ease-out}@keyframes pfin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+.vid{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:8px 12px;border-radius:999px;background:rgba(255,45,111,.14);color:#FF6B8E;font-size:13px;font-weight:700;text-decoration:none}
