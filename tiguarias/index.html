@@ -3,97 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>(T)iguarias · Cardápio de Final de Ano · Florianópolis</title>
-<meta name="description" content="Cardápio de final de ano da (T)iguarias. Toque nos pratos que quer e peça pelo WhatsApp.">
-<meta name="theme-color" content="#1f5a3f">
+<title>(T)iguarias · por Chef (T)iago · Florianópolis</title>
+<meta name="description" content="Cardápio da (T)iguarias, por Chef Tiago. Toque nos pratos que quer e peça pelo WhatsApp.">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Gilda+Display&display=swap" rel="stylesheet">
 <style>
-:root{--pap:#fbf7f0;--tin:#2b1d18;--tin2:#7a6458;--lar:#e45d42;--lar2:#c8442b;--ver:#1f5a3f;--ver2:#174a33;--lin:#ead9c4;
---tit:"Cormorant Garamond",Georgia,serif;--txt:"EB Garamond",Georgia,serif}
+:root{--bg:#fff;--tin:#1c1714;--tin2:#7b706a;--lar:#e85537;--lar2:#cc4428;--ver:#1f5a3f;--lin:#efe7df;
+--tit:"Gloock",Georgia,serif;--txt:"Gilda Display",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--pap);color:var(--tin);font:400 18px/1.5 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:96px}
+body{background:var(--bg);color:var(--tin);font:400 19px/1.5 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:96px}
 img{display:block}
 a{color:inherit}
-.aviso{background:var(--ver);color:#dfe9e1;font-style:italic;font-size:14px;text-align:center;padding:7px 16px}
-.caps{font:700 clamp(15px,1.8vw,18px) var(--tit);letter-spacing:.42em;text-transform:uppercase;color:var(--lar)}
+.aviso{background:var(--ver);color:#dfe9e1;font-size:14px;text-align:center;padding:7px 16px}
+.esp{font:400 clamp(17px,2vw,20px) var(--tit);letter-spacing:.5em;text-transform:uppercase;color:var(--lar)}
 /* capa */
-.capa{position:relative;text-align:center;padding:clamp(48px,8vw,90px) 16px clamp(30px,5vw,50px);max-width:760px;margin:0 auto}
-.logo{display:inline-flex;align-items:center;gap:6px;font:700 clamp(40px,7vw,64px)/1 var(--tit);color:var(--lar)}
-.logo svg{width:.95em;height:.95em}
-.capa h1{font:700 clamp(46px,9vw,92px)/.95 var(--tit);color:var(--lar);margin:22px 0 10px;letter-spacing:-.01em}
-.capa p{font-style:italic;color:var(--tin2);font-size:clamp(18px,2vw,21px);max-width:30ch;margin:14px auto 0}
-.ute{position:absolute;top:50%;transform:translateY(-50%);height:min(80%,330px);width:auto;pointer-events:none}
-.ute.a{left:0}.ute.b{right:4px}
-@media(max-width:640px){.capa{padding-inline:58px}.ute{height:180px;top:58%}.capa .caps{letter-spacing:.2em}}
-/* menu */
-.menu{max-width:620px;margin:0 auto;padding:0 16px 40px;text-align:center}
-.dica{font-style:italic;color:var(--tin2);font-size:16px;margin-bottom:8px}
-.cat{margin-top:44px}
-.cat h2{margin-bottom:16px}
-.cat h2::before{content:"( "}.cat h2::after{content:" )"}
-.it{display:block;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:9px 12px;border-radius:10px;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
-.it:hover{background:#f4ebdf}
-.it b{font:600 clamp(21px,2.4vw,23px)/1.25 var(--tit)}
-.it b i{font-style:normal;color:var(--tin2);font-weight:500}
-.it small{display:block;font-style:italic;color:var(--tin2);font-size:15px}
+.capa{text-align:center;padding:clamp(44px,7vw,80px) 16px 0}
+.t{font:400 clamp(64px,11vw,110px)/.8 var(--tit);color:var(--lar)}
+.t2{font:400 clamp(58px,10vw,100px)/.9 var(--tit);color:var(--lar);letter-spacing:-.02em}
+.assin{margin-top:18px;font:400 clamp(30px,4.6vw,44px)/1 var(--tit)}
+.assin small{display:block;font-size:10px;letter-spacing:.55em;margin-top:8px;padding-left:.55em}
+/* abas */
+.abas{display:flex;justify-content:center;gap:10px;margin:36px auto 0;padding:0 16px;flex-wrap:wrap}
+.aba{font:400 15px var(--tit);letter-spacing:.24em;text-transform:uppercase;background:none;color:var(--lar);border:1.5px solid var(--lar);padding:11px 20px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.aba.on{background:var(--lar);color:#fff}
+/* folha com utensílios */
+.folha{position:relative;max-width:1000px;margin:0 auto;padding:10px clamp(70px,16vw,190px) 40px;text-align:center}
+.ute{position:sticky;top:22vh;height:min(56vh,520px);width:auto;pointer-events:none}
+.lado{position:absolute;top:0;bottom:0;width:clamp(44px,9vw,110px)}
+.lado.a{left:clamp(8px,4vw,60px)}.lado.b{right:clamp(8px,4vw,60px)}
+.lado.b .ute{margin-left:auto}
+@media(max-width:640px){.folha{padding-inline:56px}.ute{height:300px;top:24vh}.lado{width:36px}.lado.a{left:6px}.lado.b{right:6px}}
+.pag[hidden]{display:none}
+.sec{margin-top:40px}
+.sec>h2{margin-bottom:6px}
+.grp{margin-top:30px}
+.grp h3{font:400 clamp(20px,2.6vw,26px) var(--tit);letter-spacing:.42em;text-transform:uppercase;color:var(--lar);padding-left:.42em}
+.grp h3::before{content:"( "}.grp h3::after{content:" )"}
+.grp .u{font:400 11px var(--tit);letter-spacing:.5em;text-transform:uppercase;color:var(--lar);margin:2px 0 10px;padding-left:.5em}
+.grp .n{font-size:15px;color:var(--tin2);margin-top:6px}
+.it{display:block;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:6px 10px;border-radius:10px;letter-spacing:.04em;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.it:hover{background:#fbf1ec}
+.it span{font-size:clamp(18px,2.2vw,21px)}
+.it em{font-style:normal;font-size:.72em}
+.it small{display:block;font-size:14px;color:var(--tin2)}
 .it.on{background:var(--ver);color:#fff}
-.it.on b i,.it.on small{color:#cfe0d4}
-.it.on b::before{content:"";display:inline-block;width:.42em;height:.75em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-3px);margin-right:.5em}
-.obs{margin-top:40px;font-style:italic;color:var(--tin2);font-size:15px}
+.it.on small{color:#cfe0d4}
+.it.on span::before{content:"";display:inline-block;width:.36em;height:.7em;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-3px);margin-right:.55em}
+.dica{font-size:15px;color:var(--tin2);margin-top:26px}
+.obs{margin-top:34px;font-size:14px;color:var(--tin2)}
 /* barra */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ver);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(520px,100%);background:var(--lar);color:#fff;text-decoration:none;font:700 19px var(--tit);letter-spacing:.06em;padding:14px 20px;border-radius:999px;transition:background .25s}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(520px,100%);background:var(--lar);color:#fff;text-decoration:none;font:400 17px var(--tit);letter-spacing:.12em;text-transform:uppercase;padding:15px 20px;border-radius:999px;transition:background .25s}
 .btn:hover{background:var(--lar2)}
-.btn span{background:#fff;color:var(--lar2);font:700 15px var(--txt);min-width:26px;height:26px;border-radius:13px;display:none;align-items:center;justify-content:center;padding:0 7px}
-.btn.tem span{display:inline-flex}
-footer{text-align:center;padding:30px 16px 24px;color:var(--tin2);font-size:16px;border-top:1px solid var(--lin);max-width:620px;margin:0 auto}
+.btn b{background:#fff;color:var(--lar2);font:400 15px var(--tit);letter-spacing:0;min-width:26px;height:26px;border-radius:13px;display:none;align-items:center;justify-content:center;padding:0 7px}
+.btn.tem b{display:inline-flex}
+footer{text-align:center;padding:30px 16px 24px;color:var(--tin2);font-size:15px;letter-spacing:.04em}
 </style>
 </head>
 <body>
 <div class="aviso">Prévia criada para a (T)iguarias · sem compromisso</div>
 
 <header class="capa">
- <img class="ute a" src="batedor.png" alt="" width="352" height="1528">
- <img class="ute b" src="faca.png" alt="" width="256" height="1512">
- <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="14" y="20" width="3" height="20" rx="1.5"/><rect x="20" y="20" width="3" height="20" rx="1.5"/><rect x="26" y="20" width="3" height="20" rx="1.5"/><path d="M13 38h17v4a8.5 8.5 0 0 1-6 8v30a2.5 2.5 0 0 1-5 0V50a8.5 8.5 0 0 1-6-8z"/><path d="M36 22h28v10H55v50H45V32h-9z"/><path d="M76 20c6 4 9 14 9 26h-6v34a2.5 2.5 0 0 1-5 0V22a1.5 1.5 0 0 1 2-2z"/></g></svg>iguarias</div>
- <h1>Cardápio de<br>Final de Ano</h1>
- <div class="caps" style="font-size:13px">Florianópolis · desde 2019</div>
+ <div class="t">(T)</div>
+ <div class="t2">menu</div>
+ <div class="abas" role="tablist">
+  <button class="aba on" data-p="fim" role="tab">Final de ano</button>
+  <button class="aba" data-p="sempre" role="tab">Cardápio</button>
+ </div>
+ <p class="dica">Toque nos pratos que você quer e peça pelo WhatsApp.<br>Quantidade e sabor você combina na conversa.</p>
 </header>
 
-<main class="menu" id="menu"></main>
+<main class="folha">
+ <div class="lado a" aria-hidden="true"><img class="ute" src="batedor.webp" alt="" width="309" height="1575"></div>
+ <div class="lado b" aria-hidden="true"><img class="ute" src="faca.webp" alt="" width="204" height="1557"></div>
+ <div class="pag" id="fim"></div>
+ <div class="pag" id="sempre" hidden></div>
+ <p class="obs">Preços sujeitos a confirmação.</p>
+ <div class="assin" style="margin-top:50px">(T)iguarias<small>por chef (T)iago</small></div>
+</main>
 
-<footer>WhatsApp (48) 99647-9851 · Instagram <a href="https://instagram.com/tiguarias" target="_blank" rel="noopener">@tiguarias</a></footer>
+<footer>WhatsApp (48) 99647-9851 · Instagram <a href="https://instagram.com/tiguarias" target="_blank" rel="noopener">@tiguarias</a> · Florianópolis</footer>
 
-<div class="barra"><a class="btn" id="btn" href="https://wa.me/5548996479851" target="_blank" rel="noopener">Pedir pelo WhatsApp <span id="n">0</span></a></div>
+<div class="barra"><a class="btn" id="btn" href="https://wa.me/5548996479851" target="_blank" rel="noopener">Pedir pelo WhatsApp <b id="n">0</b></a></div>
 
 <script>
 const FONE="5548996479851";
-const MENU=[
- ["Entradas",[["Patês",35,"200g","fígado, tomate, azeitona, gorgonzola, hummus ou caponata"],["Palitos folhados de parmesão",140,"1kg"],["Mini quiches",250,"o cento","cebola e gorgonzola, alho poró, lorraine ou marguerita"],["Focaccia",70,"10 fatias","tradicional, cebola com gorgonzola ou tomate e pesto"]]],
- ["Saladas",[["Salada de bacalhau",250,"500g"],["Salada de batata com camarão",150,"500g"],["Salpicão de frango",120,"500g"],["Vinagrete",100,"250g","lula, marisco, camarão ou mix"]]],
- ["Pratos principais",[["Arroz à grega",60,"500g"],["Bacalhau com nata",300,"500g"],["Salmão com mel e mostarda",190,"1kg"],["Farofa",30,"250g","banana ou maçã"],["Purê",50,"200g","maçã ou ameixa"],["Lombo com abacaxi",120,"1kg"]]],
- ["Sobremesas",[["Petit gâteau",14,"unidade"],["Cheesecake",180,"12 fatias","goiabada, frutas vermelhas ou limão siciliano"],["Carolinas de creme",8,"unidade"],["Mil folhas",55,"5 fatias"],["Pastel de nata",10,"unidade"]]]
+// [grupo, unidade, nota, itens[[nome, preço, detalhe]]]
+const FIM=[["Final de ano",[
+ ["Entradas","",""
+  ,[["Patês","R$35 <em>200g</em>","fígado, tomate, azeitona, gorgonzola, hummus ou caponata"],["Palitos folhados de parmesão","R$140 <em>1kg</em>"],["Mini quiches","R$250 <em>cento</em>","cebola e gorgonzola, alho poró, lorraine ou marguerita"],["Focaccia","R$70 <em>10 fatias</em>","tradicional, cebola com gorgonzola ou tomate e pesto"]]],
+ ["Saladas","","",[["Salada de bacalhau","R$250 <em>500g</em>"],["Salada de batata com camarão","R$150 <em>500g</em>"],["Salpicão de frango","R$120 <em>500g</em>"],["Vinagrete","R$100 <em>250g</em>","lula, marisco, camarão ou mix"]]],
+ ["Pratos principais","","",[["Arroz à grega","R$60 <em>500g</em>"],["Bacalhau com nata","R$300 <em>500g</em>"],["Salmão com mel e mostarda","R$190 <em>1kg</em>"],["Farofa","R$30 <em>250g</em>","banana ou maçã"],["Purê","R$50 <em>200g</em>","maçã ou ameixa"],["Lombo com abacaxi","R$120 <em>1kg</em>"]]],
+ ["Sobremesas","","",[["Petit gâteau","R$14 <em>unidade</em>"],["Cheesecake","R$180 <em>12 fatias</em>","goiabada, frutas vermelhas ou limão siciliano"],["Carolinas de creme","R$8 <em>unidade</em>"],["Mil folhas","R$55 <em>5 fatias</em>"],["Pastel de nata","R$10 <em>unidade</em>"]]]
+]]];
+const SEMPRE=[
+ ["Salgados",[
+  ["Focaccia","","",[["Focaccia tradicional","R$80","alecrim e sal grosso"],["Focaccia pesto com tomate cereja","R$80"],["Focaccia cebola caramelizada com gorgonzola","R$80"]]],
+  ["Patês","200g","",[["Patê de azeitona","R$45"],["Patê de fígado","R$45"],["Patê de gorgonzola","R$45"],["Hummus","R$45"],["Patê de tomate com manjericão","R$45"]]],
+  ["Esfirra","unidade","Outros sabores a informar",[["Esfirra de berinjela","R$16"],["Esfirra de tomate, cenoura e ricota","R$16"],["Esfirra de espinafre com ricota","R$16"]]],
+  ["Empanada","unidade","Outros sabores a informar",[["Empanada de carne","R$16"],["Empanada de carne agridoce","R$16"]]],
+  ["Quiche","","Alho poró · Lorraine · Camarão · Cebola caramelizada com gorgonzola · Tomate, ricota e manjericão",[["Quiche grande","R$120"],["Quiche média","R$80"],["Quiche individual","R$16"]]],
+  ["Sopas","500g","",[["Sopa de beterraba","R$18"],["Caldo verde","R$18"],["Sopa de cenoura com gengibre","R$18"],["Sopa de ervilha com bacon","R$18"],["Sopa de mandioquinha","",""]]],
+  ["Coquetel","cento","",[["Mini banoffe","R$250"],["Mini empanadas","R$300","consultar sabores"],["Mini quiches","R$250","consultar sabores"],["Mini esfirras","R$300","consultar sabores"],["Mini pastel de nata","R$350"],["Mini tartelete de limão","R$250"],["Mini tarteletes","R$350","queijo com geleia de laranja e hortelã"],["Palitos de parmesão","R$140 <em>kg</em>"]]]
+ ]],
+ ["Massas",[
+  ["Massas","250g","",[["Capeletti de carne","R$36"],["Capeletti de linguiça Blumenau","R$39"],["Capeletti de ricota","R$32"],["Ravioli ricota com espinafre","R$32"],["Ravioli caprese","R$42"],["Tortei","R$32"]]],
+  ["Massas","500g","",[["Nhoque de batata laranja","R$65","recheado com gorgonzola"],["Nhoque de batata","R$55","recheado com mussarela"]]],
+  ["Molhos","400g","",[["Molho à bolonhesa","R$50"],["Molho ao sugo","R$50"],["Molho funghi","R$50"]]]
+ ]],
+ ["Doces",[
+  ["Doces","","",[["Apfelstrudel","R$95"],["Banoffe","R$100 <em>grande</em> R$15 <em>individual</em>"],["Carolinas","R$12"],["Cheesecake","R$180 <em>grande</em> R$100 <em>médio</em>"],["Pastel de Belém","R$12"],["Petit gâteau tradicional","R$16"],["Petit gâteau","R$16","limão siciliano com hortelã"],["Pudim","R$85"],["Tarte Tatin","R$120"],["Torta Chajá","R$180"],["Torta de limão","R$80 <em>grande</em> R$15 <em>individual</em>"],["Torta mil folhas","R$85"],["Torta Macaron","R$150"]]]
+ ]]
 ];
-let h='<p class="dica">Toque para marcar. Quantidade e sabor você combina na conversa.</p>';
-MENU.forEach(([c,its])=>{
- h+=`<section class="cat"><h2 class="caps">${c}</h2>`;
- its.forEach(([n,p,u,s])=>{h+=`<button type="button" class="it" data-n="${n}" data-p="${p}" data-u="${u}"><b>${n} <i>_ R$${p}</i></b><small>${u}${s?" · "+s:""}</small></button>`});
- h+="</section>";
-});
-h+='<p class="obs">Preços do cardápio de final de ano, sujeitos a confirmação.</p>';
-const menu=document.getElementById("menu"),btn=document.getElementById("btn"),cnt=document.getElementById("n");
-menu.innerHTML=h;
+function monta(el,data,tag){
+ let h="";
+ data.forEach(([sec,grps])=>{
+  h+=`<section class="sec">`;
+  grps.forEach(([g,u,nota,its])=>{
+   h+=`<div class="grp"><h3>${g}</h3>${u?`<div class="u">${u}</div>`:'<div class="u">&nbsp;</div>'}`;
+   its.forEach(([n,p,d])=>{
+    const txt=p.replace(/<[^>]+>/g,"").replace(/\s+/g," ");
+    h+=`<button type="button" class="it" data-n="${n}${d&&!d.includes(" ou ")?" ("+d+")":""}${u&&!p.includes("<em>")?" · "+u:""}" data-p="${txt}" data-t="${tag}"><span>${n}${p?" _ "+p:""}</span>${d?`<small>${d}</small>`:""}</button>`;
+   });
+   if(nota)h+=`<p class="n">${nota}</p>`;
+   h+=`</div>`;
+  });
+  h+=`</section>`;
+ });
+ el.innerHTML=h;
+}
+monta(document.getElementById("fim"),FIM,"Final de ano");
+monta(document.getElementById("sempre"),SEMPRE,"Cardápio");
+document.querySelectorAll(".sec:first-child .grp:first-child").forEach(g=>g.style.marginTop="10px");
+
+const btn=document.getElementById("btn"),cnt=document.getElementById("n");
 function link(){
- const sel=[...menu.querySelectorAll(".it.on")];
+ const sel=[...document.querySelectorAll(".it.on")];
  cnt.textContent=sel.length;btn.classList.toggle("tem",sel.length>0);
- let t="Olá, (T)iguarias! Vi o cardápio de final de ano no site";
- if(sel.length){t+=" e quero encomendar:\n\n"+sel.map(b=>`- ${b.dataset.n} (${b.dataset.u}) R$ ${b.dataset.p}`).join("\n")+"\n\nQuais datas vocês têm disponíveis?"}
- else t+=" e gostaria de fazer uma encomenda.";
+ let t="Olá, Chef Tiago! Vi o cardápio da (T)iguarias no site";
+ if(sel.length){
+  t+=" e quero encomendar:\n";
+  ["Final de ano","Cardápio"].forEach(tag=>{
+   const l=sel.filter(b=>b.dataset.t===tag);
+   if(l.length)t+=`\n${tag}:\n`+l.map(b=>`- ${b.dataset.n}${b.dataset.p?": "+b.dataset.p:""}`).join("\n")+"\n";
+  });
+  t+="\nQuais datas vocês têm disponíveis?";
+ }else t+=" e gostaria de fazer uma encomenda.";
  btn.href=`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
 }
-menu.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;b.classList.toggle("on");link()});
+document.querySelector(".folha").addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;b.classList.toggle("on");link()});
+document.querySelectorAll(".aba").forEach(a=>a.addEventListener("click",()=>{
+ document.querySelectorAll(".aba").forEach(x=>x.classList.toggle("on",x===a));
+ document.querySelectorAll(".pag").forEach(p=>p.hidden=p.id!==a.dataset.p);
+}));
 link();
 </script>
 </body>
