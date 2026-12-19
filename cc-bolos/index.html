@@ -116,27 +116,24 @@ h1 em{font-style:italic;font-weight:400;color:var(--lar)}
 .nums b{display:block;font:600 clamp(36px,5vw,64px)/1 var(--tit);letter-spacing:-.03em}
 .nums span{font-size:14px;font-weight:600}
 /* bolos */
-.bolos{overflow:clip}
 .bolos .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
-.bolo{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center;perspective:1100px;perspective-origin:50% 20%;user-select:none;-webkit-user-select:none}
-.bolo-cena{position:absolute;inset:8% 6% 14%;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(var(--rz,0deg));transition:transform 1.2s var(--ease)}
-.boleira{position:absolute;inset:-7%;border-radius:50%;background:radial-gradient(circle,#fff4e6 0 62%,#e9d2b8 63% 66%,#fff4e6 67% 69%,#d9bd9c 70%);box-shadow:0 0 0 6px #c9a682,0 50px 70px rgb(0 0 0/.55);transform:translateZ(-2px)}
-.fatia{position:absolute;inset:0;transform-style:preserve-3d;cursor:pointer;transition:transform .9s var(--ease),opacity .7s .2s}
-.fatia i{position:absolute;inset:0;border-radius:50%;clip-path:var(--cp);background:var(--c);transform:translateZ(var(--z))}
-.fatia i.topo{background:radial-gradient(circle,#4a2414 0 44%,#e8892b 45% 49%,#4a2414 50% 82%,#3a1c10 83% 100%)}
-.fatia b{position:absolute;width:11%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a4630,#2a1208 70%);box-shadow:0 0 0 2px #2a1208;transform:translateZ(calc(var(--zt) + 6px))}
-.fatia b::after{content:"";position:absolute;inset:30%;border-radius:50%;background:#e8892b;opacity:.7}
-.fatia.vai{opacity:0;pointer-events:none}
-.bolo-msg{position:absolute;inset:0 0 6%;display:grid;place-items:center;text-align:center;padding:0 8%;opacity:0;transform:translateY(14px);transition:opacity .6s .5s var(--ease),transform .6s .5s var(--ease);pointer-events:none}
-.bolo.acabou .bolo-msg{opacity:1;transform:none;pointer-events:auto}
-.bolos .bolo-msg p{font:400 clamp(30px,3.6vw,44px)/1.15 var(--mao);color:var(--fita)}
-.bolo-msg small{display:block;margin:8px auto 12px;max-width:26ch;font-size:13px;font-weight:600;color:#7a5a48}
-.bolo-msg button{background:none;border:0;color:var(--choc);font:800 12px var(--txt);letter-spacing:.18em;text-transform:uppercase;text-decoration:underline;text-underline-offset:5px;cursor:pointer}
-.bolo-hud{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;font:800 11px var(--txt);letter-spacing:.18em;text-transform:uppercase;color:var(--cre2)}
-.bolo-hud b{color:var(--lar2)}
-.bolo.acabou .bolo-hud{opacity:0}
-
-
+.vitrine{position:relative;width:100%;max-width:520px;justify-self:center;padding:0 0 70px 40px}
+.vt-arco{position:relative;aspect-ratio:4/5;border-radius:999px 999px 10px 10px;overflow:hidden;box-shadow:0 40px 80px rgb(0 0 0/.45);transform-style:preserve-3d;will-change:transform;transition:transform .5s var(--ease)}
+.vt-arco img{width:110%;height:110%;margin:-5%;object-fit:cover;will-change:transform}
+.vt-fatia{position:absolute;left:0;bottom:0;width:46%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--choc);box-shadow:0 24px 50px rgb(0 0 0/.5)}
+.vt-fatia img{width:100%;height:100%;object-fit:cover}
+.selo-gira{position:absolute;right:-18px;top:10%;width:132px;height:132px;border-radius:50%;background:var(--lar);color:var(--choc);display:grid;place-items:center;box-shadow:0 14px 30px rgb(0 0 0/.35)}
+.selo-gira svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 16s linear infinite}
+.selo-gira b{font:400 26px var(--mao)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.ilus{position:absolute;right:0;bottom:44px;font-size:11px;color:rgb(233 210 184/.55)}
+.bolos .ocasioes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(56px,8vw,96px)}
+.ocasioes figure{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/5}
+.ocasioes img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ocasioes figure:hover img{transform:scale(1.05)}
+.ocasioes figcaption{position:absolute;inset:auto 0 0;padding:60px 20px 18px;background:linear-gradient(transparent,rgb(42 22 16/.85))}
+.ocasioes figcaption b{display:block;font:400 italic 26px var(--tit)}
+.ocasioes figcaption small{font-size:11px;color:rgb(233 210 184/.7)}
 .bolos h2{margin:8px 0 18px}
 .bolos p{color:var(--cre2);max-width:46ch}
 .ok{list-style:none;margin:26px 0 32px;border-top:1px solid rgb(255 244 230/.12)}
@@ -213,7 +210,10 @@ html:not(.js) .surge{opacity:1;transform:none}
  .pontos{margin-top:8px}
  .cena{height:100%;min-height:300px}
  .mesa{width:min(96vw,52vh);margin:calc(min(96vw,52vh)/-2) 0 0 calc(min(96vw,52vh)/-2);top:44%}
- .bolo{max-width:400px}
+ .vitrine{max-width:420px;padding-left:24px}
+ .selo-gira{width:104px;height:104px;right:-6px}.selo-gira b{font-size:21px}
+ .bolos .ocasioes{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;width:100%;margin-inline:0;padding:0 16px;scroll-padding:0 16px;scrollbar-width:none}
+ .ocasioes figure{scroll-snap-align:start}
 }
 @media (max-width:600px){
  .topo .btn{display:none}
@@ -318,10 +318,11 @@ html:not(.js) .surge{opacity:1;transform:none}
 
 <section class="sec bolos" id="bolos">
   <div class="wrap">
-    <div class="bolo surge" id="bolo" aria-label="Bolo ilustrado: toque numa fatia para pegar">
-      <div class="bolo-cena" id="boloCena"><div class="boleira"></div></div>
-      <div class="bolo-msg" role="status"><div><p>Sumiu antes da foto.</p><small>Foi o que aconteceu com o bolo da Maya Chedid, segundo a avaliação dela no Google.</small><button type="button" id="boloReset">Montar outro</button></div></div>
-      <div class="bolo-hud"><span>toque numa fatia</span><span><b id="boloN">8</b> de 8 fatias</span></div>
+    <div class="vitrine surge" id="vitrine">
+      <figure class="vt-arco" id="vtArco"><img src="b1.webp" alt="Bolo de chocolate com cobertura escorrendo e rosetas de brigadeiro" loading="lazy"></figure>
+      <figure class="vt-fatia"><img src="b2.webp" alt="Fatia de bolo recheado com frutas vermelhas" loading="lazy"></figure>
+      <div class="selo-gira" aria-hidden="true"><svg viewBox="0 0 132 132"><defs><path id="circ" d="M66,66 m-50,0 a50,50 0 1,1 100,0 a50,50 0 1,1 -100,0"/></defs><text font-family="Nunito,sans-serif" font-weight="800" font-size="10.5" letter-spacing="1.6" fill="#2a1610"><textPath href="#circ">BEM RECHEADO ✦ GOSTINHO CASEIRO ✦ </textPath></text></svg><b>C&amp;C</b></div>
+      <p class="ilus">Fotos ilustrativas</p>
     </div>
     <div class="surge">
       <p class="rot">bolos de festa</p>
@@ -330,6 +331,11 @@ html:not(.js) .surge{opacity:1;transform:none}
       <ul class="ok"><li>Feito sob encomenda, para a sua data</li><li>Sabor e tema combinados com você no WhatsApp</li><li>Retirada no Jardim Atlântico ou entrega combinada</li></ul>
       <a class="btn" href="#encomenda">Encomendar meu bolo</a>
     </div>
+  </div>
+  <div class="wrap ocasioes surge">
+    <figure><img src="b3.webp" alt="Bolo branco com cobertura de chocolate escorrendo" loading="lazy"><figcaption><b>Aniversário</b><small>Foto ilustrativa</small></figcaption></figure>
+    <figure><img src="b4.webp" alt="Bolo de chocolate em camadas com recheio aparente e cerejas" loading="lazy"><figcaption><b>Só porque sim</b><small>Foto ilustrativa</small></figcaption></figure>
+    <figure><img src="b5.webp" alt="Bolo de creme com amoras em uma boleira" loading="lazy"><figcaption><b>Chá e batizado</b><small>Foto ilustrativa</small></figcaption></figure>
   </div>
 </section>
 
@@ -450,23 +456,11 @@ html:not(.js) .surge{opacity:1;transform:none}
     par.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){var q=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translate3d(0,'+(q*-7).toFixed(2)+'%,0)'}});
     requestAnimationFrame(quadro)}
   requestAnimationFrame(quadro);
-  /* o bolo que some: cada toque tira uma fatia e mostra as camadas de massa e recheio */
-  (function(){var bolo=document.getElementById('bolo'),cena=document.getElementById('boloCena'),nEl=document.getElementById('boloN'),fs=[],resta=8,rz=0;
-    var cores=['#3a1d12','#d39a5c','#d39a5c','#d39a5c','#3a1d12','#e8892b','#d39a5c','#d39a5c','#d39a5c','#3a1d12','#d39a5c','#d39a5c','#d39a5c','#3a1d12'],ZT=cores.length*4;
-    for(var k=0;k<8;k++){var a0=(k*45-90)*Math.PI/180,a1=((k+1)*45-90)*Math.PI/180,pts=['50% 50%'];
-      for(var j=0;j<=6;j++){var a=a0+(a1-a0)*j/6;pts.push((50+72*Math.cos(a)).toFixed(1)+'% '+(50+72*Math.sin(a)).toFixed(1)+'%')}
-      var f=document.createElement('div');f.className='fatia';f.setAttribute('role','button');f.tabIndex=0;f.setAttribute('aria-label','Pegar uma fatia');
-      f.style.setProperty('--cp','polygon('+pts.join(',')+')');f.style.setProperty('--zt',ZT+'px');
-      var h='';cores.forEach(function(c,i){h+='<i style="--c:'+c+';--z:'+(i*4)+'px"></i>'});h+='<i class="topo" style="--z:'+ZT+'px"></i>';
-      var am=(a0+a1)/2;h+='<b style="left:'+(50+33*Math.cos(am)-5.5).toFixed(1)+'%;top:'+(50+33*Math.sin(am)-5.5).toFixed(1)+'%"></b>';
-      f.innerHTML=h;f.dataset.dx=(Math.cos(am)*70).toFixed(1);f.dataset.dy=(Math.sin(am)*70).toFixed(1);
-      f.addEventListener('click',come);f.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();come.call(this)}});
-      cena.appendChild(f);fs.push(f)}
-    function come(){if(this.classList.contains('vai'))return;this.classList.add('vai');
-      this.style.transform='translate('+this.dataset.dx+'%,'+this.dataset.dy+'%) translateZ(160px) rotateZ(25deg)';
-      resta--;nEl.textContent=resta;rz-=14;cena.style.setProperty('--rz',rz+'deg');
-      if(!resta)bolo.classList.add('acabou')}
-    document.getElementById('boloReset').addEventListener('click',function(){fs.forEach(function(f){f.classList.remove('vai');f.style.transform=''});resta=8;nEl.textContent=8;rz=0;cena.style.setProperty('--rz','0deg');bolo.classList.remove('acabou')});
+  /* vitrine: a foto do bolo inclina com o mouse (2.5D) */
+  (function(){var v=document.getElementById('vitrine'),ar=document.getElementById('vtArco'),im=ar.querySelector('img');if(RM)return;
+    v.addEventListener('pointermove',function(e){var r=v.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      ar.style.transform='perspective(900px) rotateY('+(x*10).toFixed(2)+'deg) rotateX('+(-y*8).toFixed(2)+'deg)';im.style.transform='translate3d('+(-x*16).toFixed(1)+'px,'+(-y*16).toFixed(1)+'px,0)'});
+    v.addEventListener('pointerleave',function(){ar.style.transform='';im.style.transform=''});
   })();
   /* topo e barra */
   var topo=document.getElementById('topo'),barra=document.getElementById('barra'),enc=document.getElementById('encomenda');
