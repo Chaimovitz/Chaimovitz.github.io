@@ -4,313 +4,97 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>(T)iguarias · Cardápio de Final de Ano · Florianópolis</title>
-<meta name="description" content="Encomende o cardápio de final de ano da (T)iguarias: escolha os pratos, a quantidade e a data, e o pedido chega pronto no WhatsApp.">
-<meta name="theme-color" content="#f5eddf">
+<meta name="description" content="Cardápio de final de ano da (T)iguarias. Toque nos pratos que quer e peça pelo WhatsApp.">
+<meta name="theme-color" content="#1f5a3f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--pap:#f5eddf;--pap2:#fbf6ec;--tin:#2b1d18;--tin2:#6e5a4f;--red:#b3261e;--red2:#8f1d17;--ver:#1f5a3f;--ver2:#174a33;--lar:#e0533a;--lin:#d9c7ab;
---tit:"Cormorant Garamond",Georgia,serif;--txt:"EB Garamond",Georgia,serif;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--pap:#fbf7f0;--tin:#2b1d18;--tin2:#7a6458;--lar:#e45d42;--lar2:#c8442b;--ver:#1f5a3f;--ver2:#174a33;--lin:#ead9c4;
+--tit:"Cormorant Garamond",Georgia,serif;--txt:"EB Garamond",Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--pap);color:var(--tin);font:400 19px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip}
-svg{display:block}
+body{background:var(--pap);color:var(--tin);font:400 18px/1.5 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:96px}
+img{display:block}
 a{color:inherit}
-.w{width:min(980px,100% - 32px);margin-inline:auto}
-.caps{font:500 13px var(--txt);letter-spacing:.32em;text-transform:uppercase;color:var(--red)}
-h1,h2{font-family:var(--tit);font-weight:500;letter-spacing:-.01em;line-height:1}
-h1{font-size:clamp(54px,9vw,104px);font-style:italic}
-h2{font-size:clamp(40px,6vw,64px);font-style:italic}
-.orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--red);margin:22px auto}
-.orn::before,.orn::after{content:"";height:1px;width:min(110px,22vw);background:currentColor;opacity:.55}
-.orn svg{width:22px;height:22px}
-.btn{display:inline-block;background:var(--red);color:var(--pap2);font:500 15px var(--txt);letter-spacing:.2em;text-transform:uppercase;padding:16px 30px;text-decoration:none;border:0;cursor:pointer;outline:1px solid var(--red);outline-offset:4px;transition:background .3s,outline-offset .3s var(--ease)}
-.btn:hover{background:var(--red2);outline-offset:6px}
-@media(max-width:440px){.btn{font-size:13px;letter-spacing:.14em;padding:15px 20px}}
-.aviso{background:var(--ver);color:#e9dcc6;font:400 14px var(--txt);text-align:center;padding:7px 16px;font-style:italic}
-/* topo */
-.topo{position:sticky;top:0;z-index:30;background:rgb(245 237 223/.96);border-bottom:1px solid var(--lin)}
-.topo .w{display:flex;align-items:center;justify-content:space-between;height:62px;width:min(1180px,100% - 32px)}
-.marca{display:flex;align-items:center;gap:8px;text-decoration:none;font:600 24px var(--tit)}
-.marca svg{width:28px;height:28px;color:var(--red)}
-.topo nav{display:flex;gap:30px;font:500 13px var(--txt);letter-spacing:.24em;text-transform:uppercase}
-.topo nav a{text-decoration:none}
-.topo nav a:hover{color:var(--red)}
-@media(max-width:760px){.topo nav a:not(:last-child){display:none}}
+.aviso{background:var(--ver);color:#dfe9e1;font-style:italic;font-size:14px;text-align:center;padding:7px 16px}
+.caps{font:700 clamp(15px,1.8vw,18px) var(--tit);letter-spacing:.42em;text-transform:uppercase;color:var(--lar)}
 /* capa */
-.capa{padding:clamp(28px,5vw,60px) 0 clamp(40px,6vw,70px)}
-.folha{position:relative;background:var(--pap2);border:1px solid var(--lin);outline:1px solid var(--lin);outline-offset:-12px;padding:clamp(48px,8vw,96px) clamp(20px,5vw,64px);text-align:center;overflow:hidden}
-.ute{position:absolute;top:50%;height:min(78%,460px);width:auto;aspect-ratio:1/3;color:var(--lar);pointer-events:none;transform:translateY(-50%)}
-.ute.a{left:clamp(14px,6vw,80px)}
-.ute.b{right:clamp(14px,6vw,80px)}
-.menu .ute{top:40px;height:300px;transform:none}
-@media(max-width:760px){.ute{top:28px;height:150px;transform:none}.menu .ute{height:130px}}
-.selo{width:clamp(120px,18vw,160px);aspect-ratio:1;margin:0 auto 26px;border-radius:50%;border:1.5px solid var(--red);outline:1px solid var(--red);outline-offset:5px;display:grid;place-items:center;color:var(--red)}
-.selo svg{width:58%;height:58%}
-.capa .nome{font:600 clamp(30px,4vw,40px) var(--tit);margin-bottom:8px}
-.capa p.sub{max-width:36ch;margin:0 auto 34px;color:var(--tin2);font-size:clamp(18px,2vw,21px);font-style:italic}
-.nota{margin-top:30px;font:400 16px var(--txt);color:var(--tin2)}
-.nota b{color:var(--tin);font-weight:500}
-.nota i{font-style:normal;color:#c2902a;letter-spacing:2px}
-/* casa */
-.casa{padding:clamp(50px,7vw,90px) 0;text-align:center}
-.casa p{max-width:54ch;margin:0 auto;font-size:clamp(19px,2vw,22px)}
-.casa .txt p::first-letter{font:500 3.4em/0.8 var(--tit);color:var(--red);float:left;margin:.08em .1em 0 0}
-.casa .txt{text-align:left;max-width:54ch;margin:0 auto}
-.modo{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;border-top:1px solid var(--lin);padding-top:40px}
-.modo b{display:block;font:500 italic 44px/1 var(--tit);color:var(--red);margin-bottom:8px}
-.modo h3{font:600 24px var(--tit);margin-bottom:4px}
-.modo p{font-size:17px;color:var(--tin2);max-width:26ch;margin:0 auto}
-@media(max-width:700px){.modo{grid-template-columns:1fr;gap:30px}}
-/* cardápio */
-.menu{padding:clamp(40px,6vw,80px) 0;scroll-margin-top:62px}
-.menu .folha{text-align:left}
-.menu .cab{text-align:center;margin-bottom:12px}
-.menu .cab p{font-style:italic;color:var(--tin2);margin-top:10px}
-.cat{margin-top:52px}
-.cat h3::before{content:"( "}.cat h3::after{content:" )"}
-.cat h3{text-align:center;font:600 clamp(20px,2.4vw,24px) var(--tit);letter-spacing:.42em;text-transform:uppercase;color:var(--red);margin-bottom:26px}
-.cat h3 span{display:block;font:400 italic 15px var(--txt);letter-spacing:0;text-transform:none;color:var(--tin2);margin-top:4px}
-.it{padding:12px 0 14px;border-bottom:1px dotted var(--lin);transition:background .3s}
-.it:last-child{border-bottom:0}
-.it .l1{display:flex;align-items:baseline;gap:10px}
-.it h4{font:600 clamp(22px,2.4vw,25px)/1.2 var(--tit)}
-.it .dots{flex:1;border-bottom:1.5px dotted var(--tin2);opacity:.45;transform:translateY(-5px);min-width:20px}
-.it .pr{font:500 20px var(--txt);white-space:nowrap}
-.it .por{font-style:italic;color:var(--tin2);font-size:16px}
-.ops{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px}
-.op{display:flex;align-items:center;gap:10px;font-size:17px}
-.one{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
-.qt{display:inline-flex;align-items:center;border:1px solid var(--lin);background:var(--pap)}
-.qt button{width:32px;height:32px;border:0;background:none;color:var(--red);font:500 20px/1 var(--txt);cursor:pointer}
-.qt button:hover{background:var(--red);color:var(--pap2)}
-.qt output{min-width:24px;text-align:center;font:500 16px var(--txt)}
-.qt.on{border-color:var(--red)}
-.qt.on output{color:var(--red)}
-.rod-menu{text-align:center;margin-top:46px;font-style:italic;color:var(--tin2);font-size:16px}
-/* comanda */
-.ped{background:var(--ver);color:var(--pap2);padding:clamp(56px,7vw,96px) 0 clamp(64px,8vw,110px);scroll-margin-top:62px}
-.ped .caps{color:#f2b9a6}.ped .comanda,.ped .form{color:var(--tin);border:0;outline:1px solid rgb(255 255 255/.35);outline-offset:6px}
-.ped .g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:36px}
-.comanda{background:var(--pap2);border:1px solid var(--lin);padding:28px 26px;position:relative}
-.comanda h3,.form h3{font:500 14px var(--txt);letter-spacing:.32em;text-transform:uppercase;color:var(--red);text-align:center;margin-bottom:18px}
-.comanda ul{list-style:none;display:grid;gap:8px;font-size:17px;max-height:340px;overflow:auto}
-.comanda li{display:flex;gap:8px;align-items:baseline}
-.comanda li i{flex:1;border-bottom:1px dotted var(--lin);min-width:12px}
-.comanda .vaz{font-style:italic;color:var(--tin2);justify-content:center;text-align:center}
-.comanda .tot{display:flex;justify-content:space-between;border-top:1px solid var(--tin);margin-top:16px;padding-top:12px;font:600 28px var(--tit)}
-.form{background:var(--pap2);border:1px solid var(--lin);padding:28px 26px;display:grid;gap:16px}
-label{display:grid;gap:4px;font:500 13px var(--txt);letter-spacing:.18em;text-transform:uppercase;color:var(--tin2)}
-input,select,textarea{font:400 18px var(--txt);color:var(--tin);background:transparent;border:0;border-bottom:1px solid var(--tin2);padding:8px 2px;width:100%;border-radius:0}
-select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--tin2) 50%) right 10px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--tin2) 50%) right 4px center/6px 6px no-repeat}
-input:focus,select:focus,textarea:focus{outline:0;border-bottom:2px solid var(--red)}
-textarea{resize:vertical}
-.dois{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.erro{color:var(--red);font-style:italic;font-size:16px;min-height:1em;text-align:center}
-.form .btn{width:100%;margin-top:4px}
-@media(max-width:760px){.ped .g{grid-template-columns:1fr}}
-@media(max-width:440px){.dois{grid-template-columns:1fr}}
+.capa{position:relative;text-align:center;padding:clamp(48px,8vw,90px) 16px clamp(30px,5vw,50px);max-width:760px;margin:0 auto}
+.logo{display:inline-flex;align-items:center;gap:6px;font:700 clamp(40px,7vw,64px)/1 var(--tit);color:var(--lar)}
+.logo svg{width:.95em;height:.95em}
+.capa h1{font:700 clamp(46px,9vw,92px)/.95 var(--tit);color:var(--lar);margin:22px 0 10px;letter-spacing:-.01em}
+.capa p{font-style:italic;color:var(--tin2);font-size:clamp(18px,2vw,21px);max-width:30ch;margin:14px auto 0}
+.ute{position:absolute;top:50%;transform:translateY(-50%);height:min(80%,330px);width:auto;pointer-events:none}
+.ute.a{left:0}.ute.b{right:4px}
+@media(max-width:640px){.capa{padding-inline:58px}.ute{height:180px;top:58%}.capa .caps{letter-spacing:.2em}}
+/* menu */
+.menu{max-width:620px;margin:0 auto;padding:0 16px 40px;text-align:center}
+.dica{font-style:italic;color:var(--tin2);font-size:16px;margin-bottom:8px}
+.cat{margin-top:44px}
+.cat h2{margin-bottom:16px}
+.cat h2::before{content:"( "}.cat h2::after{content:" )"}
+.it{display:block;width:100%;background:none;border:0;font:inherit;color:inherit;cursor:pointer;padding:9px 12px;border-radius:10px;transition:background .25s,color .25s;-webkit-tap-highlight-color:transparent}
+.it:hover{background:#f4ebdf}
+.it b{font:600 clamp(21px,2.4vw,23px)/1.25 var(--tit)}
+.it b i{font-style:normal;color:var(--tin2);font-weight:500}
+.it small{display:block;font-style:italic;color:var(--tin2);font-size:15px}
+.it.on{background:var(--ver);color:#fff}
+.it.on b i,.it.on small{color:#cfe0d4}
+.it.on b::before{content:"";display:inline-block;width:.42em;height:.75em;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-2px,-3px);margin-right:.5em}
+.obs{margin-top:40px;font-style:italic;color:var(--tin2);font-size:15px}
 /* barra */
-.barra{position:fixed;left:50%;bottom:14px;z-index:40;transform:translate(-50%,150%);transition:transform .5s var(--ease);background:var(--ver);color:var(--pap2);padding:8px 8px 8px 20px;display:flex;align-items:center;gap:16px;box-shadow:0 18px 40px -18px rgb(0 0 0/.6);width:max-content;max-width:calc(100% - 32px)}
-.barra.on{transform:translate(-50%,0)}
-.barra span{font-size:17px;white-space:nowrap}
-.barra b{font:600 22px var(--tit)}
-.barra .btn{padding:11px 18px;font-size:13px;outline:0}
-footer{background:var(--ver2);padding:40px 0 100px;text-align:center;font-size:17px;color:#d8e3da}
-footer .marca{justify-content:center;color:var(--pap2);margin-bottom:8px}
-footer .marca svg{color:var(--lar)}
-footer small{display:block;margin-top:14px;font-size:14px;font-style:italic;opacity:.8}
-.rev{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
-.rev.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.rev{opacity:1;transform:none}}
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ver);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(520px,100%);background:var(--lar);color:#fff;text-decoration:none;font:700 19px var(--tit);letter-spacing:.06em;padding:14px 20px;border-radius:999px;transition:background .25s}
+.btn:hover{background:var(--lar2)}
+.btn span{background:#fff;color:var(--lar2);font:700 15px var(--txt);min-width:26px;height:26px;border-radius:13px;display:none;align-items:center;justify-content:center;padding:0 7px}
+.btn.tem span{display:inline-flex}
+footer{text-align:center;padding:30px 16px 24px;color:var(--tin2);font-size:16px;border-top:1px solid var(--lin);max-width:620px;margin:0 auto}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
- <symbol id="logo" viewBox="0 0 100 100"><g fill="currentColor">
-  <rect x="14" y="20" width="3" height="20" rx="1.5"/><rect x="20" y="20" width="3" height="20" rx="1.5"/><rect x="26" y="20" width="3" height="20" rx="1.5"/>
-  <path d="M13 38h17v4a8.5 8.5 0 0 1-6 8v30a2.5 2.5 0 0 1-5 0V50a8.5 8.5 0 0 1-6-8z"/>
-  <path d="M36 22h28v10H55v50H45V32h-9z"/>
-  <path d="M76 20c6 4 9 14 9 26h-6v34a2.5 2.5 0 0 1-5 0V22a1.5 1.5 0 0 1 2-2z"/></g></symbol>
- <symbol id="flor" viewBox="0 0 24 24"><path fill="currentColor" d="M12 3c1.5 2.5 1.5 5 0 7.5C10.5 8 10.5 5.5 12 3zm0 18c-1.5-2.5-1.5-5 0-7.5 1.5 2.5 1.5 5 0 7.5zM3 12c2.5-1.5 5-1.5 7.5 0C8 13.5 5.5 13.5 3 12zm18 0c-2.5 1.5-5 1.5-7.5 0 2.5-1.5 5-1.5 7.5 0z"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></symbol>
-<symbol id="batedor" viewBox="0 0 100 300"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
-  <path d="M50 190C14 150 16 40 50 14C84 40 86 150 50 190"/><path d="M50 190C26 150 28 50 50 22C72 50 74 150 50 190"/><path d="M50 190C38 150 40 60 50 30C60 60 62 150 50 190"/><path d="M50 30V190"/>
-  <path d="M44 190h12v14H44z"/><path d="M45 204c-2 30-3 55 0 78a5 5 0 0 0 10 0c3-23 2-48 0-78"/></g></symbol>
- <symbol id="faca" viewBox="0 0 100 300"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M44 14c18 18 22 80 18 150H44z"/><path d="M42 164h22v8H42z"/>
-  <path d="M45 172c-4 20 4 30 0 48s5 40 0 62a7 7 0 0 0 14 0c-3-30 4-48 0-62s4-28 0-48"/></g>
-  <g fill="currentColor"><circle cx="52" cy="205" r="2.6"/><circle cx="52" cy="250" r="2.6"/></g></symbol>
- <symbol id="ramo" viewBox="0 0 200 200"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-  <path d="M10 20C60 40 110 70 150 130"/>
-  <path d="M40 31c-4-12 0-22 8-28M40 31c-12-2-22 2-28 10M70 46c-3-13 2-24 11-30M70 46c-13 0-23 6-28 15M98 66c-2-14 4-25 14-30M98 66c-13 2-23 9-27 19M124 92c0-14 7-24 17-28M124 92c-13 4-21 12-24 22"/></g>
-  <g fill="#b3261e"><circle cx="150" cy="134" r="6"/><circle cx="161" cy="127" r="5"/><circle cx="146" cy="145" r="5"/></g></symbol>
-</svg>
+<div class="aviso">Prévia criada para a (T)iguarias · sem compromisso</div>
 
-<div class="aviso">Prévia criada para a (T)iguarias. Site em construção, sem compromisso.</div>
-
-<header class="topo">
- <div class="w">
-  <a class="marca" href="#"><svg><use href="#logo"/></svg>(T)iguarias</a>
-  <nav><a href="#casa">A casa</a><a href="#cardapio">Cardápio</a><a href="#pedido">Encomendar</a></nav>
- </div>
+<header class="capa">
+ <img class="ute a" src="batedor.png" alt="" width="352" height="1528">
+ <img class="ute b" src="faca.png" alt="" width="256" height="1512">
+ <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><rect x="14" y="20" width="3" height="20" rx="1.5"/><rect x="20" y="20" width="3" height="20" rx="1.5"/><rect x="26" y="20" width="3" height="20" rx="1.5"/><path d="M13 38h17v4a8.5 8.5 0 0 1-6 8v30a2.5 2.5 0 0 1-5 0V50a8.5 8.5 0 0 1-6-8z"/><path d="M36 22h28v10H55v50H45V32h-9z"/><path d="M76 20c6 4 9 14 9 26h-6v34a2.5 2.5 0 0 1-5 0V22a1.5 1.5 0 0 1 2-2z"/></g></svg>iguarias</div>
+ <h1>Cardápio de<br>Final de Ano</h1>
+ <div class="caps" style="font-size:13px">Florianópolis · desde 2019</div>
 </header>
 
-<main>
-<section class="capa">
- <div class="w">
-  <div class="folha rev">
-   <svg class="ute a" viewBox="0 0 100 300" aria-hidden="true"><use href="#batedor"/></svg>
-   <svg class="ute b" viewBox="0 0 100 300" aria-hidden="true"><use href="#faca"/></svg>
-   <div class="selo"><svg><use href="#logo"/></svg></div>
-   <div class="nome">(T)iguarias</div>
-   <div class="caps">Florianópolis · desde 2019</div>
-   <div class="orn"><svg><use href="#flor"/></svg></div>
-   <h1>Cardápio de<br>Final de Ano</h1>
-   <div class="orn"><svg><use href="#flor"/></svg></div>
-   <p class="sub">Entradas, saladas, pratos principais e sobremesas para a sua ceia. Escolha à vontade e receba a confirmação pelo WhatsApp.</p>
-   <a class="btn" href="#cardapio">Fazer minha encomenda</a>
-   <div class="nota"><i>★★★★★</i> &nbsp;<b>5,0</b> no Google</div>
-  </div>
- </div>
-</section>
+<main class="menu" id="menu"></main>
 
-<section class="casa" id="casa">
- <div class="w rev">
-  <div class="caps">A casa</div>
-  <div class="orn"><svg><use href="#flor"/></svg></div>
-  <div class="txt"><p>A (T)iguarias nasceu no final de 2019 com uma ideia simples: comida bem feita, para reunir gente em volta da mesa. Dos eventos às ceias de família, os quiches e os cheesecakes viraram os queridinhos de quem prova.</p></div>
-  <div class="modo">
-   <div><b>I</b><h3>Escolha</h3><p>Marque os pratos e as quantidades no cardápio.</p></div>
-   <div><b>II</b><h3>Agende</h3><p>Diga a data e se prefere retirar ou receber.</p></div>
-   <div><b>III</b><h3>Confirme</h3><p>O pedido chega pronto no nosso WhatsApp.</p></div>
-  </div>
- </div>
-</section>
+<footer>WhatsApp (48) 99647-9851 · Instagram <a href="https://instagram.com/tiguarias" target="_blank" rel="noopener">@tiguarias</a></footer>
 
-<section class="menu" id="cardapio">
- <div class="w">
-  <div class="folha">
-   <svg class="ute a" viewBox="0 0 100 300" aria-hidden="true"><use href="#batedor"/></svg>
-   <svg class="ute b" viewBox="0 0 100 300" aria-hidden="true"><use href="#faca"/></svg>
-   <div class="cab rev"><div class="caps">Final de ano</div><h2 style="margin-top:12px">O Cardápio</h2><p>Toque em + para incluir na sua encomenda.</p></div>
-   <div id="menu"></div>
-   <p class="rod-menu">Preços do cardápio de final de ano, sujeitos a confirmação.</p>
-  </div>
- </div>
-</section>
-
-<section class="ped" id="pedido">
- <div class="w">
-  <div style="text-align:center" class="rev"><div class="caps">Encomenda</div><h2 style="margin-top:12px">Sua comanda</h2></div>
-  <div class="g">
-   <div class="comanda"><h3>Itens</h3><ul id="res"></ul><div class="tot"><span>Total</span><span id="tot">R$ 0,00</span></div></div>
-   <form class="form" id="form" novalidate>
-    <h3>Seus dados</h3>
-    <label>Nome<input id="nome" autocomplete="name" required></label>
-    <div class="dois">
-     <label>Data<input id="data" type="date" required></label>
-     <label>Retirada ou entrega<select id="modo"><option>Retirada</option><option>Entrega</option></select></label>
-    </div>
-    <label id="lend" hidden>Endereço<input id="end" autocomplete="street-address" placeholder="Rua, número, bairro"></label>
-    <label>Observações<textarea id="obs" rows="2" placeholder="Alergias, horário..."></textarea></label>
-    <p class="erro" id="erro" role="alert"></p>
-    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-   </form>
-  </div>
- </div>
-</section>
-</main>
-
-<footer>
- <div class="w">
-  <a class="marca" href="#"><svg><use href="#logo"/></svg>(T)iguarias</a>
-  <div>WhatsApp <a href="https://wa.me/5548996479851">(48) 99647-9851</a> · Instagram <a href="https://instagram.com/tiguarias" target="_blank" rel="noopener">@tiguarias</a></div>
-  <small>Florianópolis · desde 2019</small>
- </div>
-</footer>
-
-<div class="barra" id="barra"><span><b id="bq">0</b> itens · <b id="bt">R$ 0</b></span><a class="btn" href="#pedido">Ver comanda</a></div>
+<div class="barra"><a class="btn" id="btn" href="https://wa.me/5548996479851" target="_blank" rel="noopener">Pedir pelo WhatsApp <span id="n">0</span></a></div>
 
 <script>
 const FONE="5548996479851";
 const MENU=[
- {c:"Entradas",i:[
-  {n:"Patês",p:35,u:"200g",s:["Fígado","Tomate","Azeitona","Gorgonzola","Hummus","Caponata"]},
-  {n:"Palitos folhados de parmesão",p:140,u:"1kg"},
-  {n:"Mini quiches",p:250,u:"o cento",s:["Cebola e gorgonzola","Alho poró","Lorraine","Marguerita"]},
-  {n:"Focaccia",p:70,u:"10 fatias",s:["Tradicional","Cebola com gorgonzola","Tomate e pesto"]}]},
- {c:"Saladas",i:[
-  {n:"Salada de bacalhau",p:250,u:"500g"},
-  {n:"Salada de batata com camarão",p:150,u:"500g"},
-  {n:"Salpicão de frango",p:120,u:"500g"},
-  {n:"Vinagrete",p:100,u:"250g",s:["Lula","Marisco","Camarão","Mix"]}]},
- {c:"Pratos principais",i:[
-  {n:"Arroz à grega",p:60,u:"500g"},
-  {n:"Bacalhau com nata",p:300,u:"500g"},
-  {n:"Salmão com mel e mostarda",p:190,u:"1kg"},
-  {n:"Farofa",p:30,u:"250g",s:["Banana","Maçã"]},
-  {n:"Purê",p:50,u:"200g",s:["Maçã","Ameixa"]},
-  {n:"Lombo com abacaxi",p:120,u:"1kg"}]},
- {c:"Sobremesas",i:[
-  {n:"Petit gâteau",p:14,u:"unidade"},
-  {n:"Cheesecake",p:180,u:"12 fatias",s:["Goiabada","Frutas vermelhas","Limão siciliano"]},
-  {n:"Carolinas de creme",p:8,u:"unidade"},
-  {n:"Mil folhas",p:55,u:"5 fatias"},
-  {n:"Pastel de nata",p:10,u:"unidade"}]}
+ ["Entradas",[["Patês",35,"200g","fígado, tomate, azeitona, gorgonzola, hummus ou caponata"],["Palitos folhados de parmesão",140,"1kg"],["Mini quiches",250,"o cento","cebola e gorgonzola, alho poró, lorraine ou marguerita"],["Focaccia",70,"10 fatias","tradicional, cebola com gorgonzola ou tomate e pesto"]]],
+ ["Saladas",[["Salada de bacalhau",250,"500g"],["Salada de batata com camarão",150,"500g"],["Salpicão de frango",120,"500g"],["Vinagrete",100,"250g","lula, marisco, camarão ou mix"]]],
+ ["Pratos principais",[["Arroz à grega",60,"500g"],["Bacalhau com nata",300,"500g"],["Salmão com mel e mostarda",190,"1kg"],["Farofa",30,"250g","banana ou maçã"],["Purê",50,"200g","maçã ou ameixa"],["Lombo com abacaxi",120,"1kg"]]],
+ ["Sobremesas",[["Petit gâteau",14,"unidade"],["Cheesecake",180,"12 fatias","goiabada, frutas vermelhas ou limão siciliano"],["Carolinas de creme",8,"unidade"],["Mil folhas",55,"5 fatias"],["Pastel de nata",10,"unidade"]]]
 ];
-const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const qtd={},$=id=>document.getElementById(id);
-const st=(k,l)=>`<span class="qt" data-k="${k}"><button type="button" aria-label="Remover ${l}">−</button><output>0</output><button type="button" aria-label="Adicionar ${l}">+</button></span>`;
-let h="";
-MENU.forEach((cat,ci)=>{
- h+=`<div class="cat rev"><h3>${cat.c}</h3>`;
- cat.i.forEach((it,ii)=>{
-  const k=ci+"-"+ii;
-  h+=`<div class="it"><div class="l1"><h4>${it.n}</h4><span class="dots"></span><span class="pr">${brl(it.p).replace(",00","")}</span></div>`;
-  if(it.s){
-   h+=`<div class="por">${it.u}</div><div class="ops">`;
-   it.s.forEach((s,si)=>{const key=k+"-"+si;qtd[key]={n:it.n+" ("+s+")",p:it.p,u:it.u,q:0};h+=`<span class="op">${s} ${st(key,it.n+" "+s)}</span>`});
-   h+=`</div>`;
-  }else{qtd[k]={n:it.n,p:it.p,u:it.u,q:0};h+=`<div class="one"><span class="por">${it.u}</span>${st(k,it.n)}</div>`}
-  h+=`</div>`;
- });
- h+=`</div>`;
+let h='<p class="dica">Toque para marcar. Quantidade e sabor você combina na conversa.</p>';
+MENU.forEach(([c,its])=>{
+ h+=`<section class="cat"><h2 class="caps">${c}</h2>`;
+ its.forEach(([n,p,u,s])=>{h+=`<button type="button" class="it" data-n="${n}" data-p="${p}" data-u="${u}"><b>${n} <i>_ R$${p}</i></b><small>${u}${s?" · "+s:""}</small></button>`});
+ h+="</section>";
 });
-$("menu").innerHTML=h;
-
-let pedVis=false;
-function atualiza(){
- let tot=0,n=0,li="";
- for(const k in qtd){const o=qtd[k];if(o.q>0){tot+=o.q*o.p;n+=o.q;li+=`<li><span>${o.q}× ${o.n}</span><i></i><span>${brl(o.q*o.p)}</span></li>`}}
- $("res").innerHTML=li||`<li class="vaz">Nenhum item ainda. Escolha no cardápio.</li>`;
- $("tot").textContent=brl(tot);$("bq").textContent=n;$("bt").textContent=brl(tot);
- $("barra").classList.toggle("on",n>0&&!pedVis);
- return {tot,n};
+h+='<p class="obs">Preços do cardápio de final de ano, sujeitos a confirmação.</p>';
+const menu=document.getElementById("menu"),btn=document.getElementById("btn"),cnt=document.getElementById("n");
+menu.innerHTML=h;
+function link(){
+ const sel=[...menu.querySelectorAll(".it.on")];
+ cnt.textContent=sel.length;btn.classList.toggle("tem",sel.length>0);
+ let t="Olá, (T)iguarias! Vi o cardápio de final de ano no site";
+ if(sel.length){t+=" e quero encomendar:\n\n"+sel.map(b=>`- ${b.dataset.n} (${b.dataset.u}) R$ ${b.dataset.p}`).join("\n")+"\n\nQuais datas vocês têm disponíveis?"}
+ else t+=" e gostaria de fazer uma encomenda.";
+ btn.href=`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`;
 }
-$("menu").addEventListener("click",e=>{
- const b=e.target.closest(".qt button");if(!b)return;
- const box=b.parentElement,o=qtd[box.dataset.k];
- o.q=Math.max(0,o.q+(b.textContent==="+"?1:-1));
- box.querySelector("output").textContent=o.q;box.classList.toggle("on",o.q>0);atualiza();
-});
-new IntersectionObserver(([en])=>{pedVis=en.isIntersecting;atualiza()},{threshold:.1}).observe($("pedido"));
-const hoje=new Date();hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());
-$("data").min=hoje.toISOString().slice(0,10);
-$("modo").addEventListener("change",e=>{$("lend").hidden=e.target.value!=="Entrega"});
-$("form").addEventListener("submit",e=>{
- e.preventDefault();
- const {tot,n}=atualiza(),nome=$("nome").value.trim(),data=$("data").value,modo=$("modo").value,end=$("end").value.trim(),obs=$("obs").value.trim();
- const err=!n?"Escolha pelo menos um item no cardápio.":!nome?"Informe seu nome.":!data?"Escolha a data.":(modo==="Entrega"&&!end)?"Informe o endereço de entrega.":"";
- $("erro").textContent=err;if(err)return;
- const [a,m,d]=data.split("-");
- let t=`Olá, (T)iguarias! Quero fazer uma encomenda do cardápio de final de ano.\n\nNome: ${nome}\nData: ${d}/${m}/${a}\n${modo}${modo==="Entrega"?": "+end:""}\n\nItens:\n`;
- for(const k in qtd){const o=qtd[k];if(o.q>0)t+=`- ${o.q}x ${o.n} (${o.u}): ${brl(o.q*o.p)}\n`}
- t+=`\nTotal: ${brl(tot)}`;if(obs)t+=`\n\nObservações: ${obs}`;
- window.open(`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`,"_blank","noopener");
-});
-const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{rootMargin:"0px 0px -6% 0px"});
-document.querySelectorAll(".rev").forEach(el=>io.observe(el));
-atualiza();
+menu.addEventListener("click",e=>{const b=e.target.closest(".it");if(!b)return;b.classList.toggle("on");link()});
+link();
 </script>
 </body>
 </html>
