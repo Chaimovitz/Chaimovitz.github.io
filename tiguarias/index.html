@@ -209,12 +209,14 @@ $("form").addEventListener("submit",e=>{
  const err=!n?"Adicione pelo menos um prato.":!nome?"Informe seu nome.":!data?"Escolha a data.":(modo==="Entrega"&&!end)?"Informe o endereço.":"";
  $("erro").textContent=err;if(err)return;
  const [a,m,d]=data.split("-");
- let t=`Olá, Chef Tiago! Pedido feito pelo site da (T)iguarias.\n\nNome: ${nome}\nData: ${d}/${m}/${a}\n${modo}${modo==="Entrega"?": "+end:""}\nPagamento: ${$("pag").value}\n`;
+ const R=v=>"R$ "+v.toFixed(2).replace(".",",").replace(/\B(?=(\d{3})+(?!\d))/g,".");
+ let t=`Olá, Chef Tiago! Novo pedido pelo site da (T)iguarias.\n\n*Cliente:* ${nome}\n*Data:* ${d}/${m}/${a}\n*${modo}*${modo==="Entrega"?": "+end:""}\n*Pagamento:* ${$("pag").value}\n`;
  ["Final de ano","Cardápio"].forEach(tag=>{
   const l=Object.values(IT).filter(o=>o.q>0&&o.t===tag);
-  if(l.length)t+=`\n${tag}:\n`+l.map(o=>`- ${o.q}x ${o.n}${o.d?" ("+o.d+")":""}${o.u?" · "+o.u:""}: ${brl(o.q*o.p)}`).join("\n")+"\n";
+  if(l.length)t+=`\n*${tag}*\n`+l.map(o=>`${o.q}x ${o.n}${o.d?" - "+o.d:""}${o.u?" ("+o.u+")":""}: ${R(o.q*o.p)}`).join("\n")+"\n";
  });
- t+=`\nTotal: ${brl(tot)}`;if(obs)t+=`\n\nObservações: ${obs}`;
+ t+=`\n*Total: ${R(tot)}*`;if(obs)t+=`\n\n*Observações:* ${obs}`;
+ t=t.replace(/\u00a0/g," ");
  window.open(`https://wa.me/${FONE}?text=${encodeURIComponent(t)}`,"_blank","noopener");
 });
 render();
