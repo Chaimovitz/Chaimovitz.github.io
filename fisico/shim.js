@@ -3,10 +3,10 @@ var KEY='fisico8m:v1';
 var store=null;
 try{store=JSON.parse(localStorage.getItem(KEY));}catch(e){}
 if(!store||typeof store!=='object')store={};
-['dias','testes','meus'].forEach(function(k){if(!store[k]||typeof store[k]!=='object')store[k]={};});
+['dias','testes','meus','treinos'].forEach(function(k){if(!store[k]||typeof store[k]!=='object')store[k]={};});
 try{var sd=window.__pfSeed;if(sd&&!localStorage.getItem('fisico8m:seeded')){['dias','testes','meus'].forEach(function(k){Object.keys(sd[k]||{}).forEach(function(id){if(!store[k][id])store[k][id]=sd[k][id];});});localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem('fisico8m:seeded','1');}}catch(e){}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
-window.__pfStore={get:function(){return store;},replace:function(s){store={dias:s.dias||{},testes:s.testes||{},meus:s.meus||{}};persist();api._all();}};
+window.__pfStore={get:function(){return store;},replace:function(s){store={dias:s.dias||{},testes:s.testes||{},meus:s.meus||{},treinos:s.treinos||{}};persist();api._all();}};
 var draws={},calcs={},onData=[],cache={};
 function raw(id){return Object.keys(store[id]||{}).map(function(k){return Object.assign({id:k},store[id][k]);});}
 function get(id){if(cache[id])return cache[id];var r;if(calcs[id]){var c=calcs[id];r={status:'ok',data:c.fn.apply(null,c.inputs.map(function(i){return get(i).data;}))};}else r={status:'ok',data:raw(id)};cache[id]=r;return r;}
@@ -22,9 +22,9 @@ var api={colors:['#C6FF3D','#3DD9FF'],
  draw:function(name,fn){if(fn){draws[name]={fn:fn,made:new Map()};return;}run(name);},
  _all:function(){cache={};onData.forEach(function(f){f();});Object.keys(draws).forEach(run);}};
 window.dash=api;
-function changed(){cache={};persist();clearTimeout(pending);pending=setTimeout(function(){api._all();},30);}
+function changed(col){cache={};persist();if(col==='treinos')return;clearTimeout(pending);pending=setTimeout(function(){api._all();},30);}
 window.claude={use:function(n){return Promise.resolve(n==='user'?{id:function(){return Promise.resolve('local');}}:{
- doc:function(p){return {set:function(row){var parts=p.split('/');var col=parts[parts.length-2],id=parts[parts.length-1];if(!store[col])store[col]={};store[col][id]=JSON.parse(JSON.stringify(row));changed();return Promise.resolve();}};},
+ doc:function(p){return {set:function(row){var parts=p.split('/');var col=parts[parts.length-2],id=parts[parts.length-1];if(!store[col])store[col]={};store[col][id]=JSON.parse(JSON.stringify(row));changed(col);return Promise.resolve();}};},
  collection:function(p){return {add:function(row){var col=p.split('/').pop();col=col==='alimentos'?'meus':col;if(!store[col])store[col]={};var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);store[col][id]=JSON.parse(JSON.stringify(row));changed();return Promise.resolve({id:id});}};}});}};
 new MutationObserver(function(ms){if(ms.some(function(m){return m.target.hidden===false;}))setTimeout(function(){Object.keys(draws).forEach(run);},0);}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['hidden']});
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){Object.keys(draws).forEach(run);},150);});

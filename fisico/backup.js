@@ -9,7 +9,7 @@ document.querySelectorAll('#pf-export').forEach(function(b){b.addEventListener('
 document.querySelectorAll('#pf-import').forEach(function(inp){inp.addEventListener('change',function(){
  var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();
  r.onload=function(){try{var d=JSON.parse(r.result);if(!d||typeof d!=='object'||!d.dias)throw new Error('x');
-  var cur=window.__pfStore.get();var out={dias:Object.assign({},cur.dias,d.dias),testes:Object.assign({},cur.testes,d.testes||{}),meus:Object.assign({},cur.meus,d.meus||{})};
+  var cur=window.__pfStore.get();var out={dias:Object.assign({},cur.dias,d.dias),testes:Object.assign({},cur.testes,d.testes||{}),meus:Object.assign({},cur.meus,d.meus||{}),treinos:Object.assign({},cur.treinos,d.treinos||{})};
   window.__pfStore.replace(out);window.PF.loaded=null;window.PF.loadDay(window.PF.day);msg('Importado: '+Object.keys(d.dias).length+' dias.');}catch(e){msg('Arquivo inválido.');}
   inp.value='';};
  r.readAsText(f);});});
