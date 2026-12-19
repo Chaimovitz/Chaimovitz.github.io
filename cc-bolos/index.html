@@ -23,7 +23,8 @@ h2{font:600 clamp(38px,5.6vw,76px)/1.02 var(--tit);letter-spacing:-.03em}
 h2 em{font-style:italic;font-weight:400;color:var(--lar2)}
 /* topo */
 .topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:12px max(16px,calc((100% - 1200px)/2));transition:background .4s,box-shadow .4s}
-.topo.solido{background:rgb(42 22 16/.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 rgb(255 244 230/.08)}
+.topo.solido{background:rgb(42 22 16/.96);box-shadow:0 1px 0 rgb(255 244 230/.08)}
+@media (min-width:961px){.topo.solido{background:rgb(42 22 16/.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marca img{width:42px;height:42px;border-radius:50%;object-fit:cover}
 .marca b{font:600 20px var(--tit);letter-spacing:-.01em}
@@ -68,7 +69,8 @@ h1 em{font-style:italic;font-weight:400;color:var(--lar)}
 .pontos button{width:34px;height:4px;border-radius:2px;border:0;background:rgb(255 244 230/.2);cursor:pointer;transition:background .3s;padding:0}
 .pontos button.on{background:var(--lar)}
 .cena{position:relative;height:min(80vh,760px)}
-.tt{position:absolute;left:50%;top:54%;width:var(--tw,520px);cursor:pointer;will-change:transform,filter;-webkit-tap-highlight-color:transparent}
+.tt{position:absolute;left:50%;top:54%;width:var(--tw,520px);cursor:pointer;will-change:transform;transform:translate3d(-50%,-50%,0);backface-visibility:hidden;-webkit-tap-highlight-color:transparent}
+.tt i{position:absolute;inset:0;background:#2a1610;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;opacity:0;will-change:opacity;pointer-events:none}
 .tt img{display:block;width:100%;height:auto;pointer-events:none;user-select:none;-webkit-user-drag:none}
 .tt::before{content:"";position:absolute;left:8%;right:8%;bottom:-4%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.6),transparent);z-index:-1}
 .cafe-cred{position:absolute;right:max(16px,calc((100% - 1200px)/2));bottom:18px;font-size:11px;color:rgb(233 210 184/.5)}
@@ -276,10 +278,10 @@ html:not(.js) .surge{opacity:1;transform:none}
       <a class="btn" id="querSabor" href="#encomenda">Quero o de limão</a>
     </div>
     <div class="cena" id="cena">
-      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de limão"><img src="tt-limao.webp" alt="Tortinha de limão com rodelas e raspas" width="900" height="712"></div>
-      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de chocolate"><img src="tt-chocolate.webp" alt="Tortinha de chocolate com confeitos" width="900" height="711"></div>
-      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de maracujá"><img src="tt-maracuja.webp" alt="Tortinha de maracujá com a polpa no centro" width="900" height="715"></div>
-      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de coco"><img src="tt-coco.webp" alt="Tortinha de coco com rosetas de chocolate" width="900" height="739"></div>
+      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de limão"><i style="--m:url(tt-limao.webp)"></i><img decoding="async" src="tt-limao.webp" alt="Tortinha de limão com rodelas e raspas" width="900" height="712"></div>
+      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de chocolate"><i style="--m:url(tt-chocolate.webp)"></i><img decoding="async" src="tt-chocolate.webp" alt="Tortinha de chocolate com confeitos" width="900" height="711"></div>
+      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de maracujá"><i style="--m:url(tt-maracuja.webp)"></i><img decoding="async" src="tt-maracuja.webp" alt="Tortinha de maracujá com a polpa no centro" width="900" height="715"></div>
+      <div class="tt" role="button" tabindex="0" aria-label="Tortinha de coco"><i style="--m:url(tt-coco.webp)"></i><img decoding="async" src="tt-coco.webp" alt="Tortinha de coco com rosetas de chocolate" width="900" height="727"></div>
     </div>
     <p class="cafe-cred">Imagens ilustrativas dos sabores do cardápio</p>
   </div>
@@ -459,19 +461,28 @@ html:not(.js) .surge{opacity:1;transform:none}
     c.querySelector('.voltar').addEventListener('click',function(){c.classList.remove('virado');vv.focus({preventScroll:true})});
     c.querySelector('.pedeBolo').addEventListener('click',function(){pre(k===2?'Buffet de café da tarde':'Bolo de festa')})});
   var ang=0,ativo=0,angRM=0;
-  var par=RM?[]:[].slice.call(document.querySelectorAll('[data-par]'));
-  function prog(){var r=cafe.getBoundingClientRect(),tot=cafe.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/tot))}
-  function irPara(i){if(RM){angRM=i*90;return}var top=cafe.offsetTop+(cafe.offsetHeight-innerHeight)*(i/3);scrollTo({top:top,behavior:RM?'auto':'smooth'})}
+  /* 60 fps: nada de ler layout dentro do loop; posições cacheadas, só transform e opacity, e só quando a seção está na tela */
+  var par=RM?[]:[].slice.call(document.querySelectorAll('[data-par]')).map(function(im){return {el:im,top:0,h:0}});
+  var cafeTop=0,cafeH=0,cel=innerWidth<960,zs=[-1,-1,-1,-1],somb=tts.map(function(t){return t.querySelector('i')});
+  function geo(){var y=scrollY;cafeTop=cafe.getBoundingClientRect().top+y;cafeH=cafe.offsetHeight;cel=innerWidth<960;par.forEach(function(o){var r=o.el.parentNode.getBoundingClientRect();o.top=r.top+y;o.h=r.height})}
+  geo();addEventListener('resize',function(){med();geo()});addEventListener('load',geo);if(window.ResizeObserver)new ResizeObserver(geo).observe(document.body);
+  function prog(){return Math.min(1,Math.max(0,(scrollY-cafeTop)/(cafeH-innerHeight)))}
+  function irPara(i){if(RM){angRM=i*90;return}scrollTo({top:cafeTop+(cafeH-innerHeight)*(i/3),behavior:'smooth'})}
   pts.forEach(function(b,i){b.addEventListener('click',function(){irPara(i)})});
+  var fino=matchMedia('(pointer:fine)').matches;
   function quadro(now){
-    var alvo=RM?angRM:prog()*270;ang+=(alvo-ang)*.09;
-    tx+=(mx-tx)*.06;ty+=(my-ty)*.06;
-    tts.forEach(function(t,k){var th=(k*90-ang)*Math.PI/180,d=Math.cos(th),f=(d+1)/2,f3=f*f*f,x=Math.sin(th)*cw*(innerWidth<960?.34:.38),y=-(1-f)*ch*.16+(RM?0:Math.sin(now/900+k)*6*f3),s=.42+.58*f3;
-      t.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) perspective(900px) rotateX('+(f3*(8+ty*-10)).toFixed(2)+'deg) rotateY('+(f3*tx*14).toFixed(2)+'deg) scale('+s.toFixed(3)+')';
-      t.style.filter='brightness('+(.35+.65*f3).toFixed(2)+') saturate('+(.6+.4*f3).toFixed(2)+')';t.style.zIndex=Math.round(f*100)});
-    var i=Math.max(0,Math.min(3,Math.round(ang/90)));
-    if(i!==ativo){sab[ativo].classList.remove('on');pts[ativo].classList.remove('on');ativo=i;sab[i].classList.add('on');pts[i].classList.add('on');qs.textContent='Quero o de '+nomes[i].toLowerCase()}
-    par.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){var q=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform='translate3d(0,'+(q*-7).toFixed(2)+'%,0)'}});
+    var y=scrollY,vh=innerHeight;
+    if(y+vh>cafeTop&&y<cafeTop+cafeH){
+      var alvo=RM?angRM:prog()*270;ang+=(alvo-ang)*.1;if(Math.abs(alvo-ang)<.01)ang=alvo;
+      if(fino){tx+=(mx-tx)*.06;ty+=(my-ty)*.06}
+      for(var k=0;k<4;k++){var th=(k*90-ang)*Math.PI/180,f=(Math.cos(th)+1)/2,f3=f*f*f,x=Math.sin(th)*cw*(cel?.34:.38),yy=-(1-f)*ch*.16+(RM?0:Math.sin(now/900+k)*6*f3),sc=.42+.58*f3;
+        tts[k].style.transform='translate3d(calc(-50% + '+x.toFixed(1)+'px),calc(-50% + '+yy.toFixed(1)+'px),0) perspective(900px) rotateX('+(f3*(8-ty*10)).toFixed(2)+'deg) rotateY('+(f3*tx*14).toFixed(2)+'deg) scale('+sc.toFixed(3)+')';
+        somb[k].style.opacity=((1-f3)*.72).toFixed(3);
+        var z=Math.round(f*100);if(z!==zs[k]){zs[k]=z;tts[k].style.zIndex=z}}
+      var i=Math.max(0,Math.min(3,Math.round(ang/90)));
+      if(i!==ativo){sab[ativo].classList.remove('on');pts[ativo].classList.remove('on');ativo=i;sab[i].classList.add('on');pts[i].classList.add('on');qs.textContent='Quero o de '+nomes[i].toLowerCase()}
+    }
+    for(var j=0;j<par.length;j++){var o=par[j];if(y+vh>o.top&&y<o.top+o.h){var q=(o.top-y+o.h/2-vh/2)/vh;o.el.style.transform='translate3d(0,'+(q*-7).toFixed(2)+'%,0)'}}
     requestAnimationFrame(quadro)}
   requestAnimationFrame(quadro);
   /* vitrine: a foto do bolo inclina com o mouse (2.5D) */
@@ -492,8 +503,8 @@ import * as THREE from 'three';
 const box=document.getElementById('medalha');
 try{
   const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  r.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:1.75));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+  const cel=innerWidth<700;const r=new THREE.WebGLRenderer({antialias:!cel||devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});
+  r.setPixelRatio(Math.min(devicePixelRatio,cel?1.5:1.75));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
   box.appendChild(r.domElement);
   const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,7.2);cam.lookAt(0,0,0);
   cena.add(new THREE.HemisphereLight(0xfff1dc,0x2a1610,1.1));
