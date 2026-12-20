@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brownie do Caio · Floripa</title>
+<link rel="preload" as="image" href="giro-60.avif" type="image/avif" fetchpriority="high">
 <meta name="description" content="Brownies recheados, mini brownies pra festa e caixas de presente no Itacorubi, Florianópolis. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -53,12 +54,10 @@ h1 em,h2 em{font-style:italic;color:var(--car)}
 .palco .flut{position:absolute;inset:0;animation:flut 6s ease-in-out infinite;will-change:transform}
 @keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 @media (prefers-reduced-motion:reduce){.palco .flut{animation:none}}
-.palco video,.palco .foto{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
-.palco video,.palco .foto{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;cursor:grab}
-.palco video{opacity:0;transition:opacity .25s}.palco.tocando video{opacity:1}
+.palco #b3d,.palco .foto{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.palco #b3d,.palco .foto{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover}
+.palco #b3d{opacity:0;transition:opacity .25s}.palco.tocando #b3d{opacity:1}
 .palco .foto{transition:opacity .2s .25s}.palco.tocando .foto{opacity:0}
-.palco video:active{cursor:grabbing}
-.palco video::-webkit-media-controls,.palco video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .palco .tag{position:absolute;left:-10px;bottom:6%;z-index:2;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px;transform:rotate(-3deg)}
 .palco .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
 .dica{position:absolute;right:0;bottom:0;font:700 .64rem 'Manrope';letter-spacing:.2em;text-transform:uppercase;color:var(--cre2);opacity:.7;display:flex;align-items:center;gap:8px}
@@ -186,9 +185,8 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
     <div class="palco" id="palco">
       <div class="flut">
       <img class="foto" src="giro-poster.webp" alt="" aria-hidden="true">
-      <video id="b3d" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="Brownie recheado girando, arraste para girar"><source src="giro-60.hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="giro-60.mp4" type="video/mp4"></video>
+      <img id="b3d" src="giro-60.avif" alt="Brownie recheado com creme de avelã girando devagar" fetchpriority="high" decoding="async" onload="this.closest('.palco').classList.add('tocando')" onerror="this.remove()">
       </div>
-      <p class="dica" aria-hidden="true"><span></span>arraste pra girar</p>
     </div>
   </div>
 </section>
@@ -300,21 +298,6 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.surge').forEach(function(x){io.observe(x)})}else document.querySelectorAll('.surge').forEach(function(x){x.classList.add('visto')});
 })();
 </script>
-<script>
-(function(){
-  var v=document.getElementById('b3d'),palco=document.getElementById('palco');if(!v)return;
-  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,drag=false,lx=0,vis=true,raf=0,alvo=0;
-  function go(){if(!RM&&vis&&!drag){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
-  if(RM){v.removeAttribute('autoplay');v.pause()}
-  v.addEventListener('playing',function(){palco.classList.add('tocando')});
-  palco.addEventListener('pointerdown',function(){if(v.paused&&!drag){var p=v.play();if(p&&p.catch)p.catch(function(){})}});
-  function seek(){raf=0;if(!v.seeking)v.currentTime=alvo;else raf=requestAnimationFrame(seek)}
-  v.addEventListener('pointerdown',function(e){if(!v.duration)return;drag=true;lx=e.clientX;alvo=v.currentTime;v.pause();v.setPointerCapture(e.pointerId)});
-  v.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;var D=v.duration;alvo=((alvo-dx/v.clientWidth*D*.9)%D+D)%D;if(!raf)raf=requestAnimationFrame(seek)});
-  function up(){if(!drag)return;drag=false;setTimeout(go,250)}
-  addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go();else v.pause()}).observe(palco);
-})();
-</script>
+
 </body>
 </html>
