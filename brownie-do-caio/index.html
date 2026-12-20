@@ -193,7 +193,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
     <article class="sab surge"><figure><img src="b6.webp" alt="Brownies na mesa com a caneca Brownie do Caio" loading="lazy"></figure><div><h3>Tradicional</h3><p>Meio amargo, puro chocolate, sem enfeite.</p></div></article>
     <article class="sab surge"><figure><img src="b1.webp" alt="Caixa com seis brownies de sabores variados" loading="lazy"></figure><div><h3>Caixa presente</h3><p>Seis sabores numa caixa pra dar de presente.</p></div></article>
   </div>
-  <div class="chips surge" aria-label="Sabores citados pelos clientes"><span>Meio amargo</span><span>Nutella</span><span>Chocolate branco</span><span>Confete</span><span>Doce de leite</span><span>Tradicional</span></div>
+  <div class="chips surge" aria-label="Sabores citados pelos clientes"><span>Meio amargo</span><span>Nutella</span><span>Chocolate branco</span><span>Confete</span><span>Doce de leite</span><span>Creme de avelã</span><span>Tradicional</span></div>
 </section>
 
 <section class="sec festa" id="festa">
@@ -202,7 +202,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
       <p class="eti">o sucesso da festa</p>
       <h2>Mini brownies pra <em>mesa de doces.</em></h2>
       <p>Cabem na forminha, duram mais que doce de brigadeiro e somem antes do parabéns. Tem cliente que pede em todo aniversário desde o começo.</p>
-      <ul><li>Mini brownies em forminha, com cobertura de chocolate, branco ou doce de leite</li><li>Bolo de brownie pra aniversário</li><li>Kits pra presentear convidados</li></ul>
+      <ul><li>Caixa com 16 mini brownies: chocolate branco, meio amargo, creme de avelã e tradicional</li><li>Mini brownies em forminha, com cobertura de chocolate, branco ou doce de leite</li><li>Bolo de brownie pra aniversário</li><li>Kits pra presentear convidados</li></ul>
       <blockquote>“Todas as festas de aniversário da minha filha, pedimos os mini brownies e servimos aos convidados. O preferido da Sara é o confete.”<cite>Jeh Dutra · avaliação no Google</cite></blockquote>
     </div>
     <div class="grade surge"><img src="b7.webp" alt="Mini brownies em forminhas com coberturas de chocolate e creme" loading="lazy"><img src="b5.webp" alt="Bolo de brownie de aniversário de um ano decorado com confetes" loading="lazy"></div>
@@ -235,7 +235,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
       </div>
       <p class="erro" id="pf-er" role="alert"></p>
       <button class="btn" type="submit">Enviar pedido no WhatsApp</button>
-      <p class="miuda">Abre o WhatsApp com tudo escrito. Fechado às terças.</p>
+      <p class="miuda">Abre o WhatsApp com tudo escrito. O Caio confirma valores e prazo por lá. Fechado às terças.</p>
     </form>
   </div>
 </section>
@@ -273,7 +273,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 </footer>
 <script>
 (function(){
-  var W='5548984575586',I=[['Brownie recheado','unidade',1],['Mini brownies pra festa','unidade',10],['Caixa presente (6 sabores)','caixa',1],['Bolo de brownie','bolo',1]],q={};
+  var W='5548984575586',I=[['Brownie recheado','unidade',1],['Caixa 16 mini brownies','caixa',1],['Mini brownies pra festa','unidade',10],['Caixa presente (6 sabores)','caixa',1],['Bolo de brownie','bolo',1]],q={};
   var box=document.getElementById('itens');
   box.innerHTML=I.map(function(x,i){return '<div class="it"><div><b>'+x[0]+'</b><span>por '+x[1]+(x[2]>1?', de '+x[2]+' em '+x[2]:'')+'</span></div><div class="q"><button type="button" data-i="'+i+'" data-d="-1" aria-label="Tirar '+x[0]+'">−</button><output id="o'+i+'">0</output><button type="button" data-i="'+i+'" data-d="1" aria-label="Pôr '+x[0]+'">+</button></div></div>'}).join('');
   box.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.dataset.i;q[i]=Math.max(0,(q[i]||0)+(+b.dataset.d)*I[i][2]);document.getElementById('o'+i).textContent=q[i]});
