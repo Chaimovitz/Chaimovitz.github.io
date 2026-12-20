@@ -50,11 +50,10 @@ h1 em,h2 em{font-style:italic;color:var(--car)}
 .foto-h .tag{position:absolute;left:-22px;bottom:44px;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px}
 .foto-h .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
 .palco{position:relative;aspect-ratio:1;width:100%;touch-action:pan-y}
-.palco canvas,.palco .poster{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
-.palco canvas{position:absolute;inset:-9%;width:118%!important;height:118%!important;cursor:grab;opacity:0;transition:opacity 1s var(--ease)}
-.palco canvas.ok{opacity:1}.palco canvas:active{cursor:grabbing}
-.palco .poster{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;transition:opacity .8s}
-.palco.on .poster{opacity:0;pointer-events:none}
+.palco video{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.palco video{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;cursor:grab;background:transparent}
+.palco video:active{cursor:grabbing}
+.palco video::-webkit-media-controls,.palco video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .palco .tag{position:absolute;left:-10px;bottom:6%;z-index:2;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px;transform:rotate(-3deg)}
 .palco .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
 .dica{position:absolute;right:0;bottom:0;font:700 .64rem 'Manrope';letter-spacing:.2em;text-transform:uppercase;color:var(--cre2);opacity:.7;display:flex;align-items:center;gap:8px}
@@ -180,8 +179,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
       <p class="cita">“Melhor brownie de Floripa disparado.” <span>Vitoria Collares, no Google</span></p>
     </div>
     <div class="palco" id="palco">
-      <canvas id="b3d" aria-label="Brownie recheado girando, arraste para girar" role="img"></canvas>
-      <img class="poster" src="giro/d/000.webp" alt="Brownie recheado com creme de avelã" fetchpriority="high">
+      <video id="b3d" src="giro-1080.mp4" poster="giro-poster.webp" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="Brownie recheado girando, arraste para girar"></video>
       <p class="dica" aria-hidden="true"><span></span>arraste pra girar</p>
     </div>
   </div>
@@ -296,28 +294,17 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 </script>
 <script>
 (function(){
-  var cv=document.getElementById('b3d'),palco=document.getElementById('palco');if(!cv)return;
-  var N=96,cel=innerWidth<700,dir=cel?'giro/m/':'giro/d/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var ctx=cv.getContext('2d'),F=new Array(N),ok=0,pos=0,vel=0,drag=false,lx=0,last=0,sp=0,spT=0;
-  function pad(i){return ('00'+i).slice(-3)}
-  function load(i,cb){var im=new Image();im.decoding='async';im.onload=function(){F[i]=im;ok++;cb&&cb()};im.src=dir+pad(i)+'.webp'}
-  function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()}
-  function near(i){for(var k=0;k<N;k++){var a=F[(i+k)%N];if(a)return a;var b=F[(i-k+N)%N];if(b)return b}return null}
-  function draw(){var i=((Math.round(pos)%N)+N)%N,im=F[i]||near(i);if(!im)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height)}
-  load(0,function(){size();cv.classList.add('ok');palco.classList.add('on');
-    // carrega o resto intercalado: a volta fica completa rápido e vai ganhando quadros
-    var ord=[],st=[8,4,2,1];st.forEach(function(s){for(var i=0;i<N;i+=s)if(ord.indexOf(i)<0)ord.push(i)});
-    var j=0;(function nx(){var b=0;while(j<ord.length&&b<6){if(!F[ord[j]])load(ord[j]);j++;b++}if(j<ord.length)setTimeout(nx,60)})()});
-  new ResizeObserver(size).observe(cv);
-  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;vel=0;cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;var d=-dx*N/cv.clientWidth*.9;pos+=d;vel=d});
-  addEventListener('pointerup',function(){drag=false});
-  function onS(){spT=scrollY}addEventListener('scroll',onS,{passive:true});onS();sp=spT;
-  var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(palco);
-  function tick(t){requestAnimationFrame(tick);if(!vis||!ok)return;var dt=Math.min((t-(last||t))/1000,.05);last=t;
-    if(!drag){vel*=.92;pos+=vel+(RM?0:dt*N/14)}
-    var ds=spT-sp;sp+=ds*.15;pos+=ds*.15*N/900;draw()}
-  requestAnimationFrame(tick);
+  var v=document.getElementById('b3d'),palco=document.getElementById('palco');if(!v)return;
+  var RM=matchMedia('(prefers-reduced-motion:reduce)').matches,drag=false,lx=0,vis=true,raf=0,alvo=0;
+  function go(){if(!RM&&vis&&!drag){var p=v.play();if(p&&p.catch)p.catch(function(){})}}
+  if(RM){v.removeAttribute('autoplay');v.pause()}
+  v.addEventListener('loadeddata',function(){palco.classList.add('on')});
+  function seek(){raf=0;if(!v.seeking)v.currentTime=alvo;else raf=requestAnimationFrame(seek)}
+  v.addEventListener('pointerdown',function(e){if(!v.duration)return;drag=true;lx=e.clientX;alvo=v.currentTime;v.pause();v.setPointerCapture(e.pointerId)});
+  v.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;var D=v.duration;alvo=((alvo-dx/v.clientWidth*D*.9)%D+D)%D;if(!raf)raf=requestAnimationFrame(seek)});
+  function up(){if(!drag)return;drag=false;setTimeout(go,250)}
+  addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis)go();else v.pause()}).observe(palco);
 })();
 </script>
 </body>
