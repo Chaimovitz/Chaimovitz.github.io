@@ -10,7 +10,7 @@
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js" crossorigin>
-<link rel="modulepreload" href="brownie3d.js?v=3">
+<link rel="modulepreload" href="brownie3d.js?v=4">
 <meta name="description" content="Brownies recheados, mini brownies pra festa e caixas de presente no Itacorubi, Florianópolis. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -333,7 +333,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 })();
 </script>
 
-<script type="module" src="brownie3d.js?v=3"></script>
+<script type="module" src="brownie3d.js?v=4"></script>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pedir]');if(!b)return;var i=b.getAttribute('data-pedir'),m=document.querySelector('#itens button[data-i="'+i+'"][data-d="1"]');if(m)m.click();document.getElementById('pedido').scrollIntoView({behavior:'smooth'});var it=m&&m.closest('.it');if(it){it.style.transition='background .6s';it.style.background='rgba(217,71,43,.12)';setTimeout(function(){it.style.background=''},1400)}});
 </script>

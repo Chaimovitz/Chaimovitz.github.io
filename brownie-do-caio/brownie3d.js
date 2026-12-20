@@ -8,7 +8,13 @@ import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const palco=document.getElementById('palco'),cv=document.getElementById('b3d');
 cv.style.opacity=0;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+// plano B: se o 3D não rodar, o brownie aparece em foto com a mesma entrada (só em caso de falha)
+let ok=false;
+function planoB(){if(ok||palco.querySelector('.bw'))return;const im=new Image();im.className='bw';im.alt='';im.src='brownie.webp';
+  im.style.cssText='position:absolute;left:6%;top:14%;width:88%;opacity:0;transform:translateY(4%) scale(.9);transition:opacity 1.2s,transform 1.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));pointer-events:none';
+  im.onload=()=>requestAnimationFrame(()=>{im.style.opacity=1;im.style.transform='none';palco.classList.add('tocando')});cv.parentNode.appendChild(im)}
+setTimeout(planoB,10000);
+let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){planoB();throw e}
 r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NoToneMapping;
 const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(28,1,.01,100);
 const pivo=new THREE.Group();cena.add(pivo);
@@ -26,8 +32,8 @@ const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.load('brownie.glb
   cam.position.set(0,1.02,3.3);cam.lookAt(0,-.03,0);
   // sobe a textura e compila antes de mostrar: a entrada não engasga
   m.traverse(o=>{if(o.isMesh&&o.material.map)r.initTexture(o.material.map)});r.compile(cena,cam);
-  requestAnimationFrame(()=>{t0=performance.now();palco.classList.add('tocando')});
-},undefined,e=>console.warn('modelo 3D indisponível',e));
+  ok=true;requestAnimationFrame(()=>{t0=performance.now();palco.classList.add('tocando')});
+},undefined,e=>{console.warn('modelo 3D indisponível',e);planoB()});
 
 let K=1,t0=0,ang=-.6,vel=0,drag=0,x0=0,y0=0,lx=0,ult=-1e9,last=0,vis=true,sy=scrollY;
 const AUTO=.35; // rad/s
