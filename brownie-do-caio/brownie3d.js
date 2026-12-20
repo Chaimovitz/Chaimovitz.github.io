@@ -6,6 +6,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const palco=document.getElementById('palco'),cv=document.getElementById('b3d');
+cv.style.opacity=0;
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
 r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.NoToneMapping;
@@ -15,7 +16,7 @@ const pivo=new THREE.Group();cena.add(pivo);
 function tam(){const b=cv.getBoundingClientRect(),w=Math.max(1,Math.round(b.width));r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()}
 new ResizeObserver(tam).observe(cv);tam();
 
-const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.load('brownie.glb',g=>{
+const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);L.load('brownie.glb?v=3',g=>{
   const m=g.scene;
   // textura "Shaded" já traz a luz da foto: material sem iluminação preserva o realismo
   m.traverse(o=>{if(o.isMesh){const t=o.material.map||o.material.emissiveMap;if(t){t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy()}
