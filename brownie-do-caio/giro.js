@@ -18,8 +18,11 @@
 
   function tam(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.round(r.width*d);if(w&&cv.width!==w){cv.width=cv.height=w;desenhado=-1}}
   new ResizeObserver(tam).observe(cv);
+  // ângulo real de cada quadro (medido): velocidade constante, sem os pulos do vídeo original
+  var U=[0,.0222,.0409,.0640,.0846,.1060,.1266,.1492,.1708,.1940,.2166,.2395,.2708,.2911,.3121,.3346,.3546,.3763,.3960,.4148,.4348,.4549,.4746,.4940,.5223,.5423,.5622,.5835,.6037,.6233,.6429,.6629,.6831,.7011,.7203,.7386,.7680,.7911,.8091,.8262,.8451,.8682,.8865,.9048,.9231,.9395,.9574,.9756,1];
+  function quadroDe(p){var u=p/(N-1),i=0;while(i<N-2&&U[i+1]<u)i++;return i+Math.max(0,Math.min(1,(u-U[i])/(U[i+1]-U[i])))}
   function q(i){if(F[i])return F[i];for(var s=1;s<N;s++){if(F[i-s])return F[i-s];if(F[i+s])return F[i+s]}return null}
-  function desenha(){var p=Math.max(0,Math.min(N-1,pos));if(Math.abs(p-desenhado)<.004)return;
+  function desenha(){var p=quadroDe(Math.max(0,Math.min(N-1,pos)));if(Math.abs(p-desenhado)<.004)return;
     var a=Math.floor(p),t=p-a,A=q(a),B=F[Math.min(N-1,a+1)],w=cv.width;if(!A||!w)return;desenhado=p;
     ctx.imageSmoothingQuality='high';ctx.globalAlpha=1;ctx.drawImage(A,0,0,w,w);
     if(B&&B!==A&&t>.01){ctx.globalAlpha=t;ctx.drawImage(B,0,0,w,w);ctx.globalAlpha=1}} // mistura de quadros: 60 fps sem degrau
@@ -52,7 +55,7 @@
     // mola da inclinação quando o arrasto passa do limite: o giro "continua" em perspectiva e volta
     overV+=(-over*110-overV*13)*dt;over+=overV*dt;over=Math.max(-N*.3,Math.min(N*.3,over));
     hx+=(thx-hx)*Math.min(1,dt*4);hy+=(thy-hy)*Math.min(1,dt*4);
-    var ry=over/(N-1)*36+hx*7,rx=-hy*5,fy=RM?0:Math.sin(t/1400)*1.2;
+    var ry=over/(N-1)*36+hx*7,rx=-hy*5,fy=RM?0:Math.sin(t/1600)*.8;
     gira.style.transform='perspective(1100px) translateY('+fy.toFixed(2)+'%) rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)';
     desenha()}
   requestAnimationFrame(tick);
