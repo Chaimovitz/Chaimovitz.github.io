@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brownie do Caio · Floripa</title>
-<link rel="preload" as="image" href="giro/047.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="poster.avif" type="image/avif" fetchpriority="high">
 <meta name="description" content="Brownies recheados, mini brownies pra festa e caixas de presente no Itacorubi, Florianópolis. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -100,7 +100,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 .halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(217,71,43,.28),rgba(217,160,102,.08) 45%,transparent 70%);filter:blur(10px);animation:pulsa 5s ease-in-out infinite}
 @keyframes pulsa{50%{transform:scale(1.06);opacity:.8}}
 .gira{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
-.gira .foto,.gira canvas{position:absolute;inset:-6%;width:112%;height:112%;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}
+.gira .foto{position:absolute;inset:-6%;width:112%;height:112%;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}.gira canvas{position:absolute;inset:0;width:100%;height:100%}
 .gira canvas{opacity:0;transition:opacity .3s;cursor:grab;touch-action:pan-y}
 .gira canvas:active{cursor:grabbing}
 .palco.tocando canvas{opacity:1}.palco.tocando .foto{opacity:0;transition:opacity .2s .3s}
@@ -211,7 +211,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
     <div class="palco" id="palco">
       <div class="halo" aria-hidden="true"></div>
       <div class="gira" id="gira">
-        <img class="foto" src="giro/047.avif" alt="" aria-hidden="true" fetchpriority="high">
+        <img class="foto" src="poster.avif" alt="" aria-hidden="true" fetchpriority="high">
         <canvas id="b3d" role="img" aria-label="Brownie recheado com creme de avelã. Arraste para girar."></canvas>
       </div>
       <p class="dica" aria-hidden="true"><i></i>arraste o brownie</p>
@@ -258,8 +258,8 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
     <div class="polar surge"><img src="b4.webp" alt="Brownie e caneca Brownie do Caio numa bandeja ao sol" loading="lazy"><span>desde a pandemia</span></div>
     <div class="surge">
       <p class="eti">Nossa história</p>
-      <h2>Começou na pandemia, <em>numa cozinha de casa.</em></h2>
-      <p>Uma receita que a família e os amigos não paravam de pedir. Um pedido virou dez, dez viraram festa, e hoje o brownie do Caio roda Floripa inteira.</p>
+      <h2>Nasceu na pandemia. <em>E ficou.</em></h2>
+      <p>O Brownie do Caio começou durante a pandemia, no Itacorubi. Hoje tem nota 4,9 no Google e lugar garantido em festa de aniversário.</p>
     </div>
   </div>
 </section>
@@ -328,50 +328,8 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 })();
 </script>
 
-<script>
-/* Brownie 3D: sequência de quadros fotorrealistas num canvas.
-   Funciona sem vídeo (modo economia do iPhone), segue o dedo/mouse, gira com a rolagem e tem inércia. */
-(function(){
-  var cv=document.getElementById('b3d'),palco=document.getElementById('palco'),gira=document.getElementById('gira');if(!cv)return;
-  var N=94,DIR='giro/',EXT='.avif',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  var ctx=cv.getContext('2d'),F=new Array(N),carregados=0;
-  var pos=(N-1)/2,vel=0,drag=false,lx=0,ultimoToque=-1e9,fase=0,amp=(N-1)/2*.96,over=0,overV=0,tilt=0,lastT=0,sy=scrollY;
-  function nome(i){return DIR+('00'+i).slice(-3)+EXT}
-  function carrega(i){if(F[i]!==undefined)return;F[i]=null;var im=new Image();im.decoding='async';im.onload=function(){F[i]=im;carregados++;if(carregados===1)liga()};im.src=nome(i)}
-  // ordem: centro, extremos e depois refinando (a volta inteira fica disponível cedo)
-  var ordem=[],passos=[16,8,4,2,1];passos.forEach(function(p){for(var i=0;i<N;i+=p)if(ordem.indexOf(i)<0)ordem.push(i)});if(ordem.indexOf(N-1)<0)ordem.splice(1,0,N-1);
-  var mid=Math.round((N-1)/2);ordem.splice(ordem.indexOf(mid),1);ordem.unshift(mid);
-  var k=0;(function lote(){for(var b=0;b<8&&k<ordem.length;b++,k++)carrega(ordem[k]);if(k<ordem.length)setTimeout(lote,40)})();
-  function liga(){tam();palco.classList.add('tocando')}
-  function tam(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);var w=Math.round(r.width*d);if(cv.width!==w){cv.width=w;cv.height=w}}
-  new ResizeObserver(tam).observe(cv);
-  function quadro(i){if(F[i])return F[i];for(var s=1;s<N;s++){if(F[i-s])return F[i-s];if(F[i+s])return F[i+s]}return null}
-  function desenha(){var p=Math.max(0,Math.min(N-1,pos)),a=Math.floor(p),b=Math.min(N-1,a+1),t=p-a,A=quadro(a),B=F[b];if(!A)return;var w=cv.width;
-    ctx.globalAlpha=1;ctx.drawImage(A,0,0,w,w);if(B&&B!==A&&t>.02){ctx.globalAlpha=t;ctx.drawImage(B,0,0,w,w);ctx.globalAlpha=1}}
-  // arrastar: o brownie acompanha o dedo; passando do limite, a perspectiva continua o giro e volta com mola
-  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;vel=0;palco.classList.add('mexeu');cv.setPointerCapture&&cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;var d=dx/cv.clientWidth*(N-1)*1.25;
-    var np=pos+d;if(np<0||np>N-1){over+=d*.5;np=Math.max(0,Math.min(N-1,np))}pos=np;vel=d;ultimoToque=performance.now()});
-  function solta(){if(!drag)return;drag=false;ultimoToque=performance.now()}
-  addEventListener('pointerup',solta);addEventListener('pointercancel',solta);
-  // rolar a página também gira
-  addEventListener('scroll',function(){var d=scrollY-sy;sy=scrollY;if(!drag){vel+=d*.012*(N/100);ultimoToque=performance.now()-900}},{passive:true});
-  var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(palco);
-  function tick(t){requestAnimationFrame(tick);var dt=Math.min((t-(lastT||t))/1000,.05);lastT=t;if(!vis||!carregados)return;
-    var parado=t-ultimoToque;
-    if(!drag){
-      pos+=vel;vel*=Math.pow(.05,dt);
-      if(pos<0){pos=0;over+=vel*.4;vel=0}else if(pos>N-1){pos=N-1;over+=vel*.4;vel=0}
-      if(!RM&&parado>1600&&Math.abs(vel)<.05){ // volta suave para o vaivém automático
-        fase+=dt*1.15;var alvo=(N-1)/2+amp*Math.sin(fase);var mix=Math.min(1,(parado-1600)/1400);pos+=(alvo-pos)*mix*Math.min(1,dt*3.2)}
-      else if(parado<=1600){fase=Math.asin(Math.max(-1,Math.min(1,(pos-(N-1)/2)/amp)))}
-    }
-    overV+=(-over*120-overV*14)*dt;over+=overV*dt;over=Math.max(-N*.35,Math.min(N*.35,over));
-    var tl=over/(N-1)*40;if(Math.abs(tl-tilt)>.01){tilt=tl;gira.style.transform='perspective(900px) rotateY('+tilt.toFixed(2)+'deg)'}
-    desenha()}
-  requestAnimationFrame(tick);
-})();
-</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module" src="brownie3d.js"></script>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pedir]');if(!b)return;var i=b.getAttribute('data-pedir'),m=document.querySelector('#itens button[data-i="'+i+'"][data-d="1"]');if(m)m.click();document.getElementById('pedido').scrollIntoView({behavior:'smooth'});var it=m&&m.closest('.it');if(it){it.style.transition='background .6s';it.style.background='rgba(217,71,43,.12)';setTimeout(function(){it.style.background=''},1400)}});
 </script>
