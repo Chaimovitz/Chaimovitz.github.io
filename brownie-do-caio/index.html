@@ -53,6 +53,7 @@ h1 em,h2 em{font-style:italic;color:var(--car)}
 .palco video,.palco .foto{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
 .palco video,.palco .foto{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;cursor:grab}
 .palco video{opacity:0;transition:opacity .4s}.palco.tocando video{opacity:1}
+.palco .foto{transition:opacity .4s .3s}.palco.tocando .foto{opacity:0}
 .palco video:active{cursor:grabbing}
 .palco video::-webkit-media-controls,.palco video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .palco .tag{position:absolute;left:-10px;bottom:6%;z-index:2;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px;transform:rotate(-3deg)}
@@ -181,7 +182,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
     </div>
     <div class="palco" id="palco">
       <img class="foto" src="giro-poster.webp" alt="" aria-hidden="true">
-      <video id="b3d" src="giro-1080.mp4" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="Brownie recheado girando, arraste para girar"></video>
+      <video id="b3d" src="giro-1080.mp4?v=2" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="Brownie recheado girando, arraste para girar"></video>
       <p class="dica" aria-hidden="true"><span></span>arraste pra girar</p>
     </div>
   </div>
