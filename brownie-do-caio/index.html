@@ -49,12 +49,12 @@ h1 em,h2 em{font-style:italic;color:var(--car)}
 .foto-h::before{content:'';position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(217,160,102,.35);border-radius:28px;z-index:-1}
 .foto-h .tag{position:absolute;left:-22px;bottom:44px;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px}
 .foto-h .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
-.palco{position:relative;aspect-ratio:1/1.02;width:100%;touch-action:pan-y}
-.palco canvas{position:absolute;inset:-6% -10%;width:120%!important;height:112%!important;cursor:grab;opacity:0;transition:opacity 1.2s var(--ease)}
+.palco{position:relative;aspect-ratio:1;width:100%;touch-action:pan-y}
+.palco canvas,.palco .poster{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.palco canvas{position:absolute;inset:-9%;width:118%!important;height:118%!important;cursor:grab;opacity:0;transition:opacity 1s var(--ease)}
 .palco canvas.ok{opacity:1}.palco canvas:active{cursor:grabbing}
-.palco .poster{position:absolute;inset:8%;width:84%;height:84%;object-fit:cover;border-radius:24px;transition:opacity .8s}
+.palco .poster{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;transition:opacity .8s}
 .palco.on .poster{opacity:0;pointer-events:none}
-.palco::before{content:'';position:absolute;left:50%;top:52%;width:78%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(217,160,102,.22);box-shadow:inset 0 0 120px rgba(217,71,43,.12)}
 .palco .tag{position:absolute;left:-10px;bottom:6%;z-index:2;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px;transform:rotate(-3deg)}
 .palco .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
 .dica{position:absolute;right:0;bottom:0;font:700 .64rem 'Manrope';letter-spacing:.2em;text-transform:uppercase;color:var(--cre2);opacity:.7;display:flex;align-items:center;gap:8px}
@@ -180,8 +180,8 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
       <p class="cita">“Melhor brownie de Floripa disparado.” <span>Vitoria Collares, no Google</span></p>
     </div>
     <div class="palco" id="palco">
-      <canvas id="b3d" aria-label="Brownie recheado em 3D, arraste para girar" role="img"></canvas>
-      <img class="poster" src="b0.webp" alt="Brownie recheado com creme de chocolate">
+      <canvas id="b3d" aria-label="Brownie recheado girando, arraste para girar" role="img"></canvas>
+      <img class="poster" src="giro/d/000.webp" alt="Brownie recheado com creme de avelã" fetchpriority="high">
       <p class="dica" aria-hidden="true"><span></span>arraste pra girar</p>
     </div>
   </div>
@@ -294,59 +294,31 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.surge').forEach(function(x){io.observe(x)})}else document.querySelectorAll('.surge').forEach(function(x){x.classList.add('visto')});
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-const cv=document.getElementById('b3d'),palco=document.getElementById('palco');
-try{
-const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cel=innerWidth<700;
-const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
-r.setPixelRatio(Math.min(devicePixelRatio,cel?1.6:1.8));r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1;
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,1.9,5.6);cam.lookAt(0,0,0);
-const pm=new THREE.PMREMGenerator(r);sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-sc.add(new THREE.HemisphereLight(0xffe2c4,0x1a0d08,.45));
-const key=new THREE.DirectionalLight(0xffe0bc,2.8);key.position.set(3,5,4);sc.add(key);
-const rim=new THREE.PointLight(0xe0533a,22,12);rim.position.set(-3.2,1.4,-2.2);sc.add(rim);
-const rim2=new THREE.PointLight(0xd9a066,14,10);rim2.position.set(3,.6,-2.5);sc.add(rim2);
-const piv=new THREE.Group();sc.add(piv);let FL=-.75;
-// sombra de contato
-const sh=document.createElement('canvas');sh.width=sh.height=128;const sx=sh.getContext('2d'),gr=sx.createRadialGradient(64,64,6,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.8)');gr.addColorStop(.55,'rgba(0,0,0,.35)');gr.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,128,128);
-const shadow=new THREE.Mesh(new THREE.PlaneGeometry(3.4,3.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;sc.add(shadow);
-// farelos
-function rnd(s){return function(){s=(s*16807)%2147483647;return (s-1)/2147483646}}
-const ci=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.03,0),new THREE.MeshStandardMaterial({color:0x2a140b,roughness:.9}),cel?14:22),d=new THREE.Object3D(),Rc=rnd(19);sc.add(ci);
-let ready=false;
-new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('brownie.glb',g=>{const m=g.scene;
-  m.traverse(o=>{if(o.isMesh){const t=o.material;t.envMapIntensity=.4;t.metalness=0;if(t.color)t.color.setRGB(.68,.56,.5);if(t.map){t.map.anisotropy=r.capabilities.getMaxAnisotropy()}if(t.normalScale)t.normalScale.set(1.3,1.3)}});
-  const b=new THREE.Box3().setFromObject(m),s=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3());
-  const k=2.35/Math.max(s.x,s.z);m.position.sub(c);const w=new THREE.Group();w.add(m);w.scale.setScalar(k);piv.add(w);
-  FL=-s.y*k/2-.02;shadow.position.y=FL;
-  for(let i=0;i<ci.count;i++){const a=Rc()*6.28,rr=1.35+Rc()*.7;d.position.set(Math.cos(a)*rr,FL+.02,Math.sin(a)*rr);d.rotation.set(Rc()*3,Rc()*3,Rc()*3);const q=.6+Rc()*1.3;d.scale.set(q,q*.7,q);d.updateMatrix();ci.setMatrixAt(i,d.matrix)}ci.instanceMatrix.needsUpdate=true;
-  ready=true});
-// interação: arrastar gira, ponteiro inclina, rolar vira o brownie
-let rotY=-.5,vel=0,drag=false,lx=0,tx=0,ty=0,cx=0,cy=0,sp=0,spT=0;
-cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.setPointerCapture(e.pointerId)});
-cv.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-lx;lx=e.clientX;vel=dx*.006;rotY+=vel}});
-addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
-function onScroll(){spT=Math.min(1,scrollY/(innerHeight*.8))}addEventListener('scroll',onScroll,{passive:true});onScroll();
-function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);cam.aspect=w/h;cam.fov=cam.aspect<1?34:30;cam.updateProjectionMatrix()}
-new ResizeObserver(size).observe(cv);size();
-let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting},{rootMargin:'100px'}).observe(palco);
-const clk=new THREE.Clock();let intro=0,shown=false;
-function frame(){requestAnimationFrame(frame);if(!ready||(!vis&&shown))return;const dt=Math.min(clk.getDelta(),.05),t=clk.elapsedTime;
-  intro=Math.min(1,intro+dt*.9);const ei=1-Math.pow(1-intro,3);
-  if(!drag){vel*=.94;rotY+=vel+(RM?0:dt*.25)}
-  cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;sp+=(spT-sp)*.08;
-  piv.rotation.set(.05+cy*.16+sp*.35,rotY+cx*.5+sp*1.4,cx*-.05);
-  piv.position.y=(RM?0:Math.sin(t*1.1)*.04)+(1-ei)*.5+sp*.15;piv.scale.setScalar(.85+.15*ei);
-  shadow.material.opacity=.95-sp*.3;
-  r.render(sc,cam);if(!shown){shown=true;cv.classList.add('ok');palco.classList.add('on')}}
-frame();
-}catch(e){console.warn('3D indisponível',e)}
+<script>
+(function(){
+  var cv=document.getElementById('b3d'),palco=document.getElementById('palco');if(!cv)return;
+  var N=96,cel=innerWidth<700,dir=cel?'giro/m/':'giro/d/',RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var ctx=cv.getContext('2d'),F=new Array(N),ok=0,pos=0,vel=0,drag=false,lx=0,last=0,sp=0,spT=0;
+  function pad(i){return ('00'+i).slice(-3)}
+  function load(i,cb){var im=new Image();im.decoding='async';im.onload=function(){F[i]=im;ok++;cb&&cb()};im.src=dir+pad(i)+'.webp'}
+  function size(){var r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()}
+  function near(i){for(var k=0;k<N;k++){var a=F[(i+k)%N];if(a)return a;var b=F[(i-k+N)%N];if(b)return b}return null}
+  function draw(){var i=((Math.round(pos)%N)+N)%N,im=F[i]||near(i);if(!im)return;ctx.clearRect(0,0,cv.width,cv.height);ctx.drawImage(im,0,0,cv.width,cv.height)}
+  load(0,function(){size();cv.classList.add('ok');palco.classList.add('on');
+    // carrega o resto intercalado: a volta fica completa rápido e vai ganhando quadros
+    var ord=[],st=[8,4,2,1];st.forEach(function(s){for(var i=0;i<N;i+=s)if(ord.indexOf(i)<0)ord.push(i)});
+    var j=0;(function nx(){var b=0;while(j<ord.length&&b<6){if(!F[ord[j]])load(ord[j]);j++;b++}if(j<ord.length)setTimeout(nx,60)})()});
+  new ResizeObserver(size).observe(cv);
+  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;vel=0;cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-lx;lx=e.clientX;var d=-dx*N/cv.clientWidth*.9;pos+=d;vel=d});
+  addEventListener('pointerup',function(){drag=false});
+  function onS(){spT=scrollY}addEventListener('scroll',onS,{passive:true});onS();sp=spT;
+  var vis=true;new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(palco);
+  function tick(t){requestAnimationFrame(tick);if(!vis||!ok)return;var dt=Math.min((t-(last||t))/1000,.05);last=t;
+    if(!drag){vel*=.92;pos+=vel+(RM?0:dt*N/14)}
+    var ds=spT-sp;sp+=ds*.15;pos+=ds*.15*N/900;draw()}
+  requestAnimationFrame(tick);
+})();
 </script>
 </body>
 </html>
