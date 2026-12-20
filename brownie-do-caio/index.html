@@ -50,10 +50,13 @@ h1 em,h2 em{font-style:italic;color:var(--car)}
 .foto-h .tag{position:absolute;left:-22px;bottom:44px;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px}
 .foto-h .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
 .palco{position:relative;aspect-ratio:1;width:100%;touch-action:pan-y}
+.palco .flut{position:absolute;inset:0;animation:flut 6s ease-in-out infinite;will-change:transform}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media (prefers-reduced-motion:reduce){.palco .flut{animation:none}}
 .palco video,.palco .foto{-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
 .palco video,.palco .foto{position:absolute;inset:-9%;width:118%;height:118%;object-fit:cover;cursor:grab}
-.palco video{opacity:0;transition:opacity .4s}.palco.tocando video{opacity:1}
-.palco .foto{transition:opacity .4s .3s}.palco.tocando .foto{opacity:0}
+.palco video{opacity:0;transition:opacity .25s}.palco.tocando video{opacity:1}
+.palco .foto{transition:opacity .2s .25s}.palco.tocando .foto{opacity:0}
 .palco video:active{cursor:grabbing}
 .palco video::-webkit-media-controls,.palco video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
 .palco .tag{position:absolute;left:-10px;bottom:6%;z-index:2;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px;transform:rotate(-3deg)}
@@ -181,8 +184,10 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
       <p class="cita">“Melhor brownie de Floripa disparado.” <span>Vitoria Collares, no Google</span></p>
     </div>
     <div class="palco" id="palco">
+      <div class="flut">
       <img class="foto" src="giro-poster.webp" alt="" aria-hidden="true">
-      <video id="b3d" src="giro-1080.mp4?v=2" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="Brownie recheado girando, arraste para girar"></video>
+      <video id="b3d" muted playsinline loop autoplay preload="auto" disablepictureinpicture aria-label="Brownie recheado girando, arraste para girar"><source src="giro-60.hevc.mp4" type='video/mp4; codecs="hvc1"'><source src="giro-60.mp4" type="video/mp4"></video>
+      </div>
       <p class="dica" aria-hidden="true"><span></span>arraste pra girar</p>
     </div>
   </div>
