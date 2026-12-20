@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brownie do Caio · Floripa</title>
-<link rel="preload" as="image" href="giro/069.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="brownie.webp" type="image/webp" fetchpriority="high">
 <meta name="description" content="Brownies recheados, mini brownies pra festa e caixas de presente no Itacorubi, Florianópolis. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -100,10 +100,11 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 .halo{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,rgba(217,71,43,.28),rgba(217,160,102,.08) 45%,transparent 70%);filter:blur(10px);animation:pulsa 5s ease-in-out infinite}
 @keyframes pulsa{50%{transform:scale(1.06);opacity:.8}}
 .gira{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
-.gira .foto,.gira canvas{position:absolute;inset:-6%;width:112%;height:112%;-webkit-mask-image:radial-gradient(closest-side,#000 64%,transparent 100%);mask-image:radial-gradient(closest-side,#000 64%,transparent 100%)}
-.gira canvas{opacity:0;transition:opacity .3s;cursor:grab;touch-action:pan-y}
-.gira canvas:active{cursor:grabbing}
-.palco.tocando canvas{opacity:1}.palco.tocando .foto{opacity:0;transition:opacity .2s .3s}
+.gira{cursor:grab;touch-action:pan-y;transform-style:preserve-3d}.gira:active{cursor:grabbing}
+.bw,.brilho{position:absolute;left:6%;top:14%;width:88%;height:auto;aspect-ratio:1600/1249}
+.bw{filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));-webkit-user-drag:none;pointer-events:none}
+.brilho{-webkit-mask:url(brownie.webp) center/100% 100% no-repeat;mask:url(brownie.webp) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 30%,rgba(255,226,190,.22) 46%,rgba(255,240,220,.05) 54%,transparent 66%) var(--bx,50%) 0/250% 100% no-repeat;mix-blend-mode:screen;pointer-events:none}
+.sombra{position:absolute;left:18%;right:18%;bottom:9%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);will-change:transform}
 .dica{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(22,11,7,.6);border:1px solid var(--lin);font:700 .7rem 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:var(--cre);white-space:nowrap;pointer-events:none;transition:opacity .5s}
 @supports (backdrop-filter:blur(4px)){.dica{backdrop-filter:blur(6px)}}
 .dica i{display:block;width:26px;height:2px;background:var(--car);position:relative;animation:seta 1.6s ease-in-out infinite}
@@ -210,9 +211,10 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
     </div>
     <div class="palco" id="palco">
       <div class="halo" aria-hidden="true"></div>
-      <div class="gira" id="gira">
-        <img class="foto" src="giro/069.avif" alt="" aria-hidden="true" fetchpriority="high">
-        <canvas id="b3d" role="img" aria-label="Brownie recheado com creme de avelã. Arraste para girar."></canvas>
+      <div class="sombra" id="sombra" aria-hidden="true"></div>
+      <div class="gira" id="gira" role="img" aria-label="Brownie recheado com creme de avelã. Arraste para girar.">
+        <img class="bw" src="brownie.webp" alt="" width="1600" height="1249" fetchpriority="high" draggable="false">
+        <i class="brilho" id="brilho"></i>
       </div>
       <p class="dica" aria-hidden="true"><i></i>arraste o brownie</p>
     </div>
