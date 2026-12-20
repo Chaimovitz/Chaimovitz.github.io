@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brownie do Caio · Floripa</title>
-<link rel="preload" as="image" href="brownie.webp" type="image/webp" fetchpriority="high">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="preload" href="brownie.glb" as="fetch" crossorigin fetchpriority="high">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/utils/BufferGeometryUtils.js" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/meshopt_decoder.module.js" crossorigin>
+<link rel="modulepreload" href="brownie3d.js">
 <meta name="description" content="Brownies recheados, mini brownies pra festa e caixas de presente no Itacorubi, Florianópolis. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
@@ -101,9 +107,7 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 @keyframes pulsa{50%{transform:scale(1.06);opacity:.8}}
 .gira{position:absolute;inset:0;transform-origin:50% 55%;will-change:transform}
 .gira{cursor:grab;touch-action:pan-y;transform-style:preserve-3d}.gira:active{cursor:grabbing}
-.bw{position:absolute;left:6%;top:14%;width:88%;height:auto;aspect-ratio:1600/1249}
-.bw{filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));-webkit-user-drag:none;pointer-events:none}
-#b3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s;touch-action:pan-y}.palco.tocando #b3d{opacity:1}.palco.tocando .bw{opacity:0;transition:opacity .6s}
+#b3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;touch-action:pan-y}.sombra{opacity:0;transition:opacity 1.2s .2s}.palco.tocando .sombra{opacity:1}
 .sombra{position:absolute;left:18%;right:18%;bottom:9%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);will-change:transform}
 .dica{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(22,11,7,.6);border:1px solid var(--lin);font:700 .7rem 'Manrope';letter-spacing:.16em;text-transform:uppercase;color:var(--cre);white-space:nowrap;pointer-events:none;transition:opacity .5s}
 @supports (backdrop-filter:blur(4px)){.dica{backdrop-filter:blur(6px)}}
@@ -213,7 +217,6 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
       <div class="halo" aria-hidden="true"></div>
       <div class="sombra" id="sombra" aria-hidden="true"></div>
       <div class="gira" id="gira" role="img" aria-label="Brownie recheado com creme de avelã. Arraste para girar.">
-        <img class="bw" src="brownie.webp" alt="" width="1600" height="1249" fetchpriority="high" draggable="false">
         <canvas id="b3d"></canvas>
       </div>
       <p class="dica" aria-hidden="true"><i></i>arraste o brownie</p>
@@ -330,7 +333,6 @@ footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 })();
 </script>
 
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module" src="brownie3d.js"></script>
 <script>
 document.addEventListener('click',function(e){var b=e.target.closest('[data-pedir]');if(!b)return;var i=b.getAttribute('data-pedir'),m=document.querySelector('#itens button[data-i="'+i+'"][data-d="1"]');if(m)m.click();document.getElementById('pedido').scrollIntoView({behavior:'smooth'});var it=m&&m.closest('.it');if(it){it.style.transition='background .6s';it.style.background='rgba(217,71,43,.12)';setTimeout(function(){it.style.background=''},1400)}});
