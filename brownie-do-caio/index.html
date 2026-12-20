@@ -59,7 +59,8 @@ h1 em,h2 em{font-style:italic;color:var(--car)}
 .q output{min-width:30px;text-align:center;font-weight:800}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
 label{display:block;font:800 .68rem 'Manrope';letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px;color:#8a5a3c}
-input,select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e0cbb4;font:500 .96rem 'Manrope';background:#fffaf3;color:var(--g1)}
+input,select{display:block;box-sizing:border-box;max-width:100%;min-width:0;width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e0cbb4;font:500 .96rem 'Manrope';background:#fffaf3;color:var(--g1)}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 input:focus,select:focus{outline:none;border-color:var(--ver);box-shadow:0 0 0 3px rgba(217,71,43,.15)}
 .erro{color:var(--ver);font-weight:700;min-height:1.4em;margin:14px 0 4px;font-size:.9rem}
 .caixa .btn{width:100%}
