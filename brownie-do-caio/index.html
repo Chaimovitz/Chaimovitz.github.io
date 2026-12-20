@@ -6,149 +6,144 @@
 <title>Brownie do Caio · Floripa</title>
 <meta name="description" content="Brownies recheados, mini brownies pra festa e caixas de presente no Itacorubi, Florianópolis. Peça pelo WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
 <style>
-:root{--choco:#2b1710;--choco2:#3d2318;--cacau:#6b3a22;--creme:#fbf3e8;--creme2:#f3e3cc;--verm:#d8442a;--doce:#e7a14a;--tinta:#2b1710}
+:root{--g0:#160b07;--g1:#1f110b;--g2:#2a170f;--g3:#3a2116;--ver:#d9472b;--ver2:#ef6a4a;--car:#d9a066;--car2:#f0c48a;--cre:#f7ecdc;--cre2:#cdb7a2;--lin:rgba(247,236,220,.12);--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{font-family:'DM Sans',system-ui,sans-serif;background:var(--creme);color:var(--tinta);line-height:1.55;overflow-x:hidden}
+body{font-family:'Manrope',system-ui,sans-serif;background:var(--g1);color:var(--cre);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
 .wrap{width:min(1120px,100% - 32px);margin-inline:auto}
-h1,h2,h3{font-family:'Bagel Fat One',system-ui;font-weight:400;line-height:1.02;letter-spacing:-.01em}
-.mao{font-family:'Caveat',cursive;font-size:1.6rem;color:var(--verm);line-height:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--verm);color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;border:0;cursor:pointer;font:700 1rem 'DM Sans',sans-serif;box-shadow:0 4px 0 #9e2c18;transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #9e2c18}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #9e2c18}
-.btn.claro{background:var(--creme);color:var(--choco);box-shadow:0 4px 0 var(--creme2)}
-/* selo */
-.selo{width:44px;height:44px;border-radius:50%;background:var(--creme);border:3px solid var(--choco);display:grid;place-items:center;position:relative;flex:none}
-.selo::before{content:'';position:absolute;inset:3px;border-radius:50%;border:1.5px dashed var(--cacau)}
-.selo span{font:400 .5rem 'Bagel Fat One';background:var(--verm);color:#fff;padding:1px 4px;position:relative;letter-spacing:.04em}
-/* topo */
-.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,calc((100% - 1120px)/2));transition:background .25s,box-shadow .25s}
-.topo.solido{background:rgba(43,23,16,.94);backdrop-filter:blur(8px);box-shadow:0 4px 20px rgba(0,0,0,.2)}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--creme)}
-.marca b{font:400 1.25rem 'Bagel Fat One'}
-.topo nav{display:flex;gap:22px}
-.topo nav a{color:var(--creme);text-decoration:none;font-weight:500;font-size:.95rem;opacity:.85}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;line-height:.98;letter-spacing:-.015em}
+h1 em,h2 em{font-style:italic;color:var(--car)}
+.mao{font-family:'Caveat',cursive;font-size:1.7rem;color:var(--car);line-height:1}
+.eti{font:800 .72rem 'Manrope';letter-spacing:.22em;text-transform:uppercase;color:var(--ver2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ver);color:#fff;text-decoration:none;padding:14px 24px;border-radius:999px;border:0;cursor:pointer;font:700 .95rem 'Manrope',sans-serif;transition:transform .3s var(--ease),background .3s,box-shadow .3s;box-shadow:0 10px 30px -10px rgba(217,71,43,.7)}
+.btn:hover{background:var(--ver2);transform:translateY(-2px)}
+.btn.claro{background:transparent;color:var(--cre);border:1.5px solid rgba(247,236,220,.35);box-shadow:none}
+.btn.claro:hover{border-color:var(--cre);background:rgba(247,236,220,.06)}
+.selo{width:42px;height:42px;border-radius:50%;background:var(--cre);border:3px solid var(--g3);display:grid;place-items:center;position:relative;flex:none;box-shadow:0 0 0 1.5px var(--car)}
+.selo::before{content:'';position:absolute;inset:3px;border-radius:50%;border:1.2px dashed #8a5a3c}
+.selo span{font:800 .48rem 'Manrope';background:var(--ver);color:#fff;padding:1px 4px;position:relative;letter-spacing:.08em}
+.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,calc((100% - 1120px)/2));transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.topo.solido{background:rgba(22,11,7,.92);border-color:var(--lin)}
+@media (min-width:901px){.topo.solido{backdrop-filter:blur(10px)}}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca b{font:400 1.45rem 'Instrument Serif';letter-spacing:-.01em}
+.topo nav{display:flex;gap:28px}
+.topo nav a{text-decoration:none;font:700 .72rem 'Manrope';letter-spacing:.18em;text-transform:uppercase;opacity:.75;transition:opacity .2s}
 .topo nav a:hover{opacity:1}
-.topo .btn{padding:10px 18px;font-size:.9rem}
-/* abertura */
-.abre{background:var(--choco);color:var(--creme);padding:110px 0 70px;position:relative;overflow:hidden}
-.abre::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:36px;background:var(--creme);clip-path:polygon(0 100%,0 40%,5% 70%,10% 35%,15% 65%,20% 30%,25% 60%,30% 40%,35% 70%,40% 35%,45% 62%,50% 30%,55% 65%,60% 38%,65% 70%,70% 32%,75% 60%,80% 40%,85% 68%,90% 35%,95% 62%,100% 40%,100% 100%)}
-.abre .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.abre h1{font-size:clamp(2.8rem,6.4vw,5.4rem);margin:10px 0 18px}
-.abre h1 em{font-style:normal;color:var(--doce)}
-.abre .sub{font-size:1.12rem;max-width:30em;opacity:.88}
-.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.nota{margin-top:26px;display:flex;align-items:center;gap:10px;font-size:.95rem;opacity:.9}
-.nota b{font:400 1.6rem 'Bagel Fat One';color:var(--doce)}
-.nota i{color:var(--doce);font-style:normal;letter-spacing:2px}
+.topo .btn{padding:10px 18px;font-size:.85rem}
+.abre{background:radial-gradient(60% 70% at 72% 45%,rgba(217,71,43,.22),transparent 70%),radial-gradient(50% 60% at 15% 90%,rgba(217,160,102,.10),transparent 70%),var(--g0);padding:120px 0 90px;position:relative;overflow:hidden}
+.abre::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,var(--g1));pointer-events:none}
+.abre .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.abre h1{font-size:clamp(3.4rem,7.6vw,6.6rem);margin:12px 0 22px}
+.abre .sub{font-size:1.08rem;max-width:30em;color:var(--cre2)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.nota{margin-top:28px;display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--cre2)}
+.nota b{font:400 2rem 'Instrument Serif';color:var(--cre)}
+.nota i{color:var(--car);font-style:normal;letter-spacing:2px}
 .foto-h{position:relative}
-.foto-h img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%;transform:rotate(2deg);box-shadow:0 30px 60px rgba(0,0,0,.45)}
-.foto-h .tag{position:absolute;left:-18px;bottom:40px;background:var(--verm);color:#fff;padding:12px 16px;border-radius:16px;transform:rotate(-5deg);font-weight:700;box-shadow:0 10px 20px rgba(0,0,0,.3);max-width:220px;line-height:1.25}
-.foto-h .tag small{display:block;font-weight:400;opacity:.85;font-size:.8rem}
-.cred{font-size:.72rem;opacity:.6;margin-top:10px;text-align:right}
-/* seções */
-.sec{padding:90px 0}
-.cab{max-width:640px;margin-bottom:40px}
+.foto-h img{border-radius:24px;aspect-ratio:4/5;object-fit:cover;width:100%;box-shadow:0 40px 80px -20px rgba(0,0,0,.7),0 0 0 1px var(--lin)}
+.foto-h::before{content:'';position:absolute;inset:-14px 14px 14px -14px;border:1px solid rgba(217,160,102,.35);border-radius:28px;z-index:-1}
+.foto-h .tag{position:absolute;left:-22px;bottom:44px;background:var(--cre);color:var(--g1);padding:14px 18px;border-radius:14px;font:400 1.25rem/1.15 'Instrument Serif';font-style:italic;box-shadow:0 20px 40px rgba(0,0,0,.45);max-width:240px}
+.foto-h .tag small{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--ver);margin-top:6px}
+.cred{font-size:.7rem;color:var(--cre2);opacity:.6;margin-top:12px;text-align:right}
+.sec{padding:110px 0;position:relative}
+.cab{max-width:660px;margin-bottom:48px}
 .cab.centro{margin-inline:auto;text-align:center}
-.cab h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:6px 0 12px;color:var(--choco)}
-.cab p{font-size:1.06rem;color:#5a4034}
-/* sabores */
+.cab h2,.festa h2,.hist h2,.onde h2{font-size:clamp(2.6rem,5.4vw,4.2rem);margin:10px 0 14px}
+.cab p{font-size:1.04rem;color:var(--cre2)}
+#sabores{background:var(--g1)}
 .sabores{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.sab{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--creme2),0 12px 30px rgba(43,23,16,.08);transition:transform .2s}
-.sab:hover{transform:translateY(-4px) rotate(-.5deg)}
-.sab img{aspect-ratio:1;object-fit:cover;width:100%}
-.sab div{padding:16px 18px 18px}
-.sab h3{font-size:1.3rem;color:var(--choco)}
-.sab p{font-size:.93rem;color:#5a4034;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:36px}
-.chips span{background:var(--creme2);border:2px solid var(--choco);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.92rem}
-.chips span:nth-child(3n+1){background:#fff}
-.chips span:nth-child(3n+2){background:#f6d9b4}
-/* festa */
-.festa{background:var(--choco2);color:var(--creme);position:relative}
-.festa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.festa h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:6px 0 16px}
-.festa p{opacity:.88;font-size:1.06rem}
-.festa ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
-.festa li{display:flex;gap:10px;align-items:flex-start}
-.festa li::before{content:'';width:14px;height:14px;border-radius:4px;background:var(--doce);flex:none;margin-top:6px;transform:rotate(45deg)}
-.grade{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grade img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%}
-.grade img:nth-child(2){margin-top:40px}
-.festa blockquote{border-left:4px solid var(--doce);padding:10px 16px;background:rgba(255,255,255,.06);border-radius:0 12px 12px 0;font-size:.98rem}
-.festa cite{display:block;font-style:normal;font-size:.82rem;opacity:.7;margin-top:6px}
-/* história */
-.hist .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
-.polar{background:#fff;padding:14px 14px 50px;border-radius:6px;box-shadow:0 18px 40px rgba(43,23,16,.18);transform:rotate(-3deg);position:relative;max-width:420px}
+.sab{background:var(--g2);border-radius:20px;overflow:hidden;border:1px solid var(--lin);transition:transform .5s var(--ease),border-color .3s}
+.sab:hover{transform:translateY(-6px);border-color:rgba(217,160,102,.45)}
+.sab figure{overflow:hidden}
+.sab img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .8s var(--ease)}
+.sab:hover img{transform:scale(1.06)}
+.sab div{padding:18px 20px 22px}
+.sab h3{font-size:1.65rem}
+.sab p{font-size:.9rem;color:var(--cre2);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:40px}
+.chips span{border:1px solid rgba(217,160,102,.4);border-radius:999px;padding:8px 16px;font:600 .85rem 'Manrope';color:var(--car2)}
+.festa{background:radial-gradient(50% 60% at 85% 50%,rgba(217,71,43,.14),transparent 70%),var(--g0)}
+.festa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.festa p{color:var(--cre2);font-size:1.04rem}
+.festa ul{list-style:none;margin:24px 0 30px;display:grid;gap:12px}
+.festa li{display:flex;gap:12px;align-items:flex-start}
+.festa li::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--ver);flex:none;margin-top:10px;box-shadow:0 0 0 4px rgba(217,71,43,.2)}
+.grade{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grade img{border-radius:18px;aspect-ratio:3/4;object-fit:cover;width:100%;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+.grade img:nth-child(2){margin-top:48px}
+.festa blockquote{border-left:2px solid var(--car);padding:4px 0 4px 18px;font:400 1.35rem/1.3 'Instrument Serif';font-style:italic;color:var(--cre)}
+.festa cite{display:block;font:700 .68rem 'Manrope';font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--car);margin-top:10px}
+.hist{background:var(--g1)}
+.hist .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.polar{background:var(--cre);padding:14px 14px 54px;border-radius:4px;box-shadow:0 40px 70px -20px rgba(0,0,0,.8);transform:rotate(-3deg);position:relative;max-width:420px}
 .polar img{aspect-ratio:1;object-fit:cover;width:100%}
-.polar span{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:600 1.5rem 'Caveat';color:var(--cacau)}
-.hist h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:6px 0 16px;color:var(--choco)}
-.hist p{font-size:1.06rem;color:#4a342a;margin-bottom:14px}
-.cr{font-size:.75rem;color:#8a6f62}
-/* pedido */
-.pedido{background:var(--creme2)}
-.caixa{background:#fff;border-radius:26px;padding:28px;max-width:640px;margin-inline:auto;box-shadow:0 4px 0 #e3cdb0,0 20px 50px rgba(43,23,16,.1);border:2px solid var(--choco)}
-.it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px dashed #e3cdb0}
-.it b{display:block;font-size:1.02rem}
-.it span{font-size:.85rem;color:#7a5f52}
-.q{display:flex;align-items:center;gap:6px;background:var(--creme);border-radius:999px;padding:4px}
-.q button{width:34px;height:34px;border-radius:50%;border:2px solid var(--choco);background:#fff;font:700 1.1rem 'DM Sans';cursor:pointer;color:var(--choco)}
-.q button:hover{background:var(--doce)}
-.q output{min-width:30px;text-align:center;font-weight:700}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
-label{display:block;font-size:.82rem;font-weight:700;margin-bottom:6px;color:var(--cacau)}
-input,select{width:100%;padding:12px 14px;border-radius:12px;border:2px solid #e3cdb0;font:500 .98rem 'DM Sans';background:var(--creme);color:var(--tinta)}
-input:focus,select:focus{outline:none;border-color:var(--verm)}
-.erro{color:var(--verm);font-weight:700;min-height:1.4em;margin:14px 0 4px;font-size:.92rem}
+.polar span{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:600 1.6rem 'Caveat';color:#6b3a22}
+.hist p{font-size:1.04rem;color:var(--cre2);margin-bottom:14px}
+.cr{font-size:.72rem!important;opacity:.6}
+.pedido{background:radial-gradient(60% 50% at 50% 0%,rgba(217,160,102,.12),transparent 70%),var(--g0)}
+.caixa{background:var(--cre);color:var(--g1);border-radius:24px;padding:32px;max-width:640px;margin-inline:auto;box-shadow:0 50px 100px -30px rgba(0,0,0,.8)}
+.it{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #e4d3bf}
+.it b{display:block;font:400 1.35rem 'Instrument Serif'}
+.it span{font-size:.82rem;color:#7a5f52}
+.q{display:flex;align-items:center;gap:6px}
+.q button{width:36px;height:36px;border-radius:50%;border:1.5px solid #cdb39a;background:#fff;font:700 1.05rem 'Manrope';cursor:pointer;color:var(--g1);transition:background .2s,border-color .2s,color .2s}
+.q button:hover{background:var(--ver);border-color:var(--ver);color:#fff}
+.q output{min-width:30px;text-align:center;font-weight:800}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+label{display:block;font:800 .68rem 'Manrope';letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px;color:#8a5a3c}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e0cbb4;font:500 .96rem 'Manrope';background:#fffaf3;color:var(--g1)}
+input:focus,select:focus{outline:none;border-color:var(--ver);box-shadow:0 0 0 3px rgba(217,71,43,.15)}
+.erro{color:var(--ver);font-weight:700;min-height:1.4em;margin:14px 0 4px;font-size:.9rem}
 .caixa .btn{width:100%}
-.miuda{text-align:center;font-size:.82rem;color:#7a5f52;margin-top:10px}
-/* avaliações */
+.miuda{text-align:center;font-size:.8rem;color:#7a5f52;margin-top:10px}
+#avaliacoes{background:var(--g1)}
 .revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rev{background:#fff;border-radius:20px;padding:24px;box-shadow:0 2px 0 var(--creme2),0 10px 26px rgba(43,23,16,.07)}
-.rev .est{color:var(--doce);letter-spacing:3px}
-.rev q{display:block;margin:10px 0 14px;font-size:1.02rem;quotes:'“' '”'}
-.rev p{font-size:.85rem;color:#7a5f52;font-weight:700}
-/* onde */
-.onde{background:var(--choco);color:var(--creme)}
-.onde .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.onde h2{font-size:clamp(2.1rem,4.6vw,3.4rem);margin:6px 0 20px}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:20px}
-.info h3{font:700 .8rem 'DM Sans';text-transform:uppercase;letter-spacing:.1em;color:var(--doce);margin-bottom:4px}
-.horas{list-style:none;display:grid;gap:2px;max-width:420px}
-.horas li{display:flex;justify-content:space-between;padding:7px 12px;border-radius:8px;font-size:.95rem}
-.horas li.hj{background:rgba(231,161,74,.18);font-weight:700}
-.onde figure img{border-radius:24px;aspect-ratio:1;object-fit:cover;width:100%;transform:rotate(-2deg)}
-footer{background:#1d0f0a;color:#cdb9ab;text-align:center;padding:40px 16px 100px;font-size:.88rem}
-footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
+.rev{background:var(--g2);border:1px solid var(--lin);border-radius:20px;padding:28px}
+.rev .est{color:var(--car);letter-spacing:3px;font-size:.9rem}
+.rev q{display:block;margin:12px 0 16px;font:400 1.35rem/1.3 'Instrument Serif';quotes:'“' '”'}
+.rev p{font:700 .68rem 'Manrope';letter-spacing:.14em;text-transform:uppercase;color:var(--car)}
+.onde{background:radial-gradient(50% 60% at 20% 50%,rgba(217,71,43,.14),transparent 70%),var(--g0)}
+.onde .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.info h3{font:800 .68rem 'Manrope';text-transform:uppercase;letter-spacing:.18em;color:var(--ver2);margin-bottom:6px}
+.info p{color:var(--cre2)}
+.horas{list-style:none;display:grid;gap:2px;max-width:420px;border-top:1px solid var(--lin)}
+.horas li{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--lin);font-size:.92rem;color:var(--cre2)}
+.horas li.hj{color:var(--car2);font-weight:800}
+.onde figure img{border-radius:24px;aspect-ratio:1;object-fit:cover;width:100%;box-shadow:0 40px 80px -20px rgba(0,0,0,.8)}
+footer{background:#0f0705;color:var(--cre2);text-align:center;padding:44px 16px 100px;font-size:.85rem;border-top:1px solid var(--lin)}
+footer b{font:400 1.6rem 'Instrument Serif';color:var(--cre)}
 .barra{display:none}
-/* entrada */
-.js .surge{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .surge{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .js .surge.visto{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .surge{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:900px){
   .topo nav{display:none}
-  .abre{padding:96px 0 64px}
-  .abre .wrap,.festa .wrap,.hist .wrap,.onde .wrap{grid-template-columns:1fr;gap:36px}
+  .abre{padding:100px 0 70px}
+  .abre .wrap,.festa .wrap,.hist .wrap,.onde .wrap{grid-template-columns:1fr;gap:40px}
   .foto-h{max-width:420px;margin-inline:auto;width:100%}
   .foto-h .tag{left:-6px}
+  .foto-h::before{inset:-10px 10px 10px -10px}
   .sabores{grid-template-columns:1fr 1fr}
   .revs{grid-template-columns:1fr}
   .polar{margin-inline:auto}
-  .sec{padding:70px 0}
+  .sec{padding:80px 0}
 }
 @media (max-width:560px){
   .topo .btn{display:none}
   .sabores{gap:12px}
-  .sab div{padding:12px}
-  .sab h3{font-size:1.08rem}
-  .sab p{font-size:.85rem}
+  .sab div{padding:12px 14px 16px}
+  .sab h3{font-size:1.3rem}
+  .sab p{font-size:.82rem}
   .g2,.info{grid-template-columns:1fr}
-  .caixa{padding:20px 16px}
-  .barra{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:30}
+  .caixa{padding:22px 18px}
+  .barra{display:block;position:fixed;left:16px;right:16px;bottom:14px;z-index:30;transition:opacity .3s,transform .3s}
+  .barra.fora{opacity:0;transform:translateY(20px);pointer-events:none}
   .barra .btn{width:100%}
 }
 </style>
@@ -165,7 +160,7 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
   <div class="wrap">
     <div>
       <p class="mao">feito com capricho no Itacorubi</p>
-      <h1>O brownie que faz <em>Floripa</em> voltar.</h1>
+      <h1>O brownie que faz Floripa <em>voltar.</em></h1>
       <p class="sub">Casquinha crocante, miolo molhadinho e recheio generoso. Brownies inteiros, mini brownies pra festa e caixas pra presentear, direto da cozinha do Caio.</p>
       <div class="acoes"><a class="btn" href="#pedido">Encomendar agora</a><a class="btn claro" href="#sabores">Ver sabores</a></div>
       <div class="nota"><b>4,9</b><i>★★★★★</i> no Google</div>
@@ -179,12 +174,12 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
 </section>
 
 <section class="sec wrap" id="sabores">
-  <div class="cab centro surge"><p class="mao">escolhe o seu</p><h2>Brownie de verdade, do jeito que tem que ser.</h2><p>Massa densa de chocolate, recheios cremosos e aquela casquinha que racha na primeira mordida.</p></div>
+  <div class="cab centro surge"><p class="eti">escolhe o seu</p><h2>Brownie de verdade, <em>do jeito que tem que ser.</em></h2><p>Massa densa de chocolate, recheios cremosos e aquela casquinha que racha na primeira mordida.</p></div>
   <div class="sabores">
-    <article class="sab surge"><img src="b3.webp" alt="Brownie recheado de creme de avelã" loading="lazy"><div><h3>Recheados</h3><p>Corta e o recheio aparece inteiro, generoso.</p></div></article>
-    <article class="sab surge"><img src="b2.webp" alt="Brownies recheados com creme branco" loading="lazy"><div><h3>Chocolate branco</h3><p>O favorito de muita mãe por aí.</p></div></article>
-    <article class="sab surge"><img src="b6.webp" alt="Brownies na mesa com a caneca Brownie do Caio" loading="lazy"><div><h3>Tradicional</h3><p>Meio amargo, puro chocolate, sem enfeite.</p></div></article>
-    <article class="sab surge"><img src="b1.webp" alt="Caixa com seis brownies de sabores variados" loading="lazy"><div><h3>Caixa presente</h3><p>Seis sabores numa caixa pra dar de presente.</p></div></article>
+    <article class="sab surge"><figure><img src="b3.webp" alt="Brownie recheado de creme de avelã" loading="lazy"></figure><div><h3>Recheados</h3><p>Corta e o recheio aparece inteiro, generoso.</p></div></article>
+    <article class="sab surge"><figure><img src="b2.webp" alt="Brownies recheados com creme branco" loading="lazy"></figure><div><h3>Chocolate branco</h3><p>O favorito de muita mãe por aí.</p></div></article>
+    <article class="sab surge"><figure><img src="b6.webp" alt="Brownies na mesa com a caneca Brownie do Caio" loading="lazy"></figure><div><h3>Tradicional</h3><p>Meio amargo, puro chocolate, sem enfeite.</p></div></article>
+    <article class="sab surge"><figure><img src="b1.webp" alt="Caixa com seis brownies de sabores variados" loading="lazy"></figure><div><h3>Caixa presente</h3><p>Seis sabores numa caixa pra dar de presente.</p></div></article>
   </div>
   <div class="chips surge" aria-label="Sabores citados pelos clientes"><span>Meio amargo</span><span>Nutella</span><span>Chocolate branco</span><span>Confete</span><span>Doce de leite</span><span>Tradicional</span></div>
 </section>
@@ -192,8 +187,8 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
 <section class="sec festa" id="festa">
   <div class="wrap">
     <div class="surge">
-      <p class="mao" style="color:var(--doce)">o sucesso da festa</p>
-      <h2>Mini brownies pra mesa de doces.</h2>
+      <p class="eti">o sucesso da festa</p>
+      <h2>Mini brownies pra <em>mesa de doces.</em></h2>
       <p>Cabem na forminha, duram mais que doce de brigadeiro e somem antes do parabéns. Tem cliente que pede em todo aniversário desde o começo.</p>
       <ul><li>Mini brownies em forminha, com cobertura de chocolate, branco ou doce de leite</li><li>Bolo de brownie pra aniversário</li><li>Kits pra presentear convidados</li></ul>
       <blockquote>“Todas as festas de aniversário da minha filha, pedimos os mini brownies e servimos aos convidados. O preferido da Sara é o confete.”<cite>Jeh Dutra · avaliação no Google</cite></blockquote>
@@ -206,8 +201,8 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
   <div class="wrap">
     <div class="polar surge"><img src="b4.webp" alt="Brownie e caneca Brownie do Caio numa bandeja ao sol" loading="lazy"><span>desde a pandemia</span></div>
     <div class="surge">
-      <p class="mao">nossa história</p>
-      <h2>Começou na pandemia. Ficou por causa de vocês.</h2>
+      <p class="eti">nossa história</p>
+      <h2>Começou na pandemia. <em>Ficou por causa de vocês.</em></h2>
       <p>O Brownie do Caio nasceu em plena pandemia, numa cozinha de casa, com uma receita que a família e os amigos não paravam de pedir. Um pedido virou dez, dez viraram festa, e hoje o brownie roda Floripa inteira.</p>
       <p>Graças a Deus e a cada cliente que indica pra alguém, a gente segue crescendo, sem perder o capricho de cada pedaço.</p>
       <p class="cr">Foto: Brownie do Caio (Google)</p>
@@ -217,7 +212,7 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
 
 <section class="sec pedido" id="pedido">
   <div class="wrap">
-    <div class="cab centro surge"><p class="mao">sem taxa de app</p><h2>Monte seu pedido</h2><p>Escolha as quantidades e o dia. A mensagem chega pronta no WhatsApp do Caio e ele confirma por lá.</p></div>
+    <div class="cab centro surge"><p class="eti">sem taxa de app</p><h2>Monte seu <em>pedido</em></h2><p>Escolha as quantidades e o dia. A mensagem chega pronta no WhatsApp do Caio e ele confirma por lá.</p></div>
     <form class="caixa surge" id="pf" novalidate>
       <div id="itens"></div>
       <div class="g2">
@@ -234,7 +229,7 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
 </section>
 
 <section class="sec wrap" id="avaliacoes">
-  <div class="cab centro surge"><p class="mao">quem provou, voltou</p><h2>4,9 no Google</h2></div>
+  <div class="cab centro surge"><p class="eti">quem provou, voltou</p><h2>4,9 <em>no Google</em></h2></div>
   <div class="revs">
     <figure class="rev surge"><span class="est">★★★★★</span><q>Melhor brownie da vida! Impossível não se apaixonar. É um capricho e amor a cada detalhe. Os mini brownies pra festa fizeram um sucesso!</q><p>Liliane Lorscheiter · Google</p></figure>
     <figure class="rev surge"><span class="est">★★★★★</span><q>Melhor brownie de Floripa disparado. Recomendo bastante o meio amargo!</q><p>Vitoria Collares · Google</p></figure>
@@ -245,8 +240,8 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
 <section class="sec onde" id="onde">
   <div class="wrap">
     <div class="surge">
-      <p class="mao" style="color:var(--doce)">vem buscar</p>
-      <h2>No Itacorubi.</h2>
+      <p class="eti">vem buscar</p>
+      <h2>No <em>Itacorubi.</em></h2>
       <div class="info">
         <div><h3>Endereço</h3><p>Av. Itamarati, 363 · Itacorubi, Florianópolis</p></div>
         <div><h3>WhatsApp</h3><p>(48) 98457-5586</p></div>
@@ -281,7 +276,7 @@ footer b{font:400 1.3rem 'Bagel Fat One';color:var(--creme)}
     location.href='https://wa.me/'+W+'?text='+encodeURIComponent('Oi, Caio! Quero fazer um pedido:\n\n'+l.join('\n')+'\n\nPara: '+dt+'\n'+document.getElementById('pf-e2').value+'\nNome: '+n.value.trim()+(o?'\nObs.: '+o:''))});
   var dias=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],h=new Date().getDay();
   document.getElementById('horas').innerHTML=[1,2,3,4,5,6,0].map(function(k){return '<li'+(k===h?' class="hj"':'')+'><span>'+dias[k]+(k===h?' · hoje':'')+'</span><span>'+(k===2?'Fechado':'10h às 23h')+'</span></li>'}).join('');
-  var topo=document.getElementById('topo');function s(){topo.classList.toggle('solido',scrollY>40)}s();addEventListener('scroll',s,{passive:true});
+  var topo=document.getElementById('topo'),br=document.querySelector('.barra'),pd=document.getElementById('pedido');function s(){topo.classList.toggle('solido',scrollY>40);var r=pd.getBoundingClientRect();br.classList.toggle('fora',scrollY<innerHeight*.6||(r.top<innerHeight&&r.bottom>0))}s();addEventListener('scroll',s,{passive:true});
   if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.surge').forEach(function(x){io.observe(x)})}else document.querySelectorAll('.surge').forEach(function(x){x.classList.add('visto')});
 })();
 </script>
