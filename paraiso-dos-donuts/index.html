@@ -463,6 +463,7 @@ footer a{color:#fff}
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const box=document.getElementById('d3');
 try{
   const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0;
@@ -476,7 +477,7 @@ try{
   const sol=new THREE.DirectionalLight(0xffffff,1.6);sol.position.set(2,4,3);scene.add(sol);
   const g=new THREE.Group(),pivo=new THREE.Group();g.add(pivo);scene.add(g);
   function tam(){const w=box.clientWidth;renderer.setSize(w,w,false)}
-  new GLTFLoader().load('donut.glb',gl=>{
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('donut.glb?v=2',gl=>{
     const m=gl.scene,bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3()),ct=bb.getCenter(new THREE.Vector3());
     m.position.sub(ct);const k=2.55/Math.max(sz.x,sz.z);pivo.scale.setScalar(k);pivo.add(m);
     box.prepend(renderer.domElement);tam();addEventListener('resize',tam);
