@@ -49,6 +49,14 @@ h2 em{font-style:italic;color:var(--neon)}
 .status.on i{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
 .topo .btn{padding:10px 18px;font-size:.92rem;background:var(--neon);color:#fff}
 @media(max-width:560px){.status{display:none}}
+.idiomas{display:flex;gap:6px;margin-left:auto}
+.idiomas button{width:32px;height:32px;padding:2px;border-radius:50%;border:2px solid transparent;background:none;cursor:pointer;opacity:.55;transition:opacity .2s,transform .2s,border-color .2s}
+.idiomas button svg{width:100%;height:100%;display:block;border-radius:50%}
+.idiomas button:hover{opacity:.9;transform:translateY(-1px)}
+.idiomas button[aria-pressed=true]{opacity:1;border-color:var(--neon);box-shadow:0 0 10px rgba(255,79,154,.7)}
+.nota-orig{font-size:.8rem;color:var(--suave);margin-top:12px}
+.nota-orig:empty{display:none}
+@media(max-width:440px){.topo .btn{display:none}.logo{font-size:1.8rem}}
 
 /* hero */
 .hero{background:var(--vinho2);color:#fff;position:relative;overflow:hidden}
@@ -221,7 +229,12 @@ footer a{color:#fff}
   <div class="wrap">
     <a href="#" class="logo neon" aria-label="Dulce Candela, início">Dulce Candela</a>
     <span class="status" id="status"><i></i><span>Seg a sáb, 7h às 20h</span></span>
-    <a href="#pedido" class="btn">Fazer pedido</a>
+    <div class="idiomas" role="group" aria-label="Idioma">
+      <button type="button" data-lang="pt" aria-label="Português" title="Português"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="15" fill="#169b4a"/><path d="M15 6 26 15 15 24 4 15Z" fill="#f6c90e"/><circle cx="15" cy="15" r="5.2" fill="#1a3d8f"/></svg></button>
+      <button type="button" data-lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 30 30"><clipPath id="ca"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#ca)"><rect width="30" height="30" fill="#fff"/><rect width="30" height="10" fill="#74acdf"/><rect y="20" width="30" height="10" fill="#74acdf"/><circle cx="15" cy="15" r="2.6" fill="#f6b40e"/></g></svg></button>
+      <button type="button" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 30 30"><clipPath id="cu"><circle cx="15" cy="15" r="15"/></clipPath><g clip-path="url(#cu)"><rect width="30" height="30" fill="#fff"/><g fill="#c8102e"><rect width="30" height="2.4"/><rect y="4.6" width="30" height="2.4"/><rect y="9.2" width="30" height="2.4"/><rect y="13.8" width="30" height="2.4"/><rect y="18.4" width="30" height="2.4"/><rect y="23" width="30" height="2.4"/><rect y="27.6" width="30" height="2.4"/></g><rect width="14" height="16" fill="#0a3161"/></g></svg></button>
+    </div>
+    <a href="#pedido" class="btn" data-i18n="top_btn">Fazer pedido</a>
   </div>
 </header>
 
@@ -229,16 +242,16 @@ footer a{color:#fff}
 <section class="hero">
   <div class="wrap">
     <div>
-      <a class="selo" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span> <b>4,8</b> no Google · 86 avaliações</a>
+      <a class="selo" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span> <b>4,8</b> <span data-i18n="selo">no Google · 86 avaliações</span></a>
       <span class="bienvenidos neon">¡Bienvenidos!</span>
-      <h1>Medialunas de manteca, <em>feitas aqui.</em></h1>
-      <p class="sub">Cafeteria e padaria argentina em Canasvieiras. Os donos são argentinos e fazem as medialunas no próprio balcão.</p>
+      <h1 data-i18n="h1">Medialunas de manteca, <em>feitas aqui.</em></h1>
+      <p class="sub" data-i18n="sub">Cafeteria e padaria argentina em Canasvieiras. Os donos são argentinos e fazem as medialunas no próprio balcão.</p>
       <div class="ctas">
-        <a href="#pedido" class="btn btn-zap">Pedir pelo WhatsApp</a>
-        <a href="#visite" class="btn btn-claro">Como chegar</a>
+        <a href="#pedido" class="btn btn-zap" data-i18n="cta1">Pedir pelo WhatsApp</a>
+        <a href="#visite" class="btn btn-claro" data-i18n="cta2">Como chegar</a>
       </div>
-      <p class="citacao">"Tudo é feito e servido com muito amor e carinho."<small>Tati, no Google</small></p>
-      <p class="origem"><span class="flag ar" aria-hidden="true"></span><span class="flag br" aria-hidden="true"></span>Sabor argentino, endereço brasileiro</p>
+      <p class="citacao" data-i18n="citacao">"Tudo é feito e servido com muito amor e carinho."<small>Tati, no Google</small></p>
+      <p class="origem"><span class="flag ar" aria-hidden="true"></span><span class="flag br" aria-hidden="true"></span><span data-i18n="origem">Sabor argentino, endereço brasileiro</span></p>
     </div>
     <div class="foto-hero">
       <figure>
@@ -255,34 +268,35 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="aval-top">
       <div>
-        <p class="kicker">Quem já foi <i>· lo que dicen</i></p>
-        <h2>O que dizem <em>no Google</em></h2>
+        <p class="kicker" data-i18n="k_aval">Quem já foi <i>· lo que dicen</i></p>
+        <h2 data-i18n="h_aval">O que dizem <em>no Google</em></h2>
       </div>
-      <div class="nota"><b>4,8</b><span><span class="estrelas">★★★★★</span><br>86 avaliações</span></div>
+      <div class="nota"><b>4,8</b><span><span class="estrelas">★★★★★</span><br><span data-i18n="n_aval">86 avaliações</span></span></div>
     </div>
     <div class="cards">
       <article class="card">
         <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
-        <q>As medias lunas são deliciosas e feitas no próprio local pelos proprietários que são argentinos mesmo.</q>
-        <div class="quem"><span class="av">T</span><span>Tati<small>Google · há um ano</small></span></div>
+        <q data-i18n="q1">As medias lunas são deliciosas e feitas no próprio local pelos proprietários que são argentinos mesmo.</q>
+        <div class="quem"><span class="av">T</span><span>Tati<small data-i18n="t_ano">Google · há um ano</small></span></div>
       </article>
       <article class="card">
         <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
-        <q>Pedimos uma empanada de carne, um sanduíche (ambos grandes e com recheios generosos) e dois cafés. Fora o ambiente que é lindo, aconchegante e acolhedor.</q>
-        <div class="quem"><span class="av">C</span><span>Camila de Cássia Neves Oliveira<small>Google · há uma semana</small></span></div>
+        <q data-i18n="q2">Pedimos uma empanada de carne, um sanduíche (ambos grandes e com recheios generosos) e dois cafés. Fora o ambiente que é lindo, aconchegante e acolhedor.</q>
+        <div class="quem"><span class="av">C</span><span>Camila de Cássia Neves Oliveira<small data-i18n="t_sem">Google · há uma semana</small></span></div>
       </article>
       <article class="card">
         <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
-        <q>Comida deliciosa com aquele toque especial argentino. Mais que recomendado, uma obrigação conhecer.</q>
-        <div class="quem"><span class="av">D</span><span>Daniel Gil Lúcio<small>Google · há 6 meses</small></span></div>
+        <q data-i18n="q3">Comida deliciosa com aquele toque especial argentino. Mais que recomendado, uma obrigação conhecer.</q>
+        <div class="quem"><span class="av">D</span><span>Daniel Gil Lúcio<small data-i18n="t_6m">Google · há 6 meses</small></span></div>
       </article>
       <article class="card">
         <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
-        <q>Excelente atendimento! Lugar super charmoso, comidas frescas e saborosas.</q>
-        <div class="quem"><span class="av">J</span><span>Jéssica Martins<small>Google · há 6 meses</small></span></div>
+        <q data-i18n="q4">Excelente atendimento! Lugar super charmoso, comidas frescas e saborosas.</q>
+        <div class="quem"><span class="av">J</span><span>Jéssica Martins<small data-i18n="t_6m">Google · há 6 meses</small></span></div>
       </article>
     </div>
-    <a class="ver-todas" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener">Ver todas no Google →</a>
+    <p class="nota-orig" data-i18n="orig"></p>
+    <a class="ver-todas" data-i18n="ver_todas" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener">Ver todas no Google →</a>
   </div>
 </section>
 
@@ -290,27 +304,27 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="menu-top">
       <div>
-        <p class="kicker">Cardápio <i>· la carta</i></p>
-        <h2>Os favoritos <em>da casa</em></h2>
+        <p class="kicker" data-i18n="k_menu">Cardápio <i>· la carta</i></p>
+        <h2 data-i18n="h_menu">Os favoritos <em>da casa</em></h2>
       </div>
-      <p>Sabores e preços do dia no balcão ou pelo WhatsApp.</p>
+      <p data-i18n="menu_p">Sabores e preços do dia no balcão ou pelo WhatsApp.</p>
     </div>
     <div class="menu">
       <article class="item">
         <figure><img src="medialunas.webp" width="867" height="1083" loading="lazy" alt="Bandeja de medialunas douradas"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
-        <div class="tx"><h3>Medialunas de manteca</h3><p>Feitas no local pelos donos argentinos.</p><span class="tag">A estrela da casa</span></div>
+        <div class="tx"><h3 data-i18n="i1">Medialunas de manteca</h3><p data-i18n="i1p">Feitas no local pelos donos argentinos.</p><span class="tag" data-i18n="i1t">A estrela da casa</span></div>
       </article>
       <article class="item empanada">
         <div class="sem-foto"><span>Empanadas</span></div>
-        <div class="tx"><h3>Empanadas</h3><p>Grandes e bem recheadas.</p><span class="tag">A de carne é a mais elogiada</span></div>
+        <div class="tx"><h3>Empanadas</h3><p data-i18n="i2p">Grandes e bem recheadas.</p><span class="tag" data-i18n="i2t">A de carne é a mais elogiada</span></div>
       </article>
       <article class="item">
         <figure><img src="sanduiche.webp" width="960" height="1280" loading="lazy" alt="Sanduíches com presunto, queijo, alface e tomate"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
-        <div class="tx"><h3>Sanduíches</h3><p>Grandes, com recheio generoso.</p></div>
+        <div class="tx"><h3 data-i18n="i3">Sanduíches</h3><p data-i18n="i3p">Grandes, com recheio generoso.</p></div>
       </article>
       <article class="item">
         <figure><img src="bebida.webp" width="900" height="1599" loading="lazy" alt="Bebida com chantilly sobre mesa de toalha xadrez"><figcaption>Foto: Diego Suarez / Google</figcaption></figure>
-        <div class="tx"><h3>Café</h3><p>Para acompanhar a medialuna.</p></div>
+        <div class="tx"><h3 data-i18n="i4">Café</h3><p data-i18n="i4p">Para acompanhar a medialuna.</p></div>
       </article>
     </div>
   </div>
@@ -318,11 +332,11 @@ footer a{color:#fff}
 
 <section class="sec vitrine">
   <div class="wrap">
-    <p class="kicker">Direto da vitrine <i>· recién hechas</i></p>
-    <h2>Feito com <em>amor e carinho</em></h2>
+    <p class="kicker" data-i18n="k_vit">Direto da vitrine <i>· recién hechas</i></p>
+    <h2 data-i18n="h_vit">Feito com <em>amor e carinho</em></h2>
     <svg class="coracao" viewBox="0 0 160 50" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 34c14 0 18-14 30-14s10 16 22 16 12-22 26-22c10 0 12 10 6 18l-14 14-14-14c-6-8-4-18 6-18 14 0 14 22 28 22s16-14 30-14 12 8 16 8"/></svg>
     <div class="galeria">
-      <figure class="g1"><img src="vitrine.webp" width="1000" height="1333" loading="lazy" alt="Vitrine da padaria com o letreiro neon Dulce Candela"><figcaption><b>A vitrine</b>Foto: Thiago Rocha / Google</figcaption></figure>
+      <figure class="g1"><img src="vitrine.webp" width="1000" height="1333" loading="lazy" alt="Vitrine da padaria com o letreiro neon Dulce Candela"><figcaption><b data-i18n="vit_b">A vitrine</b>Foto: Thiago Rocha / Google</figcaption></figure>
       <figure class="g2"><img src="facturas.webp" width="1000" height="1333" loading="lazy" alt="Bandeja de medialunas e doces com açúcar"><figcaption>Foto: Ignacio / Google</figcaption></figure>
       <figure class="g3"><img src="medialuna-recheada.webp" width="1000" height="1250" loading="lazy" alt="Medialunas recheadas com presunto e queijo"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
       <figure class="g4"><img src="paes.webp" width="867" height="1029" loading="lazy" alt="Bandeja de pães fresquinhos"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
@@ -334,44 +348,44 @@ footer a{color:#fff}
 <section class="sec pedido" id="pedido">
   <div class="wrap">
     <div class="intro">
-      <p class="kicker">Pedidos e encomendas <i>· para llevar</i></p>
-      <h2>Monte seu pedido, <em>a gente confirma</em></h2>
-      <p>Escolha o que quer e envie. A mensagem chega pronta no WhatsApp da Dulce Candela.</p>
+      <p class="kicker" data-i18n="k_ped">Pedidos e encomendas <i>· para llevar</i></p>
+      <h2 data-i18n="h_ped">Monte seu pedido, <em>a gente confirma</em></h2>
+      <p data-i18n="ped_p">Escolha o que quer e envie. A mensagem chega pronta no WhatsApp da Dulce Candela.</p>
       <ol class="passos">
-        <li><b>1</b>Escolha os itens</li>
-        <li><b>2</b>Retirar hoje ou encomendar</li>
-        <li><b>3</b>Enviar pelo WhatsApp</li>
+        <li><b>1</b><span data-i18n="s1">Escolha os itens</span></li>
+        <li><b>2</b><span data-i18n="s2">Retirar hoje ou encomendar</span></li>
+        <li><b>3</b><span data-i18n="s3">Enviar pelo WhatsApp</span></li>
       </ol>
     </div>
     <form id="form" novalidate>
       <fieldset>
-        <legend>O que você quer</legend>
+        <legend data-i18n="lg1">O que você quer</legend>
         <div class="qtds">
           <div class="qtd" data-item="Medialunas"><span>Medialunas</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos medialunas">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais medialunas">+</button></div></div>
           <div class="qtd" data-item="Empanadas"><span>Empanadas</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos empanadas">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais empanadas">+</button></div></div>
-          <div class="qtd" data-item="Sanduíches"><span>Sanduíches</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos sanduíches">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais sanduíches">+</button></div></div>
-          <div class="qtd" data-item="Cafés"><span>Cafés</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos cafés">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais cafés">+</button></div></div>
+          <div class="qtd" data-item="Sanduíches"><span data-i18n="q_sand">Sanduíches</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos sanduíches">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais sanduíches">+</button></div></div>
+          <div class="qtd" data-item="Cafés"><span data-i18n="q_cafe">Cafés</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos cafés">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais cafés">+</button></div></div>
         </div>
-        <label>Detalhes (sabores, recheios, outros itens)
-          <textarea id="obs" rows="2" placeholder="Ex.: 3 empanadas de carne"></textarea>
+        <label><span data-i18n="l_det">Detalhes (sabores, recheios, outros itens)</span>
+          <textarea id="obs" rows="2" placeholder="Ex.: 3 empanadas de carne" data-i18n-ph="ph_det"></textarea>
         </label>
       </fieldset>
       <fieldset>
-        <legend>Como</legend>
+        <legend data-i18n="lg2">Como</legend>
         <div class="tipo">
-          <label><input type="radio" name="tipo" value="Retirar hoje" checked> Retirar hoje</label>
-          <label><input type="radio" name="tipo" value="Encomenda"> Encomenda</label>
+          <label><input type="radio" name="tipo" value="hoje" checked> <span data-i18n="r_hoje">Retirar hoje</span></label>
+          <label><input type="radio" name="tipo" value="encomenda"> <span data-i18n="r_enc">Encomenda</span></label>
         </div>
         <div class="quando" id="quando" hidden>
-          <label>Data<input type="date" id="data"></label>
-          <label>Horário<input type="time" id="hora" min="07:00" max="20:00"></label>
+          <label><span data-i18n="l_data">Data</span><input type="date" id="data"></label>
+          <label><span data-i18n="l_hora">Horário</span><input type="time" id="hora" min="07:00" max="20:00"></label>
         </div>
-        <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+        <label><span data-i18n="l_nome">Seu nome</span><input id="nome" autocomplete="name" placeholder="Como podemos te chamar?" data-i18n-ph="ph_nome"></label>
       </fieldset>
       <p class="erro" id="erro" role="alert"></p>
       <button class="btn btn-zap" type="submit">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
-        Enviar pedido no WhatsApp
+        <span data-i18n="enviar">Enviar pedido no WhatsApp</span>
       </button>
     </form>
   </div>
@@ -380,8 +394,8 @@ footer a{color:#fff}
 <section class="sec visite" id="visite">
   <div class="wrap">
     <div>
-      <p class="kicker">Visite <i>· te esperamos</i></p>
-      <h2>Venha tomar <em>um café</em></h2>
+      <p class="kicker" data-i18n="k_vis">Visite <i>· te esperamos</i></p>
+      <h2 data-i18n="h_vis">Venha tomar <em>um café</em></h2>
       <ul class="horas" id="horas">
         <li data-d="1"><span>Segunda</span><span>7h às 20h</span></li>
         <li data-d="2"><span>Terça</span><span>7h às 20h</span></li>
@@ -393,12 +407,12 @@ footer a{color:#fff}
       </ul>
       <p class="end"><b>R. Hypólito Gregório Pereira, 633</b>Canasvieiras, Florianópolis</p>
       <div class="vis-btns">
-        <a class="btn btn-zap" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dulce%20Candela%20Cafeteria%20e%20Padaria&amp;destination_place_id=ChIJEU9vG_ZDJ5URwXCLxZZFzow" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="btn btn-zap" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dulce%20Candela%20Cafeteria%20e%20Padaria&amp;destination_place_id=ChIJEU9vG_ZDJ5URwXCLxZZFzow" target="_blank" rel="noopener" data-i18n="rota">Traçar rota</a>
         <a class="btn btn-claro" href="https://www.instagram.com/dulcecandela.brasil" target="_blank" rel="noopener">@dulcecandela.brasil</a>
       </div>
     </div>
     <div class="fotos-local">
-      <figure><span class="dica">Procure esta porta</span><img src="fachada.webp" width="900" height="1200" alt="Porta da Dulce Candela com a ilustração das Medialunas de Manteca"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
+      <figure><span class="dica" data-i18n="dica">Procure esta porta</span><img src="fachada.webp" width="900" height="1200" alt="Porta da Dulce Candela com a ilustração das Medialunas de Manteca"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
     </div>
   </div>
 </section>
@@ -407,8 +421,8 @@ footer a{color:#fff}
 <footer>
   <img class="rodape-mascote" src="mascote.webp" width="350" height="729" loading="lazy" alt="">
   <span class="neon">Dulce Candela</span>
-  Cafeteria e Padaria argentina · Canasvieiras, Florianópolis · Hecho con amor<br>
-  <a href="https://wa.me/5548988023214">(48) 98802-3214</a> · Fotos e avaliações: Google Maps, com crédito aos autores.
+  <span data-i18n="f1">Cafeteria e Padaria argentina · Canasvieiras, Florianópolis · Hecho con amor</span><br>
+  <a href="https://wa.me/5548988023214">(48) 98802-3214</a> · <span data-i18n="f2">Fotos e avaliações: Google Maps, com crédito aos autores.</span>
 </footer>
 
 <button type="button" class="masc masc-guia" id="mascPedido" aria-label="Mascote da Dulce Candela"><span class="balao" aria-live="polite"></span><div class="tilt"><div class="corpo"><img src="mascote.webp" width="350" height="729" alt="" loading="lazy"><span class="gracias" aria-hidden="true">¡Gracias!</span></div></div></button>
@@ -418,6 +432,93 @@ footer a{color:#fff}
 <script>
 (function(){
   var ZAP='5548988023214';
+  var T={
+  pt:{title:'Dulce Candela · Cafeteria e Padaria argentina em Canasvieiras',
+    aberto:'Aberto agora · até 20h',fechSeg:'Fechado · abre segunda, 7h',fechHoje:'Fechado · abre às 7h',
+    dias:['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],hor:'7h às 20h',fech:'Fechado',
+    frases:['¡Hola! Já provou nossas medialunas?','Feitas aqui, com manteca!','Te esperamos em Canasvieiras!'],
+    falas:{Medialunas:'¡Qué rico! Medialunas!',Empanadas:'Empanada de carne? Clássica!','Sanduíches':'Sanduíche caprichado!','Cafés':'Com medialuna fica perfeito!'},
+    guia:{avaliacoes:'Olha o que dizem da gente!',cardapio:'A empanada de carne é a mais elogiada!',vitrine:'Tudo feito aqui, com amor!',pedido:'Monta aqui que eu levo pro WhatsApp!',visite:'Te esperamos! Seg a sáb, 7h às 20h.'},
+    espera:'Escolhe aí, eu espero!',caminho:'Pedido a caminho!',boa:'Boa escolha!',
+    e1:'Escolha pelo menos um item ou escreva o pedido nos detalhes.',e2:'Coloque seu nome para a gente confirmar.',e3:'Escolha a data da encomenda.',
+    m:{oi:'Olá, Dulce Candela! Quero fazer um pedido.',det:'Detalhes',tipo:'Tipo',hoje:'Retirar hoje',enc:'Encomenda',para:'Para',as:'às',nome:'Nome'},
+    itens:{Medialunas:'Medialunas',Empanadas:'Empanadas','Sanduíches':'Sanduíches','Cafés':'Cafés'}},
+  es:{title:'Dulce Candela · Cafetería y Panadería argentina en Canasvieiras',
+    aberto:'Abierto ahora · hasta las 20',fechSeg:'Cerrado · abre el lunes a las 7',fechHoje:'Cerrado · abre a las 7',
+    dias:['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'],hor:'7 a 20 h',fech:'Cerrado',
+    frases:['¡Hola! ¿Ya probaste nuestras medialunas?','¡Hechas acá, con manteca!','¡Te esperamos en Canasvieiras!'],
+    falas:{Medialunas:'¡Qué rico! ¡Medialunas!',Empanadas:'¿Empanada de carne? ¡Un clásico!','Sanduíches':'¡Sándwich bien completo!','Cafés':'¡Con medialuna queda perfecto!'},
+    guia:{avaliacoes:'¡Mirá lo que dicen de nosotros!',cardapio:'¡La empanada de carne es la más elogiada!',vitrine:'¡Todo hecho acá, con amor!',pedido:'¡Armalo acá y lo llevo al WhatsApp!',visite:'¡Te esperamos! Lun a sáb, 7 a 20 h.'},
+    espera:'¡Elegí tranquilo, te espero!',caminho:'¡Pedido en camino!',boa:'¡Buena elección!',
+    e1:'Elegí al menos un producto o escribí el pedido en los detalles.',e2:'Poné tu nombre para que podamos confirmar.',e3:'Elegí la fecha del encargo.',
+    m:{oi:'¡Hola, Dulce Candela! Quiero hacer un pedido.',det:'Detalles',tipo:'Tipo',hoje:'Retirar hoy',enc:'Encargo',para:'Para',as:'a las',nome:'Nombre'},
+    itens:{Medialunas:'Medialunas',Empanadas:'Empanadas','Sanduíches':'Sándwiches','Cafés':'Cafés'},
+    html:{top_btn:'Hacer pedido',selo:'en Google · 86 reseñas',h1:'Medialunas de manteca, <em>hechas acá.</em>',
+      sub:'Cafetería y panadería argentina en Canasvieiras. Los dueños son argentinos y hacen las medialunas acá mismo.',
+      cta1:'Pedir por WhatsApp',cta2:'Cómo llegar',citacao:'"Todo está hecho y servido con mucho amor y cariño."<small>Tati, en Google (traducido)</small>',
+      origem:'Sabor argentino, dirección brasileña',k_aval:'Lo que dicen',h_aval:'Lo que dicen <em>en Google</em>',n_aval:'86 reseñas',
+      q1:'Las medialunas son deliciosas y las hacen en el local los dueños, que son argentinos de verdad.',
+      q2:'Pedimos una empanada de carne, un sándwich (ambos grandes y con rellenos generosos) y dos cafés. Además, el lugar es lindo, cálido y acogedor.',
+      q3:'Comida deliciosa con ese toque especial argentino. Más que recomendado, una obligación conocerlo.',
+      q4:'¡Excelente atención! Lugar súper encantador, comidas frescas y sabrosas.',
+      t_ano:'Google · hace un año',t_sem:'Google · hace una semana',t_6m:'Google · hace 6 meses',orig:'Reseñas traducidas del portugués.',ver_todas:'Ver todas en Google →',
+      k_menu:'La carta',h_menu:'Los favoritos <em>de la casa</em>',menu_p:'Sabores y precios del día en el mostrador o por WhatsApp.',
+      i1:'Medialunas de manteca',i1p:'Hechas en el local por los dueños argentinos.',i1t:'La estrella de la casa',
+      i2p:'Grandes y bien rellenas.',i2t:'La de carne es la más elogiada',i3:'Sándwiches',i3p:'Grandes, con relleno generoso.',i4:'Café',i4p:'Para acompañar la medialuna.',
+      k_vit:'Recién hechas',h_vit:'Hecho con <em>amor y cariño</em>',vit_b:'La vitrina',
+      k_ped:'Pedidos y encargos',h_ped:'Armá tu pedido, <em>nosotros confirmamos</em>',ped_p:'Elegí lo que querés y enviá. El mensaje llega listo al WhatsApp de Dulce Candela.',
+      s1:'Elegí los productos',s2:'Retirar hoy o encargar',s3:'Enviar por WhatsApp',lg1:'¿Qué querés?',q_sand:'Sándwiches',q_cafe:'Cafés',
+      l_det:'Detalles (sabores, rellenos, otros productos)',lg2:'¿Cómo?',r_hoje:'Retirar hoy',r_enc:'Encargo',l_data:'Fecha',l_hora:'Hora',l_nome:'Tu nombre',enviar:'Enviar pedido por WhatsApp',
+      k_vis:'Te esperamos',h_vis:'Vení a tomar <em>un café</em>',rota:'Cómo llegar',dica:'Buscá esta puerta',
+      f1:'Cafetería y Panadería argentina · Canasvieiras, Florianópolis · Hecho con amor',f2:'Fotos y reseñas: Google Maps, con crédito a los autores.'},
+    ph:{ph_det:'Ej.: 3 empanadas de carne',ph_nome:'¿Cómo te llamás?'}},
+  en:{title:'Dulce Candela · Argentine Café & Bakery in Canasvieiras',
+    aberto:'Open now · until 8 pm',fechSeg:'Closed · opens Monday, 7 am',fechHoje:'Closed · opens at 7 am',
+    dias:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],hor:'7 am – 8 pm',fech:'Closed',
+    frases:['¡Hola! Have you tried our medialunas?','Made right here, with butter!','See you in Canasvieiras!'],
+    falas:{Medialunas:'¡Qué rico! Medialunas!',Empanadas:'Beef empanada? A classic!','Sanduíches':'A hearty sandwich!','Cafés':'Perfect with a medialuna!'},
+    guia:{avaliacoes:'See what people say about us!',cardapio:'The beef empanada gets the most praise!',vitrine:'All made here, with love!',pedido:'Build it here and I take it to WhatsApp!',visite:'See you! Mon–Sat, 7 am – 8 pm.'},
+    espera:'Take your time, I will wait!',caminho:'Order on its way!',boa:'Great choice!',
+    e1:'Pick at least one item or write your order in the details.',e2:'Add your name so we can confirm.',e3:'Pick a date for the pre-order.',
+    m:{oi:'Hi, Dulce Candela! I would like to place an order.',det:'Details',tipo:'Type',hoje:'Pick up today',enc:'Pre-order',para:'For',as:'at',nome:'Name'},
+    itens:{Medialunas:'Medialunas',Empanadas:'Empanadas','Sanduíches':'Sandwiches','Cafés':'Coffees'},
+    html:{top_btn:'Order now',selo:'on Google · 86 reviews',h1:'Butter medialunas, <em>made right here.</em>',
+      sub:'Argentine café and bakery in Canasvieiras. The owners are Argentine and make the medialunas right here.',
+      cta1:'Order on WhatsApp',cta2:'Directions',citacao:'"Everything is made and served with lots of love and care."<small>Tati, on Google (translated)</small>',
+      origem:'Argentine flavor, Brazilian address',k_aval:'What people say <i>· lo que dicen</i>',h_aval:'What they say <em>on Google</em>',n_aval:'86 reviews',
+      q1:'The medialunas are delicious and made on site by the owners, who are truly Argentine.',
+      q2:'We ordered a beef empanada, a sandwich (both big, with generous fillings) and two coffees. Plus the place is lovely, cozy and welcoming.',
+      q3:'Delicious food with that special Argentine touch. More than recommended, a must-visit.',
+      q4:'Excellent service! Super charming place, fresh and tasty food.',
+      t_ano:'Google · a year ago',t_sem:'Google · a week ago',t_6m:'Google · 6 months ago',orig:'Reviews translated from Portuguese.',ver_todas:'See all on Google →',
+      k_menu:'Menu <i>· la carta</i>',h_menu:'House <em>favorites</em>',menu_p:"Today's flavors and prices at the counter or on WhatsApp.",
+      i1:'Butter medialunas',i1p:'Made on site by the Argentine owners.',i1t:'The star of the house',
+      i2p:'Big and generously filled.',i2t:'The beef one gets the most praise',i3:'Sandwiches',i3p:'Big, with generous fillings.',i4:'Coffee',i4p:'To go with your medialuna.',
+      k_vit:'Fresh from the counter <i>· recién hechas</i>',h_vit:'Made with <em>love and care</em>',vit_b:'The counter',
+      k_ped:'Orders <i>· para llevar</i>',h_ped:'Build your order, <em>we confirm it</em>',ped_p:"Pick what you want and send it. The message arrives ready on Dulce Candela's WhatsApp.",
+      s1:'Pick your items',s2:'Pick up today or pre-order',s3:'Send on WhatsApp',lg1:'What would you like',q_sand:'Sandwiches',q_cafe:'Coffees',
+      l_det:'Details (flavors, fillings, other items)',lg2:'How',r_hoje:'Pick up today',r_enc:'Pre-order',l_data:'Date',l_hora:'Time',l_nome:'Your name',enviar:'Send order on WhatsApp',
+      k_vis:'Visit us <i>· te esperamos</i>',h_vis:'Come have <em>a coffee</em>',rota:'Get directions',dica:'Look for this door',
+      f1:'Argentine Café & Bakery · Canasvieiras, Florianópolis · Hecho con amor',f2:'Photos and reviews: Google Maps, credited to their authors.'},
+    ph:{ph_det:'E.g. 3 beef empanadas',ph_nome:'What should we call you?'}}
+  };
+  var lang='pt';
+  function L(){return T[lang]}
+  var orig={};
+  document.querySelectorAll('[data-i18n]').forEach(function(el){orig[el.dataset.i18n]=el.innerHTML});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){orig[el.dataset.i18nPh]=el.placeholder});
+  function renderHoras(){document.querySelectorAll('#horas li').forEach(function(li){var d=+li.dataset.d;li.children[0].textContent=L().dias[d];li.children[1].textContent=d===0?L().fech:L().hor})}
+  function setLang(l){
+    lang=T[l]?l:'pt';document.documentElement.lang=lang==='pt'?'pt-BR':lang;document.title=L().title;
+    var h=L().html||{},ph=L().ph||{};
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.dataset.i18n;el.innerHTML=h[k]!=null?h[k]:orig[k]});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.dataset.i18nPh;el.placeholder=ph[k]||orig[k]});
+    document.querySelectorAll('.idiomas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.lang===lang)});
+    renderHoras();renderStatus();
+    document.querySelectorAll('.masc').forEach(function(m){m.classList.remove('fala')});
+    try{localStorage.setItem('dc-lang',lang)}catch(e){}
+  }
+
   // horário em Florianópolis
   var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
   var g=function(t){return (p.find(function(x){return x.type===t})||{}).value};
@@ -426,7 +527,7 @@ footer a{color:#fff}
   var aberto=dia!==0&&min>=420&&min<1200;
   var st=document.getElementById('status');
   st.classList.toggle('on',aberto);
-  st.lastElementChild.textContent=aberto?'Aberto agora · até 20h':(dia===0||(dia===6&&min>=1200)?'Fechado · abre segunda, 7h':'Fechado · abre às 7h');
+  function renderStatus(){st.lastElementChild.textContent=aberto?L().aberto:(dia===0||(dia===6&&min>=1200)?L().fechSeg:L().fechHoje)}
   var hoje=document.querySelector('#horas li[data-d="'+dia+'"]'); if(hoje) hoje.classList.add('hoje');
 
   // mascote
@@ -437,17 +538,15 @@ footer a{color:#fff}
   function inclina(x,y){if(reduz)return;document.querySelectorAll('.masc').forEach(function(m){m.style.setProperty('--ry',(x*22).toFixed(1)+'deg');m.style.setProperty('--rx',(-y*12).toFixed(1)+'deg')})}
   addEventListener('pointermove',function(e){if(e.pointerType==='mouse')inclina(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
   addEventListener('deviceorientation',function(e){if(e.gamma==null)return;inclina(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))},{passive:true});
-  var frases=['¡Hola! Já provou nossas medialunas?','Feitas aqui, com manteca!','Te esperamos em Canasvieiras!'],fi=0;
+  var fi=0;
   mh.addEventListener('click',function(){
     if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().catch(function(){})}
-    anima(mh,'gira');falar(mh,frases[fi++%frases.length]);
+    anima(mh,'gira');falar(mh,L().frases[fi++%3]);
   });
-  setTimeout(function(){falar(mh,frases[0],2600);fi=1},1400);
-  var falas={'Medialunas':'¡Qué rico! Medialunas!','Empanadas':'Empanada de carne? Clássica!','Sanduíches':'Sanduíche caprichado!','Cafés':'Com medialuna fica perfeito!'};
-  function festa(item){mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,falas[item]||'Boa escolha!')}
+  setTimeout(function(){falar(mh,L().frases[0],2600);fi=1},1400);
+  function festa(item){mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,L().falas[item]||L().boa)}
 
   // guia que acompanha a página
-  var guiaFalas={avaliacoes:'Olha o que dizem da gente!',cardapio:'A empanada de carne é a mais elogiada!',vitrine:'Tudo feito aqui, com amor!',pedido:'Monta aqui que eu levo pro WhatsApp!',visite:'Te esperamos! Seg a sáb, 7h às 20h.'};
   var ultimo='',heroVis=true;
   new IntersectionObserver(function(es){es.forEach(function(e){heroVis=e.isIntersecting});
     mp.classList.toggle('vis',!heroVis);
@@ -456,12 +555,12 @@ footer a{color:#fff}
   document.querySelector('.vitrine').id=document.querySelector('.vitrine').id||'vitrine';
   var secObs=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting||heroVis)return;var id=e.target.id;if(id===ultimo)return;ultimo=id;
-    mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,guiaFalas[id],2800);
+    mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,L().guia[id],2800);
   })},{rootMargin:'-45% 0px -45% 0px'});
   ['avaliacoes','cardapio','vitrine','pedido','visite'].forEach(function(id){var el=document.getElementById(id);if(el)secObs.observe(el)});
   var footer=document.querySelector('footer');
   new IntersectionObserver(function(es){mp.style.opacity=es[0].isIntersecting?'0':'';mp.style.pointerEvents=es[0].isIntersecting?'none':''},{threshold:0.3}).observe(footer);
-  mp.addEventListener('click',function(){anima(mp,'gira');if(ultimo!=='pedido'){document.getElementById('pedido').scrollIntoView({behavior:reduz?'auto':'smooth'});}else falar(mp,'Escolhe aí, eu espero!')});
+  mp.addEventListener('click',function(){anima(mp,'gira');if(ultimo!=='pedido'){document.getElementById('pedido').scrollIntoView({behavior:reduz?'auto':'smooth'});}else falar(mp,L().espera)});
 
   // quantidades
   document.querySelectorAll('.qtd').forEach(function(q){
@@ -474,7 +573,7 @@ footer a{color:#fff}
   });
   var quando=document.getElementById('quando');
   document.querySelectorAll('input[name=tipo]').forEach(function(r){
-    r.addEventListener('change',function(){quando.hidden=r.value!=='Encomenda'||!r.checked});
+    r.addEventListener('change',function(){quando.hidden=r.value!=='encomenda'||!r.checked});
   });
   var hojeISO=new Date().toISOString().slice(0,10); document.getElementById('data').min=hojeISO;
 
@@ -482,24 +581,31 @@ footer a{color:#fff}
     e.preventDefault();
     var erro=document.getElementById('erro'); erro.textContent='';
     var itens=[];
-    document.querySelectorAll('.qtd').forEach(function(q){var n=parseInt(q.querySelector('output').value,10);if(n>0)itens.push('- '+n+' '+q.dataset.item)});
+    document.querySelectorAll('.qtd').forEach(function(q){var n=parseInt(q.querySelector('output').value,10);if(n>0)itens.push('- '+n+' '+L().itens[q.dataset.item])});
     var obs=document.getElementById('obs').value.trim();
     var nome=document.getElementById('nome').value.trim();
     var tipo=document.querySelector('input[name=tipo]:checked').value;
-    if(!itens.length&&!obs){erro.textContent='Escolha pelo menos um item ou escreva o pedido nos detalhes.';return}
-    if(!nome){erro.textContent='Coloque seu nome para a gente confirmar.';document.getElementById('nome').focus();return}
-    var linhas=['Olá, Dulce Candela! Quero fazer um pedido.','',...itens];
-    if(obs) linhas.push('Detalhes: '+obs);
-    linhas.push('','Tipo: '+tipo);
-    if(tipo==='Encomenda'){
+    if(!itens.length&&!obs){erro.textContent=L().e1;return}
+    if(!nome){erro.textContent=L().e2;document.getElementById('nome').focus();return}
+    var M=L().m,linhas=[M.oi,''].concat(itens);
+    if(obs) linhas.push(M.det+': '+obs);
+    linhas.push('',M.tipo+': '+(tipo==='encomenda'?M.enc:M.hoje));
+    if(tipo==='encomenda'){
       var d=document.getElementById('data').value,h=document.getElementById('hora').value;
-      if(!d){erro.textContent='Escolha a data da encomenda.';return}
-      linhas.push('Para: '+d.split('-').reverse().join('/')+(h?' às '+h:''));
+      if(!d){erro.textContent=L().e3;return}
+      linhas.push(M.para+': '+d.split('-').reverse().join('/')+(h?' '+M.as+' '+h:''));
     }
-    linhas.push('Nome: '+nome);
-    mp.classList.add('obrigado');falar(mp,'Pedido a caminho!',3500);anima(mp,'pula');
+    linhas.push(M.nome+': '+nome);
+    mp.classList.add('obrigado');falar(mp,L().caminho,3500);anima(mp,'pula');
     window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
   });
+
+  // idioma: ?lang= > escolha salva > espanhol automático para quem usa o celular em espanhol
+  document.querySelectorAll('.idiomas button').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.lang);anima(mh,'pula');falar(mh,L().frases[0],2200)})});
+  var ini=(new URLSearchParams(location.search).get('lang')||'').toLowerCase();
+  if(!T[ini]){try{ini=localStorage.getItem('dc-lang')||''}catch(e){ini=''}}
+  if(!T[ini]) ini=/^es/i.test(navigator.language||'')?'es':'pt';
+  setLang(ini);
 })();
 </script>
 </body>
