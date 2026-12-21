@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Merien Virtuoso Cakes · Bolos por encomenda em Florianópolis</title>
+<meta name="description" content="Bolos de aniversário personalizados, bolo gourmet e taças de morango feitos pela Merien, por encomenda, na Vargem, em Florianópolis. Nota 5,0 no Google.">
+<meta name="theme-color" content="#fbf4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Parisienne&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#fbf4ee;--papel2:#f5e7df;--rosa:#e9c2c0;--rosa2:#d99a9b;--baga:#7c2f43;--baga2:#5a1f30;--tinta:#3b2a2e;--suave:#7a6468;--ouro:#b98a4e;
+--tit:"Cormorant Garamond",Georgia,serif;--mao:"Parisienne",cursive;--txt:"Nunito Sans",system-ui,sans-serif;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--papel);color:var(--tinta);font:400 17px/1.65 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.mao{font:400 clamp(30px,3.4vw,42px)/1.1 var(--mao);color:var(--baga)}
+.rot{font:800 12px var(--txt);letter-spacing:.22em;text-transform:uppercase;color:var(--rosa2)}
+h1,h2,h3{font-family:var(--tit);font-weight:500;letter-spacing:-.01em;color:var(--baga2)}
+h2{font-size:clamp(38px,5.2vw,64px);line-height:1.02}
+h2 em,h1 em{font-style:italic;color:var(--baga)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--baga);color:#fff;font:800 15px var(--txt);padding:15px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.btn:hover{background:var(--baga2);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.linha{background:transparent;color:var(--baga);box-shadow:inset 0 0 0 1.5px var(--rosa2)}
+.btn.linha:hover{box-shadow:inset 0 0 0 1.5px var(--baga)}
+.btn svg{width:19px;height:19px;flex:none}
+/* renda (borda de doily) */
+.renda{height:18px;background:radial-gradient(circle at 12px 0,transparent 11px,var(--c,var(--papel2)) 11.5px) 0 0/24px 18px repeat-x}
+/* topo */
+.topo{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(16px,calc((100% - 1160px)/2));transition:background .4s,box-shadow .4s}
+.topo.solido{background:rgb(251 244 238/.95);box-shadow:0 1px 0 rgb(124 47 67/.1)}
+.marca{text-decoration:none;line-height:1}
+.marca b{display:block;font:500 24px var(--mao);color:var(--baga)}
+.marca small{font:800 9.5px var(--txt);letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
+.topo nav{display:flex;gap:28px;font:800 12px var(--txt);letter-spacing:.16em;text-transform:uppercase}
+.topo nav a{text-decoration:none;color:var(--suave);transition:color .2s}.topo nav a:hover{color:var(--baga)}
+.topo .btn{padding:11px 20px;font-size:14px}
+/* hero */
+.abre{position:relative;padding:130px 0 70px;background:radial-gradient(700px 520px at 80% 30%,rgb(233 194 192/.45),transparent 70%),radial-gradient(500px 400px at 5% 90%,rgb(233 194 192/.3),transparent 70%)}
+.abre .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+h1{font-size:clamp(50px,7vw,96px);line-height:.98;margin:10px 0 22px}
+.sub{font-size:clamp(17px,1.5vw,19px);color:var(--suave);max-width:40ch;margin-bottom:30px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.selo{display:inline-flex;align-items:center;gap:12px;margin-top:34px;padding:10px 18px 10px 12px;background:#fff;border-radius:999px;box-shadow:0 10px 30px rgb(124 47 67/.08);text-decoration:none;font-size:14px;color:var(--suave)}
+.selo b{font:600 26px var(--tit);color:var(--baga2)}
+.selo i{color:var(--ouro);font-style:normal;letter-spacing:2px}
+.moldura{position:relative;justify-self:center;width:min(100%,480px)}
+.moldura .grande{position:relative;border-radius:240px 240px 24px 24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px rgb(90 31 48/.18);background:var(--papel2)}
+.moldura .grande img{width:100%;height:100%;object-fit:cover}
+.moldura .peq{position:absolute;left:-28px;bottom:-26px;width:42%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:8px solid var(--papel);box-shadow:0 18px 40px rgb(90 31 48/.18);background:var(--papel2)}
+.moldura .peq img{width:100%;height:100%;object-fit:cover}
+.moldura .fita{position:absolute;right:-6px;top:30px;background:var(--baga);color:#fff;font:400 22px/1 var(--mao);padding:10px 18px 12px;border-radius:6px;transform:rotate(4deg);box-shadow:0 10px 24px rgb(90 31 48/.25)}
+.cred{position:absolute;right:12px;bottom:10px;font-size:10.5px;color:#fff;text-shadow:0 1px 3px rgb(0 0 0/.6);opacity:.9}
+/* história */
+.historia{background:var(--papel2);padding:90px 0 100px;position:relative}
+.historia .renda{position:absolute;left:0;right:0;top:-18px;--c:var(--papel2);transform:scaleY(-1)}
+.hist-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.hist-foto{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 26px 60px rgb(90 31 48/.16);background:var(--papel)}
+.hist-foto img{width:100%;height:100%;object-fit:cover}
+.historia h2{margin:6px 0 30px}
+.passos{list-style:none;display:grid;gap:22px;position:relative;padding-left:34px}
+.passos::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;border-left:1.5px dashed var(--rosa2)}
+.passos li{position:relative;font-size:18px;color:var(--tinta)}
+.passos li::before{content:"";position:absolute;left:-31px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--papel2);box-shadow:inset 0 0 0 2px var(--rosa2)}
+.passos li q{font-family:var(--tit);font-style:italic;font-size:22px;color:var(--baga)}
+.dom{margin-top:34px;padding-top:26px;border-top:1px solid rgb(124 47 67/.15)}
+.dom p{font:400 clamp(44px,6vw,72px)/1 var(--mao);color:var(--baga)}
+.dom small{display:block;margin-top:10px;font-size:14px;color:var(--suave)}
+/* cardápio */
+.faz{padding:100px 0}
+.cab{text-align:center;max-width:640px;margin:0 auto 50px}
+.cab p{color:var(--suave);margin-top:14px}
+.itens{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.item{background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 14px 40px rgb(90 31 48/.07);display:flex;flex-direction:column}
+.item figure{position:relative;aspect-ratio:1;overflow:hidden;background:var(--papel2)}
+.item figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.galeria img,.hist-foto img,.moldura img{position:absolute;inset:0}
+.item div{padding:24px 24px 28px}
+.item h3{font-size:28px;line-height:1.1;margin-bottom:12px}
+.item blockquote{font:italic 400 19px/1.4 var(--tit);color:var(--tinta)}
+.item cite{display:block;margin-top:8px;font:800 11px var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--rosa2);font-style:normal}
+/* galeria */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.galeria figure{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:var(--papel2)}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.galeria figure:hover img{transform:scale(1.04)}
+/* avaliações */
+.aval{background:var(--baga2);color:#f7e9e4;padding:100px 0;position:relative}
+.aval h2{color:#fff}.aval h2 em{color:var(--rosa)}
+.aval .rot{color:var(--rosa)}
+.aval-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.nota5{display:flex;align-items:center;gap:16px}
+.nota5 b{font:500 78px/1 var(--tit);color:#fff}
+.nota5 span{font-size:14px;line-height:1.5;color:var(--rosa)}
+.nota5 i{display:block;color:#e8c48f;font-style:normal;letter-spacing:3px;font-size:18px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);border-radius:22px;padding:28px 26px}
+.card.dest{grid-column:span 2;background:rgb(255 255 255/.1)}
+.card i{color:#e8c48f;font-style:normal;letter-spacing:2px;font-size:14px}
+.card p{font:italic 400 21px/1.45 var(--tit);color:#fff;margin:12px 0 16px}
+.card.dest p{font-size:clamp(22px,2.2vw,28px)}
+.card b{font:800 12px var(--txt);letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.aval .btn.linha{color:#fff;box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.35)}
+.aval .btn.linha:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.cuidado{text-align:center;padding:90px 0 20px}
+.cuidado blockquote{font:italic 400 clamp(28px,3.6vw,44px)/1.25 var(--tit);color:var(--baga2);max-width:24ch;margin:0 auto}
+.cuidado p{margin-top:16px}
+/* encomenda */
+.enc{padding:80px 0 110px}
+.enc-box{display:grid;grid-template-columns:.85fr 1.15fr;gap:0;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 30px 80px rgb(90 31 48/.1)}
+.enc-lado{position:relative;background:var(--rosa);padding:48px 40px;display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;overflow:hidden}
+.enc-lado img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.enc-lado::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(90 31 48/.88),rgb(90 31 48/.1) 60%)}
+.enc-lado>*:not(img){position:relative;z-index:2;color:#fff}
+.enc-lado h2{color:#fff;font-size:clamp(36px,4vw,52px)}
+.enc-lado p{margin-top:12px;color:#f7e9e4;font-size:15px}
+.enc-lado .cred{z-index:2}
+form{padding:44px 44px 40px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label{display:grid;gap:7px;font:800 12px var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--suave)}
+label.todo{grid-column:1/-1}
+input,select,textarea{font:400 16px var(--txt);color:var(--tinta);background:var(--papel);border:1.5px solid transparent;border-radius:14px;padding:13px 15px;width:100%;transition:border-color .2s,background .2s;letter-spacing:0;text-transform:none}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--rosa2);background:#fff}
+textarea{min-height:96px;resize:vertical}
+form .btn{grid-column:1/-1;margin-top:6px;padding:17px}
+.aviso{grid-column:1/-1;font-size:13px;color:var(--suave);text-align:center}
+/* rodapé */
+footer{background:var(--papel2);padding:60px 0 40px;font-size:15px;color:var(--suave)}
+.rod{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h4{font:800 12px var(--txt);letter-spacing:.2em;text-transform:uppercase;color:var(--baga);margin-bottom:10px}
+footer a{text-decoration:none}footer a:hover{color:var(--baga)}
+.creditos{margin-top:40px;padding-top:20px;border-top:1px solid rgb(124 47 67/.12);font-size:12.5px}
+.flutua{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px rgb(0 0 0/.2);transition:transform .25s var(--ease)}
+.flutua:hover{transform:scale(1.06)}
+.flutua svg{width:30px;height:30px;fill:#fff}
+/* revelar */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+.topo nav{display:none}
+.abre{padding:104px 0 70px}
+.abre .wrap,.hist-grid,.enc-box{grid-template-columns:1fr}
+.abre .wrap{gap:56px}
+.moldura{width:min(100% - 30px,420px)}
+.hist-grid{gap:40px}
+.hist-foto{aspect-ratio:4/3}
+.itens{grid-template-columns:1fr}
+.item{display:grid;grid-template-columns:42% 1fr}
+.item figure{aspect-ratio:auto;min-height:100%}
+.item div{padding:20px}
+.item h3{font-size:24px}
+.item blockquote{font-size:17px}
+.galeria{grid-template-columns:repeat(2,1fr)}
+.cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-16px;padding:0 16px 8px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.card,.card.dest{flex:0 0 84%;scroll-snap-align:center}
+.enc-lado{min-height:300px;padding:36px 26px}
+form{grid-template-columns:1fr;padding:30px 22px}
+.rod{grid-template-columns:1fr}
+}
+.galeria .cred{left:10px;right:10px;font-size:9.5px;line-height:1.3}
+@media (max-width:960px){.galeria .cred{display:none}}
+@media (max-width:480px){.item{grid-template-columns:1fr}.item figure{aspect-ratio:4/3}}
+</style>
+</head>
+<body>
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio"><b>Merien</b><small>Virtuoso Cakes</small></a>
+  <nav><a href="#historia">História</a><a href="#bolos">Bolos</a><a href="#avaliacoes">Avaliações</a><a href="#encomenda">Encomenda</a></nav>
+  <a class="btn" href="#encomenda">Encomendar</a>
+</header>
+
+<main id="inicio">
+<section class="abre">
+  <div class="wrap">
+    <div class="rv">
+      <p class="mao">feitos com todo carinho</p>
+      <h1>Bolos que <em>enfeitam</em> a festa.</h1>
+      <p class="sub">Bolos de aniversário personalizados, bolo gourmet e taças de morango. Por encomenda, na Vargem, em Florianópolis.</p>
+      <div class="acoes">
+        <a class="btn" href="#encomenda">Fazer minha encomenda</a>
+        <a class="btn linha" href="#historia">Conhecer a Merien</a>
+      </div>
+      <a class="selo" href="#avaliacoes"><b>5,0</b><span><i>★★★★★</i><br>62 avaliações no Google</span></a>
+    </div>
+    <div class="moldura rv">
+      <figure class="grande"><img src="hero.webp" alt="Bolo branco com flores naturais, feito pela Merien" width="900" height="1200" fetchpriority="high"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+      <figure class="peq"><img src="mae.webp" alt="Bolo de chocolate com topo Mãe te amo" width="600" height="600"></figure>
+      <span class="fita">por encomenda</span>
+    </div>
+  </div>
+</section>
+
+<section class="historia" id="historia">
+  <div class="renda"></div>
+  <div class="wrap hist-grid">
+    <figure class="hist-foto rv"><img src="hist.webp" alt="Mesa de aniversário infantil com bolo da Merien" width="1000" height="1124" loading="lazy"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+    <div class="rv">
+      <p class="rot">A história</p>
+      <h2>Tudo começou <em>como presente.</em></h2>
+      <ol class="passos">
+        <li>Mãe de três meninos, a Merien sentiu a necessidade de trabalhar para ajudar na renda de casa.</li>
+        <li>Ela sempre gostou de fazer bolos e sobremesas, e levava de presente nos aniversários para os quais era convidada.</li>
+        <li>Em toda festa vinha a mesma pergunta: <q>por que você não faz para vender?</q></li>
+      </ol>
+      <div class="dom">
+        <p>Necessidade e dom.</p>
+        <small>Foi assim que nasceu a Merien Virtuoso Cakes.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faz" id="bolos">
+  <div class="wrap">
+    <div class="cab rv">
+      <p class="rot">O que sai da cozinha</p>
+      <h2>Feito para <em>a sua data</em></h2>
+      <p>Cada bolo é feito sob encomenda, do jeito que você imaginou.</p>
+    </div>
+    <div class="itens">
+      <article class="item rv">
+        <figure><img src="pers.webp" alt="Bolo rosa de castelo para aniversário de 3 anos" width="700" height="1554" loading="lazy" style="object-position:50% 35%"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+        <div><h3>Bolos de aniversário personalizados</h3><blockquote>“Além de ser muito gostoso, a decoração é muito delicada.”</blockquote><cite>Luana</cite></div>
+      </article>
+      <article class="item rv">
+        <figure><img src="gour.webp" alt="Bolo recheado com creme e cobertura de chocolate" width="800" height="800" loading="lazy"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+        <div><h3>Bolo gourmet bem recheado</h3><blockquote>“As fatias rendem, pois é bem recheado.”</blockquote><cite>lovve store</cite></div>
+      </article>
+      <article class="item rv">
+        <figure><img src="deco.webp" alt="Bolo branco com flores pintadas à mão" width="800" height="1067" loading="lazy"><figcaption class="cred">Foto: Luana Lopes no Google</figcaption></figure>
+        <div><h3>Decoração feita à mão</h3><blockquote>“Eu fiquei com pena de comer de tão impecável que ficou.”</blockquote><cite>Luana Lopes, sobre o bolo da foto</cite></div>
+      </article>
+    </div>
+    <div class="galeria">
+      <figure class="rv"><img src="morango.webp" alt="Bolo com morangos e chantilly" width="800" height="1067" loading="lazy"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+      <figure class="rv"><img src="g1.webp" alt="Bolo de chá revelação com ursinhos" width="700" height="1554" loading="lazy"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+      <figure class="rv"><img src="g2.webp" alt="Bolo junino com chapéu de palha e pipoca" width="700" height="1554" loading="lazy"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+      <figure class="rv"><img src="g3.webp" alt="Bolo temático de futebol" width="700" height="1554" loading="lazy"><figcaption class="cred">Foto: Merien Virtuoso Cakes no Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="aval" id="avaliacoes">
+  <div class="wrap">
+    <div class="aval-top rv">
+      <div><p class="rot">Quem já encomendou</p><h2>Palavras de <em>clientes</em></h2></div>
+      <div class="nota5"><b>5,0</b><span><i>★★★★★</i>62 avaliações<br>no Google</span></div>
+    </div>
+    <div class="cards">
+      <article class="card dest"><i>★★★★★</i><p>“Quero te agradecer pelo capricho e carinho com o meu bolo de aniversário! Confiei na Merien pra fazer um bolo do jeitinho que eu queria, além de lindo, muito gostoso, superou minhas expectativas.”</p><b>Jessica Taveira</b></article>
+      <article class="card"><i>★★★★★</i><p>“O bolo da Merien além de ser muito gostoso a decoração é muito delicada.”</p><b>Luana</b></article>
+      <article class="card"><i>★★★★★</i><p>“Fiz encomenda para aniversário da minha filha, e simplesmente foi maravilhoso, desde o atendimento, até a entrega do bolo e taças de morangos.”</p><b>Yasmin Ohana</b></article>
+      <article class="card"><i>★★★★★</i><p>“Bolo gourmet maravilhoso. Super atenciosa e pontual na entrega.”</p><b>lovve store</b></article>
+      <article class="card"><i>★★★★★</i><p>“Bolo simplesmente maravilhoso, e a decoração dele nem se fala.”</p><b>Luana Lopes</b></article>
+    </div>
+    <p style="margin-top:34px"><a class="btn linha" href="https://www.google.com/maps/place/?q=place_id:ChIJewdUIIZBJ5UReu-0X-XQHHg" target="_blank" rel="noopener">Ver todas no Google</a></p>
+  </div>
+</section>
+
+<section class="cuidado">
+  <div class="wrap rv">
+    <blockquote>“Buscamos valorizar cada cliente e fazer cada encomenda com todo carinho.”</blockquote>
+    <p class="mao">Merien</p>
+  </div>
+</section>
+
+<section class="enc" id="encomenda">
+  <div class="wrap">
+    <div class="enc-box rv">
+      <div class="enc-lado">
+        <img src="morango.webp" alt="" width="800" height="1067" loading="lazy">
+        <p class="mao" style="color:#fff">vamos montar o seu?</p>
+        <h2>Sua encomenda</h2>
+        <p>Preencha e a mensagem chega pronta no WhatsApp da Merien.</p>
+      </div>
+      <form id="pedido" novalidate>
+        <label class="todo">Tipo de bolo
+          <select id="f-tipo">
+            <option>Bolo de aniversário personalizado</option>
+            <option>Bolo gourmet</option>
+            <option>Taças de morango</option>
+            <option>Outras sobremesas</option>
+          </select>
+        </label>
+        <label>Data da festa<input type="date" id="f-data"></label>
+        <label>Número de pessoas<input type="number" id="f-pessoas" min="1" inputmode="numeric" placeholder="Ex.: 30"></label>
+        <label class="todo">Tema<input type="text" id="f-tema" placeholder="Ex.: jardim, unicórnio, futebol"></label>
+        <label class="todo">Observações<textarea id="f-obs" placeholder="Sabor, cores, ideias, restrições..."></textarea></label>
+        <label class="todo">Seu nome<input type="text" id="f-nome" autocomplete="name"></label>
+        <button class="btn" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pelo WhatsApp</button>
+        <p class="aviso">Trabalho por encomenda. A Merien responde para combinar sabor, valor e entrega.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rod">
+      <div><a class="marca" href="#inicio"><b>Merien</b><small>Virtuoso Cakes</small></a><p style="margin-top:14px">Bolos e sobremesas por encomenda, feitos com carinho.</p></div>
+      <div><h4>Onde</h4><p>Estr. Cristóvão Machado de Campos, 1028<br>Vargem, Florianópolis</p></div>
+      <div><h4>Encomendas</h4><p><a href="https://wa.me/5548996592397" target="_blank" rel="noopener">WhatsApp (48) 99659-2397</a></p></div>
+    </div>
+    <p class="creditos">Fotos publicadas no Google por Merien Virtuoso Cakes e por Luana Lopes. Avaliações reais do Google.</p>
+  </div>
+</footer>
+
+<a class="flutua" href="https://wa.me/5548996592397" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+const topo=document.getElementById('topo');
+addEventListener('scroll',()=>topo.classList.toggle('solido',scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const d=document.getElementById('f-data');d.min=new Date().toISOString().slice(0,10);
+document.getElementById('pedido').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  let dt=v('f-data');if(dt){const [a,m,dd]=dt.split('-');dt=dd+'/'+m+'/'+a}
+  const l=['Olá, Merien! Gostaria de fazer uma encomenda.','','Tipo: '+v('f-tipo')];
+  if(dt)l.push('Data da festa: '+dt);
+  if(v('f-pessoas'))l.push('Pessoas: '+v('f-pessoas'));
+  if(v('f-tema'))l.push('Tema: '+v('f-tema'));
+  if(v('f-obs'))l.push('Observações: '+v('f-obs'));
+  if(v('f-nome'))l.push('','Nome: '+v('f-nome'));
+  window.open('https://wa.me/5548996592397?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
+});
+</script>
+</body>
+</html>
