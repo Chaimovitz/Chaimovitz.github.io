@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paraíso dos Donuts Café · Forquilhinhas, São José</title>
+<meta name="description" content="Donuts macios por dentro e crocantes por fora, feitos com amor pela Ju. Encomendas para festas e eventos em São José, SC. Nota 4,9 no Google.">
+<meta property="og:title" content="Paraíso dos Donuts Café">
+<meta property="og:description" content="Donuts para o dia a dia e para a sua festa. Forquilhinhas, São José.">
+<meta property="og:image" content="caixa.webp">
+<meta name="theme-color" content="#ff5fa2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rosa:#ff5fa2;--rosa2:#ffd1e3;--rosa3:#fff0f6;
+  --choc:#3b1d12;--choc2:#5a2e1c;--massa:#f4c27a;
+  --menta:#8fe0c4;--limao:#ffd84d;--ceu:#8cc8ff;--lilas:#c9a7ff;
+  --creme:#fff8ef;--txt:#3b1d12;--suave:#7a5646;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--txt);background:var(--creme);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,.bagel{font-family:"Bagel Fat One",Outfit,sans-serif;font-weight:400;line-height:1.02;letter-spacing:.2px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font:800 16px Outfit,sans-serif;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.rosa{background:var(--rosa);color:#fff;box-shadow:0 5px 0 #c73577}
+.btn.choc{background:var(--choc);color:#fff;box-shadow:0 5px 0 #1d0c06}
+.btn.linha{background:#fff;color:var(--choc);box-shadow:inset 0 0 0 2px var(--choc)}
+.btn svg{width:20px;height:20px;flex:none}
+.tag{display:inline-block;font:800 13px Outfit;text-transform:uppercase;letter-spacing:1.5px;background:var(--choc);color:var(--limao);padding:6px 12px;border-radius:999px}
+small.cred{display:block;font-size:11.5px;color:var(--suave);margin-top:6px}
+
+/* granulado */
+.gran{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.gran i{position:absolute;width:20px;height:6px;border-radius:6px;opacity:.9}
+
+/* topo */
+header.top{position:sticky;top:0;z-index:20;background:var(--rosa);color:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Bagel Fat One";font-size:21px;line-height:1}
+.logo .mini{width:34px;height:34px;flex:none}
+nav.menu{display:flex;gap:22px;font-weight:700}
+nav.menu a{text-decoration:none;opacity:.95}
+nav.menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.top .btn{padding:9px 16px;font-size:14px;background:#fff;color:var(--choc);box-shadow:0 3px 0 #c73577}
+
+/* hero */
+.hero{position:relative;background:var(--rosa);color:#fff;padding:34px 0 120px;overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(44px,6.4vw,86px);color:#fff;text-shadow:0 4px 0 #c73577}
+.hero h1 em{font-style:normal;color:var(--limao)}
+.hero p.sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 26px;max-width:470px;font-weight:500}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn.rosa{background:var(--choc);box-shadow:0 5px 0 #1d0c06}
+.hero .btn.linha{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.nota{display:flex;align-items:center;gap:14px;margin-top:28px;text-decoration:none}
+.anel{position:relative;width:74px;height:74px;flex:none;border-radius:50%;background:radial-gradient(circle,var(--rosa) 0 17px,var(--choc) 18px 100%);box-shadow:0 0 0 5px var(--massa)}
+.anel b{position:absolute;inset:0;display:grid;place-items:center;font:400 19px "Bagel Fat One";color:#fff;text-shadow:0 0 6px var(--choc)}
+.anel b{transform:translateY(-1px)}
+.nota strong{display:block;font-size:18px}
+.nota span{font-size:14px;opacity:.95}
+.estrelas{color:var(--limao);letter-spacing:2px}
+.foto-hero{position:relative;justify-self:center;width:min(500px,100%);padding-top:70px}
+.foto-hero .card{width:74%;margin-left:auto}
+.d3{position:absolute;left:-10%;top:-30px;width:76%;aspect-ratio:1;z-index:3;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s}
+.d3.on{opacity:1}
+.d3 canvas{width:100%!important;height:100%!important;display:block;filter:drop-shadow(0 18px 18px rgba(59,29,18,.35))}
+.d3 .dica{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:12px;font-weight:700;background:rgba(59,29,18,.75);color:#fff;padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.foto-hero .card{background:#fff;padding:12px 12px 14px;border-radius:26px;transform:rotate(3deg);box-shadow:0 22px 40px rgba(59,29,18,.28)}
+.foto-hero img{border-radius:16px;aspect-ratio:1/1;object-fit:cover;width:100%}
+.foto-hero .card small{color:var(--suave);font-size:11.5px;display:block;margin-top:8px;text-align:center}
+.selo{position:absolute;right:-14px;bottom:-24px;z-index:4;width:118px;height:118px;border-radius:50%;background:var(--limao);color:var(--choc);display:grid;place-items:center;text-align:center;font:400 15px/1.05 "Bagel Fat One";transform:rotate(-12deg);box-shadow:0 8px 0 rgba(59,29,18,.18);padding:10px}
+.drip{position:absolute;left:0;right:0;bottom:-1px;height:90px;width:100%;display:block}
+
+/* avaliações */
+.provas{padding:10px 0 70px;position:relative}
+.provas .cab{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.provas h2{font-size:clamp(32px,4vw,48px)}
+.provas h2 span{color:var(--rosa)}
+.linkg{font-weight:800;color:var(--choc);text-underline-offset:4px}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.rev{background:#fff;border-radius:var(--r);padding:20px 18px;box-shadow:0 0 0 2px var(--rosa2),0 8px 0 var(--rosa2);display:flex;flex-direction:column;gap:10px}
+.rev:nth-child(2n){box-shadow:0 0 0 2px #cfeee2,0 8px 0 #cfeee2}
+.rev:nth-child(3n){box-shadow:0 0 0 2px #ffeaa3,0 8px 0 #ffeaa3}
+.rev p{font-size:15.5px}
+.rev .quem{margin-top:auto;font-size:13.5px;color:var(--suave)}
+.rev .quem b{color:var(--txt);display:block;font-size:14.5px}
+.rev.grande{grid-column:span 2;background:var(--choc);color:#fff;box-shadow:0 8px 0 #1d0c06}
+.rev.grande p{font-size:19px;font-weight:500}
+.rev.grande .quem,.rev.grande .quem b{color:#ffd9c6}
+
+/* festas */
+.festa{background:var(--choc);color:#fff;position:relative;padding:90px 0;overflow:hidden}
+.festa .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.festa h2{font-size:clamp(40px,5.4vw,72px)}
+.festa h2 em{font-style:normal;color:var(--rosa)}
+.festa .lead{font-size:19px;margin:16px 0 24px;color:#ffe6d6;max-width:470px}
+.lista{list-style:none;display:grid;gap:12px;margin-bottom:28px}
+.lista li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.lista li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:radial-gradient(circle,var(--choc) 0 4px,var(--rosa) 5px)}
+.lista li:nth-child(2)::before{background:radial-gradient(circle,var(--choc) 0 4px,var(--menta) 5px)}
+.lista li:nth-child(3)::before{background:radial-gradient(circle,var(--choc) 0 4px,var(--limao) 5px)}
+.lista li:nth-child(4)::before{background:radial-gradient(circle,var(--choc) 0 4px,var(--ceu) 5px)}
+.citacao{border-left:5px solid var(--rosa);padding:4px 0 4px 16px;margin-bottom:28px;font-size:16.5px;color:#ffe6d6}
+.citacao b{display:block;color:#fff;font-size:14px;margin-top:6px}
+.mosaico{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:150px;gap:12px}
+.mosaico figure{position:relative;border-radius:18px;overflow:hidden;background:#2a140c}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.mosaico figure:hover img{transform:scale(1.05)}
+.mosaico figcaption{position:absolute;left:8px;bottom:8px;right:8px;font-size:12.5px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.mosaico .a{grid-row:span 2}
+.mosaico .b{grid-row:span 2}
+.mosaico .c{grid-row:span 2}
+.mosaico .w{grid-column:span 2;grid-row:span 1}
+.mosaico .w2{grid-column:span 3;grid-row:span 1}
+.festa .cred{color:#c9a08c}
+
+/* cardápio */
+.cardapio{padding:90px 0 70px}
+.cardapio h2{font-size:clamp(36px,4.6vw,58px)}
+.cardapio h2 span{color:var(--rosa)}
+.cardapio .intro{font-size:18px;color:var(--suave);margin:10px 0 34px;max-width:560px}
+.itens{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.item{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:0 0 0 2px var(--rosa2)}
+.item img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.item div{padding:16px 16px 18px}
+.item h3{font-size:22px;margin-bottom:6px}
+.item p{font-size:15px;color:var(--suave)}
+.obs{margin-top:22px;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+
+/* pedido */
+.pedido{background:var(--rosa3);padding:80px 0;position:relative;overflow:hidden}
+.pedido .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.pedido h2{font-size:clamp(36px,4.6vw,58px)}
+.pedido .lado p{font-size:18px;color:var(--suave);margin:12px 0 18px}
+.passos{list-style:none;display:grid;gap:10px;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:12px;align-items:center;font-weight:700}
+.passos li::before{content:counter(p);flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--choc);color:var(--limao);font:400 16px "Bagel Fat One"}
+form{background:#fff;border-radius:28px;padding:26px;box-shadow:0 0 0 3px var(--choc),0 10px 0 var(--choc)}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--rosa3);padding:6px;border-radius:999px;margin-bottom:18px}
+.tipo label{position:relative;text-align:center;padding:11px 8px;border-radius:999px;font-weight:800;cursor:pointer;font-size:15px}
+.tipo input{position:absolute;opacity:0;pointer-events:none}
+.tipo label:has(input:checked){background:var(--rosa);color:#fff}
+.tipo label:has(input:focus-visible){outline:3px solid var(--choc)}
+.campos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo{display:flex;flex-direction:column;gap:6px;min-width:0}
+.campo.full{grid-column:1/-1}
+.campo label{font-weight:700;font-size:14.5px}
+.campo input,.campo select,.campo textarea{width:100%;min-width:0;font:500 16px Outfit,sans-serif;color:var(--txt);background:var(--creme);border:2px solid #ecd9cd;border-radius:14px;padding:12px 14px;-webkit-appearance:none;appearance:none}
+.campo input[type=date]{min-height:50px;display:block}
+.campo textarea{min-height:92px;resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--rosa)}
+.erro{color:#c2185b;font-weight:700;min-height:22px;margin:10px 0 4px;font-size:14.5px}
+form .btn{width:100%}
+.so-festa[hidden]{display:none}
+.nota-form{font-size:13px;color:var(--suave);text-align:center;margin-top:10px}
+
+/* visita */
+.visita{padding:80px 0}
+.visita .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.visita h2{font-size:clamp(36px,4.6vw,58px);margin-bottom:12px}
+.visita .end{font-size:18px;margin-bottom:22px}
+.horas{list-style:none;background:#fff;border-radius:var(--r);padding:8px 18px;box-shadow:0 0 0 2px var(--rosa2);margin-bottom:22px;max-width:460px}
+.horas li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed #ecd9cd;font-size:16px}
+.horas li:last-child{border:0}
+.horas li.hoje{font-weight:800;color:var(--rosa)}
+.horas li.hoje span:first-child::after{content:" · hoje";font-weight:700}
+.visita .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.visita figure img{border-radius:26px;width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 0 0 3px var(--choc),0 10px 0 var(--choc)}
+
+footer{background:var(--choc);color:#ffe6d6;padding:36px 0 96px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+footer a{color:#fff}
+
+.zap{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.zap svg{width:32px;height:32px;fill:#fff}
+
+@media (max-width:1100px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .rev.grande{grid-column:1/-1}
+  .itens{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  nav.menu{display:none}
+  .hero{padding:26px 0 110px}
+  .hero .wrap,.festa .wrap,.pedido .wrap,.visita .wrap{grid-template-columns:1fr;gap:34px}
+  .foto-hero{width:min(420px,92%);padding-top:56px}
+  .d3{left:-4%;top:-20px;width:74%}
+  .selo{right:-6px;bottom:-18px;width:92px;height:92px;font-size:13px}
+  .festa{padding:70px 0}
+  .mosaico{grid-auto-rows:118px;gap:8px}
+}
+@media (max-width:560px){
+  .logo{font-size:18px}
+  .top .btn span{display:none}
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:4px 16px 14px;margin-inline:-16px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .rev{flex:0 0 82%;scroll-snap-align:center}
+  .rev.grande{flex-basis:88%}
+  .itens{gap:12px}
+  .item h3{font-size:19px}
+  .item div{padding:12px}
+  .item p{font-size:14px}
+  .campos{grid-template-columns:1fr}
+  form{padding:20px 16px}
+  .tipo label{font-size:14px;padding:10px 4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#topo" aria-label="Paraíso dos Donuts, início">
+      <svg class="mini" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#f4c27a"/><path d="M20 4a16 16 0 1 1-15.6 12.5c2 .8 2.6 3 4.4 2.8 1.8-.2 1.6-3 3.6-3.2 2-.2 2.4 2.4 4.2 2.2 1.6-.2 1-3.4 3-3.6 2-.2 2.8 3 4.6 2.6 1.8-.4.8-3.6 2.6-4 1.4-.3 2.6 1.2 3.4 2.2A16 16 0 0 0 20 4z" fill="#3b1d12"/><circle cx="20" cy="20" r="6" fill="#ff5fa2"/><g stroke-width="2.2" stroke-linecap="round"><path d="M11 12l3 1" stroke="#ffd84d"/><path d="M26 9l2 2.4" stroke="#8fe0c4"/><path d="M29 18l3-.6" stroke="#8cc8ff"/><path d="M15 7.5l2.6-1" stroke="#fff"/></g></svg>
+      Paraíso dos Donuts
+    </a>
+    <nav class="menu" aria-label="Seções">
+      <a href="#festas">Festas</a><a href="#cardapio">Cardápio</a><a href="#pedido">Encomendar</a><a href="#visita">Como chegar</a>
+    </nav>
+    <a class="btn" href="https://wa.me/5548999328441" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#25d366" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/><path fill="#fff" d="M22.6 18.9c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7a1.3 1.3 0 0 0-1 .5 4 4 0 0 0-1.2 3c0 1.8 1.3 3.5 1.5 3.7.2.2 2.5 3.9 6.2 5.4 2.3 1 3.2 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.3-.2-.6-.4z"/></svg><span>WhatsApp</span></a>
+  </div>
+</header>
+
+<main id="topo">
+<section class="hero">
+  <div class="gran" aria-hidden="true" id="gran"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag" style="background:#fff;color:var(--rosa)">Forquilhinhas · São José</span>
+      <h1 style="margin-top:16px">Macio por dentro.<br><em>Crocante por fora.</em></h1>
+      <p class="sub">Donuts feitos com amor pela Ju, para comer no café ou para fazer a alegria da sua festa.</p>
+      <div class="acoes">
+        <a class="btn rosa" href="#pedido" data-tipo="festa">Encomendar para festa</a>
+        <a class="btn linha" href="#cardapio">Ver os donuts</a>
+      </div>
+      <a class="nota" href="https://search.google.com/local/reviews?placeid=ChIJ71KYGwBKJ5URz3Arb6J9Bws" target="_blank" rel="noopener">
+        <span class="anel"><b>4,9</b></span>
+        <span><strong><span class="estrelas" aria-hidden="true">★★★★★</span> no Google</strong><span>340 avaliações de clientes</span></span>
+      </a>
+    </div>
+    <div class="foto-hero">
+      <div class="card">
+        <img src="caixa.webp" width="1080" height="1028" alt="Caixa com doze donuts coloridos, com confeitos, biscoito e coberturas de chocolate, rosa e azul">
+        <small>Foto: Paraíso dos Donuts Café (Google)</small>
+      </div>
+      <div class="d3" id="d3" aria-hidden="true"><span class="dica">Arraste para girar</span></div>
+      <div class="selo">Caixas<br>para<br>festas</div>
+    </div>
+  </div>
+  <svg class="drip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff8ef" d="M0 40c60 0 70 34 120 34s40-44 110-44 60 52 120 52 50-30 110-30 70 40 130 40 40-56 110-56 60 30 120 30 50-44 120-44 70 50 130 50 60-26 120-26 50 34 120 34 80-22 130-22V90H0z"/></svg>
+</section>
+
+<section class="provas" aria-labelledby="t-provas">
+  <div class="wrap">
+    <div class="cab">
+      <h2 id="t-provas">Quem prova, <span>volta.</span></h2>
+      <a class="linkg" href="https://search.google.com/local/reviews?placeid=ChIJ71KYGwBKJ5URz3Arb6J9Bws" target="_blank" rel="noopener">Ler as 340 avaliações no Google</a>
+    </div>
+    <div class="cards">
+      <article class="rev grande">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <p>“Se tivesse mais estrelas eu daria, os doces são sensacionais. (...) A Ju é uma pessoa ótima, carismática e coloca amor em tudo que faz, por isso o sucesso.”</p>
+        <span class="quem"><b>Claudia Teixeira</b>Avaliação no Google</span>
+      </article>
+      <article class="rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <p>“Donuts simplesmente incríveis, saborosos, macios por dentro com uma casquinha crocante por fora. Da pra notar q os ingredientes são de qualidade.”</p>
+        <span class="quem"><b>raqueljacke</b>Avaliação no Google</span>
+      </article>
+      <article class="rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <p>“Os donuts fizeram parte do primeiro aniversário do meu filho e foram uma delícia de incluir na festa!”</p>
+        <span class="quem"><b>tuanipaula</b>Avaliação no Google</span>
+      </article>
+      <article class="rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <p>“Ótima comida, serviço de qualidade e muita simpatia. Melhor Donuts 😋”</p>
+        <span class="quem"><b>Douglas Luiz</b>Avaliação no Google</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="festa" id="festas" aria-labelledby="t-festa">
+  <div class="gran" aria-hidden="true" id="gran2"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag" style="background:var(--rosa);color:#fff">Festas e eventos</span>
+      <h2 id="t-festa" style="margin-top:16px">Donuts que viram <em>a festa.</em></h2>
+      <p class="lead">Aniversário, chá de bebê, batizado, evento da empresa. A Ju decora os donuts no tema da sua festa.</p>
+      <ul class="lista">
+        <li>Decorados no tema e nas cores da festa</li>
+        <li>Com o nome do aniversariante</li>
+        <li>Em caixas para presentear ou montados na mesa</li>
+        <li>Sob encomenda, com data marcada</li>
+      </ul>
+      <blockquote class="citacao">“Fiquei muito feliz com a parceria e com a participação de vocês nesse dia tão especial.”<b>tuanipaula, sobre o 1º aniversário do filho</b></blockquote>
+      <a class="btn rosa" href="#pedido" data-tipo="festa">Pedir orçamento da festa</a>
+    </div>
+    <div>
+      <div class="mosaico">
+        <figure class="a"><img src="nuvens.webp" loading="lazy" width="675" height="1200" alt="Caixa de donuts em tons pastel decorados com nuvens"><figcaption>Tema nuvens</figcaption></figure>
+        <figure class="b"><img src="nomes.webp" loading="lazy" width="675" height="1200" alt="Donuts brancos decorados com o nome do aniversariante"><figcaption>Com o nome</figcaption></figure>
+        <figure class="c"><img src="vaquinha.webp" loading="lazy" width="676" height="1200" alt="Caixa de donuts decorados com tema de vaquinha"><figcaption>Tema vaquinha</figcaption></figure>
+        <figure class="w2"><img src="mesa.webp" loading="lazy" width="1170" height="780" alt="Donuts coloridos em um suporte sobre mesa de festa" style="object-position:center 35%"><figcaption>Na mesa da festa</figcaption></figure>
+        <figure class="a"><img src="tema.webp" loading="lazy" width="675" height="1200" alt="Donuts decorados com tema de princesa"><figcaption>Tema princesa</figcaption></figure>
+        <figure class="w"><img src="torre.webp" loading="lazy" width="1200" height="800" alt="Torre de donuts com cobertura de chocolate"><figcaption>Torre de donuts</figcaption></figure>
+        <figure class="w"><img src="menta.webp" loading="lazy" width="676" height="1200" alt="Caixa de donuts com cobertura rosa e verde menta" style="object-position:center 40%"><figcaption>Nas cores da festa</figcaption></figure>
+      </div>
+      <small class="cred">Fotos: Paraíso dos Donuts Café (Google)</small>
+    </div>
+  </div>
+</section>
+
+<section class="cardapio" id="cardapio" aria-labelledby="t-card">
+  <div class="wrap">
+    <span class="tag">Cardápio</span>
+    <h2 id="t-card" style="margin-top:14px">Escolha o seu <span>favorito.</span></h2>
+    <p class="intro">Macios por dentro, casquinha crocante por fora e ingredientes de qualidade.</p>
+    <div class="itens">
+      <article class="item">
+        <img src="chocolate.webp" loading="lazy" width="900" height="1200" alt="Donut com cobertura brilhante de chocolate e crocante">
+        <div><h3>Chocolate</h3><p>Cobertura brilhante e crocante por cima.</p><small class="cred">Foto: Gláucia Schmitt (Google)</small></div>
+      </article>
+      <article class="item">
+        <img src="caixa.webp" loading="lazy" width="1080" height="1028" alt="Donuts coloridos com confeitos e granulado" style="object-position:30% 50%">
+        <div><h3>Coloridos</h3><p>Confeitos, granulado e coberturas de várias cores.</p><small class="cred">Foto: Paraíso dos Donuts Café (Google)</small></div>
+      </article>
+      <article class="item">
+        <img src="nomes.webp" loading="lazy" width="675" height="1200" alt="Donuts personalizados com nome">
+        <div><h3>Personalizados</h3><p>No tema, nas cores e com o nome que você escolher.</p><small class="cred">Foto: Paraíso dos Donuts Café (Google)</small></div>
+      </article>
+      <article class="item">
+        <img src="menta.webp" loading="lazy" width="676" height="1200" alt="Caixa de donuts rosa e verde menta">
+        <div><h3>Caixas</h3><p>Para presentear, levar para o trabalho ou para a festa.</p><small class="cred">Foto: Paraíso dos Donuts Café (Google)</small></div>
+      </article>
+    </div>
+    <p class="obs">Sabores do dia e valores? <a class="linkg" href="https://wa.me/5548999328441?text=Oi%2C%20Ju!%20Quais%20sabores%20de%20donuts%20voc%C3%AAs%20t%C3%AAm%20hoje%3F" target="_blank" rel="noopener">Pergunte no WhatsApp</a></p>
+  </div>
+</section>
+
+<section class="pedido" id="pedido" aria-labelledby="t-ped">
+  <div class="wrap">
+    <div class="lado">
+      <span class="tag">Pedido e encomenda</span>
+      <h2 id="t-ped" style="margin-top:14px">Monte o seu pedido.</h2>
+      <p>Preencha e a mensagem chega pronta no WhatsApp da Ju.</p>
+      <ol class="passos">
+        <li>Escolha pedido ou festa</li>
+        <li>Conte data, quantidade e tema</li>
+        <li>Envie e combine os detalhes</li>
+      </ol>
+    </div>
+    <form id="form" novalidate>
+      <div class="tipo" role="radiogroup" aria-label="Tipo de pedido">
+        <label><input type="radio" name="tipo" value="pedido" checked>Pedido avulso</label>
+        <label><input type="radio" name="tipo" value="festa">Festa ou evento</label>
+      </div>
+      <div class="campos">
+        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" autocomplete="name" required></div>
+        <div class="campo"><label for="f-data">Para quando</label><input id="f-data" type="date" required></div>
+        <div class="campo"><label for="f-qtd">Quantos donuts</label><input id="f-qtd" type="number" inputmode="numeric" min="1" placeholder="Ex.: 12"></div>
+        <div class="campo"><label for="f-ent">Retirada</label><select id="f-ent"><option>Retirar no café</option><option>Quero combinar entrega</option></select></div>
+        <div class="campo full so-festa" hidden><label for="f-ev">Tipo de festa</label><select id="f-ev"><option>Aniversário</option><option>Chá de bebê ou revelação</option><option>Batizado</option><option>Casamento</option><option>Evento de empresa</option><option>Outro</option></select></div>
+        <div class="campo full so-festa" hidden><label for="f-tema">Tema e cores</label><input id="f-tema" placeholder="Ex.: nuvens, tons pastel, nome Dudu"></div>
+        <div class="campo full"><label for="f-obs">Sabores ou observações</label><textarea id="f-obs" placeholder="Opcional"></textarea></div>
+      </div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="btn rosa" type="submit"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm6.6 15.9c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7a1.3 1.3 0 0 0-1 .5 4 4 0 0 0-1.2 3c0 1.8 1.3 3.5 1.5 3.7.2.2 2.5 3.9 6.2 5.4 2.3 1 3.2 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.3-.2-.6-.4z"/></svg>Enviar pelo WhatsApp</button>
+      <p class="nota-form">Domingo o café fecha. Valores combinados direto com a Ju.</p>
+    </form>
+  </div>
+</section>
+
+<section class="visita" id="visita" aria-labelledby="t-vis">
+  <div class="wrap">
+    <div>
+      <span class="tag">Venha tomar um café</span>
+      <h2 id="t-vis" style="margin-top:14px">Como chegar</h2>
+      <p class="end">R. João Gualberto de Oliveira, 168<br>Forquilhinhas, São José, SC</p>
+      <ul class="horas" id="horas">
+        <li data-d="1"><span>Segunda a sexta</span><span>13h às 18h</span></li>
+        <li data-d="6"><span>Sábado</span><span>10h às 15h</span></li>
+        <li data-d="0"><span>Domingo</span><span>Fechado</span></li>
+      </ul>
+      <div class="acoes">
+        <a class="btn choc" href="https://www.google.com/maps/dir/?api=1&amp;destination=Para%C3%ADso%20dos%20Donuts%20Caf%C3%A9%2C%20R.%20Jo%C3%A3o%20Gualberto%20de%20Oliveira%2C%20168%2C%20S%C3%A3o%20Jos%C3%A9%20SC&amp;destination_place_id=ChIJ71KYGwBKJ5URz3Arb6J9Bws" target="_blank" rel="noopener">Abrir no mapa</a>
+        <a class="btn linha" href="https://www.facebook.com/paraisodosdonutscafe" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+    <figure>
+      <img src="loja.webp" loading="lazy" width="1200" height="675" alt="Fachada interna do Paraíso dos Donuts com a vitrine de doces">
+      <small class="cred">Foto: Christian da Veiga (Google)</small>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Paraíso dos Donuts Café</b><br>R. João Gualberto de Oliveira, 168 · Forquilhinhas, São José, SC</div>
+    <div>WhatsApp: <a href="https://wa.me/5548999328441" target="_blank" rel="noopener">(48) 99932-8441</a><br>Fotos e avaliações: Google, com crédito aos autores.</div>
+  </div>
+</footer>
+
+<a class="zap" href="https://wa.me/5548999328441" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm6.6 15.9c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2l-1.1 1.4c-.2.2-.4.3-.8.1a8.8 8.8 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.6l-1.1-2.6c-.3-.7-.6-.6-.8-.6h-.7a1.3 1.3 0 0 0-1 .5 4 4 0 0 0-1.2 3c0 1.8 1.3 3.5 1.5 3.7.2.2 2.5 3.9 6.2 5.4 2.3 1 3.2 1 4.4.9.7-.1 2.1-.9 2.4-1.7.3-.8.3-1.5.2-1.7-.1-.1-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+(function(){
+  var W='5548999328441';
+  // granulado
+  var cores=['#ffd84d','#8fe0c4','#8cc8ff','#c9a7ff','#fff','#3b1d12'];
+  function granular(el,n,seed){if(!el)return;var s=seed;function r(){s=(s*9301+49297)%233280;return s/233280}
+    for(var i=0;i<n;i++){var g=document.createElement('i');g.style.left=(r()*100)+'%';g.style.top=(r()*100)+'%';g.style.background=cores[Math.floor(r()*cores.length)];g.style.transform='rotate('+Math.floor(r()*180)+'deg)';g.style.opacity=.35+r()*.5;el.appendChild(g)}}
+  granular(document.getElementById('gran'),34,7);
+  granular(document.getElementById('gran2'),22,3);
+
+  // horário de hoje
+  var h=new Date().getDay(),alvo=h===0?'0':h===6?'6':'1';
+  document.querySelectorAll('#horas li').forEach(function(li){if(li.dataset.d===alvo)li.classList.add('hoje')});
+
+  // form
+  var f=document.getElementById('form'),d=document.getElementById('f-data'),er=document.getElementById('erro');
+  var hoje=new Date();hoje.setMinutes(hoje.getMinutes()-hoje.getTimezoneOffset());d.min=hoje.toISOString().slice(0,10);
+  function tipo(){return f.querySelector('input[name=tipo]:checked').value}
+  function atualiza(){var festa=tipo()==='festa';f.querySelectorAll('.so-festa').forEach(function(x){x.hidden=!festa})}
+  f.querySelectorAll('input[name=tipo]').forEach(function(r){r.addEventListener('change',atualiza)});
+  document.querySelectorAll('[data-tipo=festa]').forEach(function(a){a.addEventListener('click',function(){f.querySelector('input[value=festa]').checked=true;atualiza()})});
+  function domingo(v){return v&&new Date(v+'T12:00').getDay()===0}
+  d.addEventListener('change',function(){if(domingo(d.value)){er.textContent='Domingo o café fecha. Escolha outro dia.';d.value=''}else er.textContent=''});
+  function fmt(v){var p=v.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();er.textContent='';
+    var nome=document.getElementById('f-nome').value.trim(),qtd=document.getElementById('f-qtd').value.trim(),obs=document.getElementById('f-obs').value.trim();
+    if(!nome){er.textContent='Coloque seu nome.';document.getElementById('f-nome').focus();return}
+    if(!d.value){er.textContent='Escolha a data.';d.focus();return}
+    if(d.value<d.min){er.textContent='Escolha uma data a partir de hoje.';d.focus();return}
+    if(domingo(d.value)){er.textContent='Domingo o café fecha. Escolha outro dia.';d.value='';d.focus();return}
+    var festa=tipo()==='festa',L=[];
+    L.push('Oi, Ju! Sou '+nome+' e vim pelo site.');
+    L.push(festa?'Quero encomendar donuts para uma festa.':'Quero fazer um pedido de donuts.');
+    if(festa)L.push('Festa: '+document.getElementById('f-ev').value);
+    L.push('Data: '+fmt(d.value));
+    if(qtd)L.push('Quantidade: '+qtd+' donuts');
+    if(festa){var t=document.getElementById('f-tema').value.trim();if(t)L.push('Tema e cores: '+t)}
+    L.push('Retirada: '+document.getElementById('f-ent').value);
+    if(obs)L.push('Observações: '+obs);
+    location.href='https://wa.me/'+W+'?text='+encodeURIComponent(L.join('\n'));
+  });
+})();
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const box=document.getElementById('d3');
+try{
+  const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0;
+  const R=1,r=.44,reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  box.prepend(renderer.domElement);
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,.1,50);cam.position.set(0,0,5.6);
+  scene.add(new THREE.HemisphereLight(0xfff4e8,0x7a3b22,1.6));
+  const sol=new THREE.DirectionalLight(0xffffff,2.6);sol.position.set(2.5,4,4);scene.add(sol);
+  const rim=new THREE.DirectionalLight(0xffd1e3,1.4);rim.position.set(-4,-1,-2);scene.add(rim);
+  const g=new THREE.Group();scene.add(g);
+  // massa
+  const mg=new THREE.TorusGeometry(R,r,48,160),mp=mg.attributes.position,v3=new THREE.Vector3();
+  for(let i=0;i<mp.count;i++){v3.fromBufferAttribute(mp,i);const u=Math.atan2(v3.y,v3.x),k=1+.018*Math.sin(u*7)+.012*Math.sin(u*13+1);mp.setXYZ(i,v3.x*k,v3.y*k,v3.z*(1+.03*Math.sin(u*5)))}
+  mg.computeVertexNormals();
+  const massa=new THREE.Mesh(mg,new THREE.MeshStandardMaterial({color:0xe2a258,roughness:.85}));g.add(massa);
+  // cobertura com escorridos
+  const gg=new THREE.TorusGeometry(R,r,96,240),gp=gg.attributes.position;
+  const cai=u=>.22+.42*Math.pow(Math.max(0,Math.sin(u*5+1.3)),6)+.3*Math.pow(Math.max(0,Math.sin(u*8+.4)),8)+.05*Math.sin(u*17);
+  for(let i=0;i<gp.count;i++){v3.fromBufferAttribute(gp,i);const u=Math.atan2(v3.y,v3.x),rho=Math.hypot(v3.x,v3.y),k=1+.018*Math.sin(u*7)+.012*Math.sin(u*13+1);
+    let v=Math.atan2(v3.z,rho-R);if(v<-Math.PI/2)v+=2*Math.PI;
+    const dentro=v>-cai(u)&&v<Math.PI+.32;const borda=Math.min(v+cai(u),Math.PI+.32-v);
+    const t=dentro?r*(1.055+.02*Math.min(1,borda*6)):r*.9;const rr=R+t*Math.cos(v);
+    gp.setXYZ(i,rr*Math.cos(u)*k,rr*Math.sin(u)*k,t*Math.sin(v)*(1+.03*Math.sin(u*5)))}
+  gg.computeVertexNormals();
+  const cob=new THREE.Mesh(gg,new THREE.MeshPhysicalMaterial({color:0xffa6cf,roughness:.28,clearcoat:1,clearcoatRoughness:.15,sheen:.4,sheenColor:new THREE.Color(0xffc2dc)}));g.add(cob);
+  // granulado
+  const N=170,sg=new THREE.CapsuleGeometry(.022,.09,3,8),gran=new THREE.InstancedMesh(sg,new THREE.MeshStandardMaterial({roughness:.5}),N);
+  const cores=[0xffd84d,0x8fe0c4,0x8cc8ff,0xc9a7ff,0xffffff,0x3b1d12].map(c=>new THREE.Color(c));
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();let s=11;const rnd=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<N;i++){const u=rnd()*Math.PI*2,v=.3+rnd()*(Math.PI-.75),t=r*1.09,rr=R+t*Math.cos(v);
+    const k=1+.018*Math.sin(u*7)+.012*Math.sin(u*13+1);
+    const pos=new THREE.Vector3(rr*Math.cos(u)*k,rr*Math.sin(u)*k,t*Math.sin(v));
+    const n=new THREE.Vector3(Math.cos(v)*Math.cos(u),Math.cos(v)*Math.sin(u),Math.sin(v));
+    q.setFromUnitVectors(new THREE.Vector3(0,0,1),n);const giro=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),rnd()*Math.PI);
+    const deita=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2);
+    q.multiply(giro).multiply(deita);m4.compose(pos,q,new THREE.Vector3(1,1,1));gran.setMatrixAt(i,m4);gran.setColorAt(i,cores[Math.floor(rnd()*cores.length)])}
+  g.add(gran);
+  g.rotation.x=-.85;
+  // interação
+  let rotY=.4,velo=reduz?0:.006,arr=false,x0=0,y0=0,tilt=0;const dica=box.querySelector('.dica');
+  box.addEventListener('pointerdown',ev=>{arr=true;x0=ev.clientX;y0=ev.clientY;box.setPointerCapture(ev.pointerId);box.style.cursor='grabbing';dica.style.opacity=0});
+  box.addEventListener('pointermove',ev=>{if(!arr)return;rotY+=(ev.clientX-x0)*.012;tilt=Math.max(-.6,Math.min(.6,tilt+(ev.clientY-y0)*.006));velo=(ev.clientX-x0)*.0015;x0=ev.clientX;y0=ev.clientY});
+  const solta=()=>{arr=false;box.style.cursor='grab'};box.addEventListener('pointerup',solta);box.addEventListener('pointercancel',solta);
+  function tam(){const w=box.clientWidth;renderer.setSize(w,w,false);cam.aspect=1;cam.updateProjectionMatrix()}
+  tam();addEventListener('resize',tam);
+  let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
+  const base=reduz?0:.006;let t0=performance.now();
+  function loop(t){requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(50,t-t0);t0=t;
+    if(!arr){velo+=(base-velo)*.03;rotY+=velo*dt/16;tilt*=.96}
+    g.rotation.z=rotY;g.rotation.x=-.85+tilt+(reduz?0:Math.sin(t/1400)*.06);g.position.y=reduz?0:Math.sin(t/900)*.06;
+    renderer.render(scene,cam)}
+  requestAnimationFrame(loop);box.classList.add('on');
+}catch(err){box.remove()}
+</script>
+</body>
+</html>
