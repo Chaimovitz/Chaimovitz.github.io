@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dulce Candela · Cafeteria e Padaria argentina em Canasvieiras</title>
+<meta name="description" content="Medialunas feitas no local por donos argentinos, empanadas, sanduíches e café. Canasvieiras, Florianópolis. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#f9dfe4">
+<meta property="og:title" content="Dulce Candela · Cafeteria e Padaria argentina">
+<meta property="og:description" content="Medialunas feitas aqui, todo dia. Canasvieiras, Florianópolis.">
+<meta property="og:image" content="hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Sacramento&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="hero.webp">
+<style>
+:root{
+  --rosa:#f9dfe4;--rosa2:#f3c4cf;--neon:#ff4f9a;--vinho:#6e1d3a;--vinho2:#4a1026;
+  --creme:#fff8f5;--tinta:#33141f;--suave:#7d5a66;--verde:#1f9d57;
+  --tit:"DM Serif Display",Georgia,serif;--neonf:"Sacramento",cursive;--txt:"Outfit",system-ui,sans-serif;
+  --raio:22px;--sombra:0 18px 40px -18px rgba(110,29,58,.35);
+  --xadrez:repeating-linear-gradient(0deg,rgba(255,79,154,.18) 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,rgba(255,79,154,.18) 0 14px,transparent 14px 28px);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--txt);color:var(--tinta);background:var(--creme);line-height:1.55;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.neon{font-family:var(--neonf);font-weight:400;color:#fff;text-shadow:0 0 4px #fff,0 0 10px var(--neon),0 0 22px var(--neon),0 0 40px rgba(255,79,154,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:999px;font:700 1rem var(--txt);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:active{transform:scale(.97)}
+.btn-zap{background:var(--vinho);color:#fff;box-shadow:0 10px 24px -10px var(--vinho)}
+.btn-zap:hover{box-shadow:0 14px 30px -10px var(--vinho);transform:translateY(-1px)}
+.btn-claro{background:#fff;color:var(--vinho);border:2px solid var(--rosa2)}
+.btn svg{width:20px;height:20px;flex:none}
+.cred{font-size:.72rem;color:var(--suave);margin-top:6px}
+h2{font:400 clamp(2rem,5vw,3.1rem)/1.05 var(--tit);color:var(--vinho)}
+h2 em{font-style:italic;color:var(--neon)}
+.sec{padding:72px 0}
+.kicker{font:700 .78rem var(--txt);letter-spacing:.16em;text-transform:uppercase;color:var(--neon);margin-bottom:10px}
+
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(74,16,38,.94);backdrop-filter:blur(8px)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.logo{font-size:2.1rem;line-height:1;text-decoration:none;white-space:nowrap}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;color:#fbe3ea}
+.status i{width:9px;height:9px;border-radius:50%;background:#aaa;flex:none}
+.status.on i{background:#4ade80;box-shadow:0 0 0 4px rgba(74,222,128,.25)}
+.topo .btn{padding:10px 18px;font-size:.92rem;background:var(--neon);color:#fff}
+@media(max-width:560px){.status{display:none}}
+
+/* hero */
+.hero{background:var(--vinho2);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding:56px 0 64px}
+.hero h1{font:400 clamp(2.6rem,6.4vw,4.6rem)/1 var(--tit);margin:14px 0 18px}
+.hero h1 em{font-style:italic;color:#ffb3cf}
+.hero p.sub{font-size:1.15rem;color:#f6d3de;max-width:30ch}
+.selo{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:999px;font-size:.9rem;text-decoration:none}
+.selo b{font-size:1.05rem}
+.estrelas{color:#ffc94d;letter-spacing:2px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctas .btn-zap{background:var(--neon)}
+.ctas .btn-claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.foto-hero{position:relative}
+.foto-hero figure{border-radius:28px;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(2deg);background:#fff}
+.foto-hero img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.foto-hero figcaption{background:#fff;color:var(--suave);font-size:.72rem;padding:6px 4px 0}
+.foto-hero .placa{position:absolute;left:-26px;bottom:34px;background:var(--vinho);border-radius:16px;padding:10px 18px;font-size:2.2rem;transform:rotate(-5deg);box-shadow:var(--sombra)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:22px;background:var(--xadrez),#fff}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px;padding:36px 0 56px}
+  .foto-hero{max-width:440px;margin-inline:auto;width:100%}
+  .foto-hero .placa{left:-6px}
+}
+
+/* avaliações */
+.aval{background:#fff;padding-top:56px}
+.aval-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.nota{display:flex;align-items:center;gap:14px}
+.nota b{font:400 3.4rem/1 var(--tit);color:var(--vinho)}
+.nota span{font-size:.92rem;color:var(--suave)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:var(--creme);border:1px solid var(--rosa2);border-radius:var(--raio);padding:22px;display:flex;flex-direction:column;gap:12px}
+.card q{font-size:1rem;quotes:none}
+.card .quem{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:.86rem}
+.card .av{width:36px;height:36px;border-radius:50%;background:var(--rosa);color:var(--vinho);display:grid;place-items:center;font-weight:700;flex:none}
+.card small{display:block;color:var(--suave)}
+.ver-todas{margin-top:20px;font-weight:700;color:var(--vinho)}
+@media(max-width:980px){
+  .cards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .cards::-webkit-scrollbar{display:none}
+  .card{flex:0 0 82%;scroll-snap-align:center}
+}
+
+/* cardápio */
+.menu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:30px}
+.menu-top p{color:var(--suave);max-width:36ch}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.item{background:#fff;border-radius:var(--raio);overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.item figure{position:relative}
+.item img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.item figcaption{position:absolute;right:8px;bottom:8px;background:rgba(255,255,255,.88);font-size:.66rem;color:var(--suave);padding:2px 8px;border-radius:999px}
+.item .tx{padding:18px 18px 22px}
+.item h3{font:400 1.55rem/1.1 var(--tit);color:var(--vinho);margin-bottom:6px}
+.item p{font-size:.95rem;color:var(--suave)}
+.item .tag{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:700;color:var(--neon)}
+.item.empanada .sem-foto{aspect-ratio:4/5;background:var(--xadrez),var(--rosa);display:grid;place-items:center;text-align:center;padding:20px}
+.item.empanada .sem-foto span{font-size:clamp(2rem,5vw,2.8rem);line-height:1;color:var(--vinho);font-family:var(--neonf)}
+@media(max-width:980px){.menu{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.menu{gap:12px}.item .tx{padding:14px}.item h3{font-size:1.3rem}.item p{font-size:.88rem}}
+
+/* vitrine */
+.vitrine{background:var(--vinho2);color:#fff}
+.vitrine h2{color:#fff}
+.vitrine h2 em{color:#ffb3cf}
+.galeria{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;margin-top:30px}
+.galeria figure{border-radius:18px;overflow:hidden;position:relative;background:#2a0915}
+.galeria img{width:100%;object-fit:cover}
+.galeria figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));font-size:.72rem;color:#f6d3de}
+.galeria figcaption b{display:block;font:400 1.15rem var(--tit);color:#fff}
+.g1{grid-row:span 2}
+.galeria .g1 img{height:100%;aspect-ratio:auto}
+.galeria .g2 img,.galeria .g3 img,.galeria .g4 img,.galeria .g5 img{aspect-ratio:1/1}
+@media(max-width:760px){.galeria{grid-template-columns:1fr 1fr}.g1{grid-column:span 2;grid-row:auto}.galeria .g1 img{height:auto;aspect-ratio:4/5}}
+
+/* pedido */
+.pedido{background:var(--xadrez),var(--rosa)}
+.pedido .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.pedido .intro p{color:var(--suave);margin-top:12px;max-width:34ch}
+.passos{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px}
+.passos li{display:flex;gap:12px;align-items:center;font-weight:500}
+.passos b{width:30px;height:30px;border-radius:50%;background:var(--vinho);color:#fff;display:grid;place-items:center;font-size:.85rem;flex:none}
+form{background:#fff;border-radius:26px;padding:28px;box-shadow:var(--sombra);display:grid;gap:18px;min-width:0}
+fieldset{border:0;padding:0;display:grid;gap:10px;min-width:0}
+legend{font:700 .8rem var(--txt);letter-spacing:.12em;text-transform:uppercase;color:var(--vinho);margin-bottom:8px}
+label{font-size:.9rem;font-weight:500;display:grid;gap:6px;min-width:0}
+input,textarea,select{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--rosa2);border-radius:14px;background:var(--creme);color:var(--tinta);width:100%;min-width:0;max-width:100%}
+input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;min-height:48px}
+input:focus,textarea:focus{outline:3px solid rgba(255,79,154,.3);border-color:var(--neon)}
+.qtds{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.qtd{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1.5px solid var(--rosa2);border-radius:14px;padding:8px 8px 8px 14px;background:var(--creme)}
+.qtd span{font-weight:500;font-size:.95rem}
+.qtd .ctl{display:flex;align-items:center;gap:6px}
+.qtd button{width:34px;height:34px;border-radius:50%;border:0;background:var(--rosa);color:var(--vinho);font:700 1.2rem var(--txt);cursor:pointer}
+.qtd output{min-width:20px;text-align:center;font-weight:700}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tipo label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--rosa2);border-radius:14px;padding:12px 14px;cursor:pointer;background:var(--creme)}
+.tipo input{width:auto;accent-color:var(--vinho)}
+.tipo label:has(input:checked){border-color:var(--vinho);background:#fff}
+.quando{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quando[hidden]{display:none}
+.erro{color:#b42318;font-size:.88rem;min-height:1.2em}
+form .btn-zap{width:100%;padding:16px;font-size:1.05rem}
+@media(max-width:860px){.pedido .wrap{grid-template-columns:1fr}}
+@media(max-width:420px){form{padding:20px}.qtds{grid-template-columns:1fr}}
+
+/* visite */
+.visite .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.horas{list-style:none;padding:0;margin:22px 0;border-radius:18px;overflow:hidden;border:1px solid var(--rosa2)}
+.horas li{display:flex;justify-content:space-between;padding:11px 16px;background:#fff;border-bottom:1px solid var(--rosa)}
+.horas li:last-child{border:0}
+.horas li.hoje{background:var(--vinho);color:#fff;font-weight:700}
+.horas li.fech span:last-child{color:var(--suave)}
+.horas li.hoje.fech span:last-child{color:#fff}
+.end{font-size:1.05rem;margin-bottom:18px}
+.end b{display:block;font:400 1.4rem var(--tit);color:var(--vinho)}
+.vis-btns{display:flex;flex-wrap:wrap;gap:10px}
+.fotos-local{display:grid;max-width:440px;width:100%;justify-self:center}
+.fotos-local figure{border-radius:18px;overflow:hidden;position:relative}
+.fotos-local img{width:100%;object-fit:cover;aspect-ratio:3/4}
+.fotos-local figcaption{position:absolute;left:8px;bottom:8px;background:rgba(255,255,255,.9);font-size:.68rem;color:var(--suave);padding:3px 9px;border-radius:999px}
+.fotos-local .dica{position:absolute;top:10px;left:10px;background:var(--neon);color:#fff;font-size:.78rem;font-weight:700;padding:5px 10px;border-radius:999px}
+@media(max-width:860px){.visite .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--vinho2);color:#f6d3de;padding:40px 0 100px;text-align:center;font-size:.88rem}
+footer .neon{font-size:2.6rem;display:block;margin-bottom:6px}
+footer a{color:#fff}
+
+.flutua{position:fixed;right:16px;bottom:16px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 12px 26px -8px rgba(0,0,0,.45)}
+.flutua svg{width:30px;height:30px;fill:#fff}
+:focus-visible{outline:3px solid var(--neon);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#" class="logo neon" aria-label="Dulce Candela, início">Dulce Candela</a>
+    <span class="status" id="status"><i></i><span>Seg a sáb, 7h às 20h</span></span>
+    <a href="#pedido" class="btn">Fazer pedido</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <a class="selo" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span> <b>4,8</b> no Google · 86 avaliações</a>
+      <h1>Medialunas feitas aqui, <em>todo dia.</em></h1>
+      <p class="sub">Cafeteria e padaria argentina em Canasvieiras. Donos argentinos, receita de casa.</p>
+      <div class="ctas">
+        <a href="#pedido" class="btn btn-zap">Pedir pelo WhatsApp</a>
+        <a href="#visite" class="btn btn-claro">Como chegar</a>
+      </div>
+    </div>
+    <div class="foto-hero">
+      <figure>
+        <img src="hero.webp" width="1080" height="1080" alt="Mesa com toalha xadrez rosa: medialunas, fatia de bolo red velvet, cappuccino e suco">
+        <figcaption>Foto: Eliana Blanco / Google</figcaption>
+      </figure>
+      <div class="placa neon" aria-hidden="true">Dulce Candela</div>
+    </div>
+  </div>
+</section>
+
+<section class="aval" id="avaliacoes">
+  <div class="wrap">
+    <div class="aval-top">
+      <div>
+        <p class="kicker">Quem já foi</p>
+        <h2>O que dizem <em>no Google</em></h2>
+      </div>
+      <div class="nota"><b>4,8</b><span><span class="estrelas">★★★★★</span><br>86 avaliações</span></div>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>As medias lunas são deliciosas e feitas no próprio local pelos proprietários que são argentinos mesmo.</q>
+        <div class="quem"><span class="av">T</span><span>Tati<small>Google · há um ano</small></span></div>
+      </article>
+      <article class="card">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Pedimos uma empanada de carne, um sanduíche (ambos grandes e com recheios generosos) e dois cafés. Fora o ambiente que é lindo, aconchegante e acolhedor.</q>
+        <div class="quem"><span class="av">C</span><span>Camila de Cássia Neves Oliveira<small>Google · há uma semana</small></span></div>
+      </article>
+      <article class="card">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Comida deliciosa com aquele toque especial argentino. Mais que recomendado, uma obrigação conhecer.</q>
+        <div class="quem"><span class="av">D</span><span>Daniel Gil Lúcio<small>Google · há 6 meses</small></span></div>
+      </article>
+      <article class="card">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Excelente atendimento! Lugar super charmoso, comidas frescas e saborosas.</q>
+        <div class="quem"><span class="av">J</span><span>Jéssica Martins<small>Google · há 6 meses</small></span></div>
+      </article>
+    </div>
+    <a class="ver-todas" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener">Ver todas no Google →</a>
+  </div>
+</section>
+
+<section class="sec" id="cardapio">
+  <div class="wrap">
+    <div class="menu-top">
+      <div>
+        <p class="kicker">Cardápio</p>
+        <h2>Os favoritos <em>da casa</em></h2>
+      </div>
+      <p>Sabores e preços do dia no balcão ou pelo WhatsApp.</p>
+    </div>
+    <div class="menu">
+      <article class="item">
+        <figure><img src="medialunas.webp" width="867" height="1083" loading="lazy" alt="Bandeja de medialunas douradas"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
+        <div class="tx"><h3>Medialunas</h3><p>Feitas no local pelos donos argentinos.</p><span class="tag">A estrela da casa</span></div>
+      </article>
+      <article class="item empanada">
+        <div class="sem-foto"><span>Empanadas</span></div>
+        <div class="tx"><h3>Empanadas</h3><p>Grandes e bem recheadas.</p><span class="tag">A de carne é a mais elogiada</span></div>
+      </article>
+      <article class="item">
+        <figure><img src="sanduiche.webp" width="960" height="1280" loading="lazy" alt="Sanduíches com presunto, queijo, alface e tomate"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
+        <div class="tx"><h3>Sanduíches</h3><p>Grandes, com recheio generoso.</p></div>
+      </article>
+      <article class="item">
+        <figure><img src="bebida.webp" width="900" height="1599" loading="lazy" alt="Bebida com chantilly sobre mesa de toalha xadrez"><figcaption>Foto: Diego Suarez / Google</figcaption></figure>
+        <div class="tx"><h3>Café</h3><p>Para acompanhar a medialuna.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec vitrine">
+  <div class="wrap">
+    <p class="kicker">Direto da vitrine</p>
+    <h2>Feito com <em>amor e carinho</em></h2>
+    <div class="galeria">
+      <figure class="g1"><img src="vitrine.webp" width="1000" height="1333" loading="lazy" alt="Vitrine da padaria com o letreiro neon Dulce Candela"><figcaption><b>A vitrine</b>Foto: Thiago Rocha / Google</figcaption></figure>
+      <figure class="g2"><img src="facturas.webp" width="1000" height="1333" loading="lazy" alt="Bandeja de medialunas e doces com açúcar"><figcaption>Foto: Ignacio / Google</figcaption></figure>
+      <figure class="g3"><img src="medialuna-recheada.webp" width="1000" height="1250" loading="lazy" alt="Medialunas recheadas com presunto e queijo"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
+      <figure class="g4"><img src="paes.webp" width="867" height="1029" loading="lazy" alt="Bandeja de pães fresquinhos"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
+      <figure class="g5"><img src="salao.webp" width="1200" height="900" loading="lazy" alt="Salão com mesas de toalha xadrez e luzes"><figcaption>Foto: Daniel Duclos / Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec pedido" id="pedido">
+  <div class="wrap">
+    <div class="intro">
+      <p class="kicker">Pedidos e encomendas</p>
+      <h2>Monte seu pedido, <em>a gente confirma</em></h2>
+      <p>Escolha o que quer e envie. A mensagem chega pronta no WhatsApp da Dulce Candela.</p>
+      <ol class="passos">
+        <li><b>1</b>Escolha os itens</li>
+        <li><b>2</b>Retirar hoje ou encomendar</li>
+        <li><b>3</b>Enviar pelo WhatsApp</li>
+      </ol>
+    </div>
+    <form id="form" novalidate>
+      <fieldset>
+        <legend>O que você quer</legend>
+        <div class="qtds">
+          <div class="qtd" data-item="Medialunas"><span>Medialunas</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos medialunas">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais medialunas">+</button></div></div>
+          <div class="qtd" data-item="Empanadas"><span>Empanadas</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos empanadas">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais empanadas">+</button></div></div>
+          <div class="qtd" data-item="Sanduíches"><span>Sanduíches</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos sanduíches">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais sanduíches">+</button></div></div>
+          <div class="qtd" data-item="Cafés"><span>Cafés</span><div class="ctl"><button type="button" data-d="-1" aria-label="Menos cafés">−</button><output>0</output><button type="button" data-d="1" aria-label="Mais cafés">+</button></div></div>
+        </div>
+        <label>Detalhes (sabores, recheios, outros itens)
+          <textarea id="obs" rows="2" placeholder="Ex.: 3 empanadas de carne"></textarea>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Como</legend>
+        <div class="tipo">
+          <label><input type="radio" name="tipo" value="Retirar hoje" checked> Retirar hoje</label>
+          <label><input type="radio" name="tipo" value="Encomenda"> Encomenda</label>
+        </div>
+        <div class="quando" id="quando" hidden>
+          <label>Data<input type="date" id="data"></label>
+          <label>Horário<input type="time" id="hora" min="07:00" max="20:00"></label>
+        </div>
+        <label>Seu nome<input id="nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      </fieldset>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="btn btn-zap" type="submit">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>
+        Enviar pedido no WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="sec visite" id="visite">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Visite</p>
+      <h2>Venha tomar <em>um café</em></h2>
+      <ul class="horas" id="horas">
+        <li data-d="1"><span>Segunda</span><span>7h às 20h</span></li>
+        <li data-d="2"><span>Terça</span><span>7h às 20h</span></li>
+        <li data-d="3"><span>Quarta</span><span>7h às 20h</span></li>
+        <li data-d="4"><span>Quinta</span><span>7h às 20h</span></li>
+        <li data-d="5"><span>Sexta</span><span>7h às 20h</span></li>
+        <li data-d="6"><span>Sábado</span><span>7h às 20h</span></li>
+        <li data-d="0" class="fech"><span>Domingo</span><span>Fechado</span></li>
+      </ul>
+      <p class="end"><b>R. Hypólito Gregório Pereira, 633</b>Canasvieiras, Florianópolis</p>
+      <div class="vis-btns">
+        <a class="btn btn-zap" href="https://www.google.com/maps/dir/?api=1&amp;destination=Dulce%20Candela%20Cafeteria%20e%20Padaria&amp;destination_place_id=ChIJEU9vG_ZDJ5URwXCLxZZFzow" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="btn btn-claro" href="https://www.instagram.com/dulcecandela.brasil" target="_blank" rel="noopener">@dulcecandela.brasil</a>
+      </div>
+    </div>
+    <div class="fotos-local">
+      <figure><span class="dica">Procure esta porta</span><img src="fachada.webp" width="900" height="1200" alt="Porta da Dulce Candela com a ilustração das Medialunas de Manteca"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="neon">Dulce Candela</span>
+  Cafeteria e Padaria argentina · Canasvieiras, Florianópolis<br>
+  <a href="https://wa.me/5548988023214">(48) 98802-3214</a> · Fotos e avaliações: Google Maps, com crédito aos autores.
+</footer>
+
+<a class="flutua" href="https://wa.me/5548988023214" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+<script>
+(function(){
+  var ZAP='5548988023214';
+  // horário em Florianópolis
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  var g=function(t){return (p.find(function(x){return x.type===t})||{}).value};
+  var dias={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  var dia=dias[g('weekday')],min=(parseInt(g('hour'),10)%24)*60+parseInt(g('minute'),10);
+  var aberto=dia!==0&&min>=420&&min<1200;
+  var st=document.getElementById('status');
+  st.classList.toggle('on',aberto);
+  st.lastElementChild.textContent=aberto?'Aberto agora · até 20h':(dia===0||(dia===6&&min>=1200)?'Fechado · abre segunda, 7h':'Fechado · abre às 7h');
+  var hoje=document.querySelector('#horas li[data-d="'+dia+'"]'); if(hoje) hoje.classList.add('hoje');
+
+  // quantidades
+  document.querySelectorAll('.qtd').forEach(function(q){
+    var o=q.querySelector('output');
+    q.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      o.value=Math.max(0,Math.min(99,(parseInt(o.value,10)||0)+parseInt(b.dataset.d,10)));
+    });
+  });
+  var quando=document.getElementById('quando');
+  document.querySelectorAll('input[name=tipo]').forEach(function(r){
+    r.addEventListener('change',function(){quando.hidden=r.value!=='Encomenda'||!r.checked});
+  });
+  var hojeISO=new Date().toISOString().slice(0,10); document.getElementById('data').min=hojeISO;
+
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var erro=document.getElementById('erro'); erro.textContent='';
+    var itens=[];
+    document.querySelectorAll('.qtd').forEach(function(q){var n=parseInt(q.querySelector('output').value,10);if(n>0)itens.push('- '+n+' '+q.dataset.item)});
+    var obs=document.getElementById('obs').value.trim();
+    var nome=document.getElementById('nome').value.trim();
+    var tipo=document.querySelector('input[name=tipo]:checked').value;
+    if(!itens.length&&!obs){erro.textContent='Escolha pelo menos um item ou escreva o pedido nos detalhes.';return}
+    if(!nome){erro.textContent='Coloque seu nome para a gente confirmar.';document.getElementById('nome').focus();return}
+    var linhas=['Olá, Dulce Candela! Quero fazer um pedido.','',...itens];
+    if(obs) linhas.push('Detalhes: '+obs);
+    linhas.push('','Tipo: '+tipo);
+    if(tipo==='Encomenda'){
+      var d=document.getElementById('data').value,h=document.getElementById('hora').value;
+      if(!d){erro.textContent='Escolha a data da encomenda.';return}
+      linhas.push('Para: '+d.split('-').reverse().join('/')+(h?' às '+h:''));
+    }
+    linhas.push('Nome: '+nome);
+    window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>
