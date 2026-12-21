@@ -80,7 +80,10 @@ h2 em{font-style:italic;color:var(--neon)}
 .balao{position:absolute;bottom:92%;right:40%;background:#fff;color:var(--vinho);font:700 .82rem/1.25 var(--txt);padding:9px 12px;border-radius:14px 14px 2px 14px;width:max-content;max-width:170px;box-shadow:var(--sombra);opacity:0;transform:translateY(8px) scale(.9);transform-origin:100% 100%;transition:.25s;pointer-events:none;text-align:left}
 .masc.fala .balao{opacity:1;transform:none}
 .mascote{right:-22px;bottom:-34px;width:190px}
-.masc-pedido{right:0;bottom:-10px;width:110px;font-size:12px}
+.masc-guia{position:fixed;left:14px;bottom:10px;width:96px;font-size:10.5px;z-index:29;transform:translateY(130%);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.masc-guia.vis{transform:none}
+.masc-guia{transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.masc-guia .balao{left:78%;right:auto;bottom:72%;border-radius:14px 14px 14px 2px;transform-origin:0 100%}
 .intro{position:relative}
 .bienvenidos{font-family:var(--neonf);font-size:2.6rem;line-height:1;display:block;margin-top:18px}
 .origem{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:#f6d3de;margin-top:22px}
@@ -93,7 +96,7 @@ h2 em{font-style:italic;color:var(--neon)}
 .kicker i{font-style:normal;color:var(--suave);font-weight:500;letter-spacing:.08em;text-transform:none}
 .vitrine .kicker i{color:#e7b3c4}
 .rodape-mascote{width:84px;margin:0 auto 6px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
-@media(max-width:860px){.mascote{width:118px;right:-8px;bottom:-24px;font-size:12px}.masc-pedido{width:84px;bottom:-14px;font-size:9px}}
+@media(max-width:860px){.mascote{width:118px;right:-8px;bottom:-24px;font-size:12px}.masc-guia{width:70px;left:8px;bottom:6px;font-size:7.7px}}
 @media(prefers-reduced-motion:reduce){.masc .corpo{animation:none!important}.masc .tilt{transition:none}}
 .foto-hero .placa{position:absolute;left:-26px;bottom:34px;background:var(--vinho);border-radius:16px;padding:10px 18px;font-size:2.2rem;transform:rotate(-5deg);box-shadow:var(--sombra)}
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:22px;background:var(--xadrez),#fff}
@@ -339,7 +342,6 @@ footer a{color:#fff}
         <li><b>2</b>Retirar hoje ou encomendar</li>
         <li><b>3</b>Enviar pelo WhatsApp</li>
       </ol>
-      <div class="masc masc-pedido" id="mascPedido" aria-hidden="true"><span class="balao">Boa escolha!</span><div class="tilt"><div class="corpo"><img src="mascote.webp" width="350" height="729" alt="" loading="lazy"><span class="gracias">¡Gracias!</span></div></div></div>
     </div>
     <form id="form" novalidate>
       <fieldset>
@@ -409,6 +411,8 @@ footer a{color:#fff}
   <a href="https://wa.me/5548988023214">(48) 98802-3214</a> · Fotos e avaliações: Google Maps, com crédito aos autores.
 </footer>
 
+<button type="button" class="masc masc-guia" id="mascPedido" aria-label="Mascote da Dulce Candela"><span class="balao" aria-live="polite"></span><div class="tilt"><div class="corpo"><img src="mascote.webp" width="350" height="729" alt="" loading="lazy"><span class="gracias" aria-hidden="true">¡Gracias!</span></div></div></button>
+
 <a class="flutua" href="https://wa.me/5548988023214" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
 <script>
@@ -441,6 +445,23 @@ footer a{color:#fff}
   setTimeout(function(){falar(mh,frases[0],2600);fi=1},1400);
   var falas={'Medialunas':'¡Qué rico! Medialunas!','Empanadas':'Empanada de carne? Clássica!','Sanduíches':'Sanduíche caprichado!','Cafés':'Com medialuna fica perfeito!'};
   function festa(item){mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,falas[item]||'Boa escolha!')}
+
+  // guia que acompanha a página
+  var guiaFalas={avaliacoes:'Olha o que dizem da gente!',cardapio:'A empanada de carne é a mais elogiada!',vitrine:'Tudo feito aqui, com amor!',pedido:'Monta aqui que eu levo pro WhatsApp!',visite:'Te esperamos! Seg a sáb, 7h às 20h.'};
+  var ultimo='',heroVis=true;
+  new IntersectionObserver(function(es){es.forEach(function(e){heroVis=e.isIntersecting});
+    mp.classList.toggle('vis',!heroVis);
+    if(!heroVis&&!mp._entrou){mp._entrou=1;setTimeout(function(){anima(mp,'pula')},350)}
+  },{threshold:0.15}).observe(document.querySelector('.hero'));
+  document.querySelector('.vitrine').id=document.querySelector('.vitrine').id||'vitrine';
+  var secObs=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting||heroVis)return;var id=e.target.id;if(id===ultimo)return;ultimo=id;
+    mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,guiaFalas[id],2800);
+  })},{rootMargin:'-45% 0px -45% 0px'});
+  ['avaliacoes','cardapio','vitrine','pedido','visite'].forEach(function(id){var el=document.getElementById(id);if(el)secObs.observe(el)});
+  var footer=document.querySelector('footer');
+  new IntersectionObserver(function(es){mp.style.opacity=es[0].isIntersecting?'0':'';mp.style.pointerEvents=es[0].isIntersecting?'none':''},{threshold:0.3}).observe(footer);
+  mp.addEventListener('click',function(){anima(mp,'gira');if(ultimo!=='pedido'){document.getElementById('pedido').scrollIntoView({behavior:reduz?'auto':'smooth'});}else falar(mp,'Escolhe aí, eu espero!')});
 
   // quantidades
   document.querySelectorAll('.qtd').forEach(function(q){
