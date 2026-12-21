@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dulce Candela · Cafeteria e Padaria argentina em Canasvieiras</title>
-<meta name="description" content="Medialunas feitas no local por donos argentinos, empanadas, sanduíches e café. Canasvieiras, Florianópolis. Peça pelo WhatsApp.">
+<meta name="description" content="Medialunas de manteca feitas no local por donos argentinos, empanadas, sanduíches e café. Canasvieiras, Florianópolis. Peça pelo WhatsApp.">
 <meta name="theme-color" content="#f9dfe4">
 <meta property="og:title" content="Dulce Candela · Cafeteria e Padaria argentina">
-<meta property="og:description" content="Medialunas feitas aqui, todo dia. Canasvieiras, Florianópolis.">
+<meta property="og:description" content="Medialunas de manteca, feitas aqui. Canasvieiras, Florianópolis.">
 <meta property="og:image" content="hero.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,8 +64,37 @@ h2 em{font-style:italic;color:var(--neon)}
 .ctas .btn-claro{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 .foto-hero{position:relative}
 .foto-hero figure{border-radius:28px;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);transform:rotate(2deg);background:#fff}
-.foto-hero img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.foto-hero figure img{aspect-ratio:1/1;object-fit:cover;width:100%}
 .foto-hero figcaption{background:#fff;color:var(--suave);font-size:.72rem;padding:6px 4px 0}
+.masc{position:absolute;z-index:3;perspective:700px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}
+.masc .tilt{transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transform-style:preserve-3d;transition:transform .25s ease-out}
+.masc .corpo{position:relative;transform-origin:50% 100%;animation:oi 3.2s ease-in-out infinite}
+.masc img{width:100%;height:auto;filter:drop-shadow(calc(var(--ry,0deg) * -1.2) 16px 14px rgba(0,0,0,.45))}
+.masc .gracias{position:absolute;left:9%;top:44.6%;width:73%;height:17.4%;background:#fbf8f6;border-radius:6px;display:grid;place-items:center;font:2.1em/1 var(--neonf);color:#3a1d14;opacity:0;transform:rotateX(90deg);transition:opacity .2s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.masc.obrigado .gracias{opacity:1;transform:none}
+.masc.pula .corpo{animation:pula .6s cubic-bezier(.3,1.5,.5,1)}
+.masc.gira .corpo{animation:gira .9s ease-in-out}
+@keyframes oi{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-2deg)}}
+@keyframes pula{0%{transform:translateY(0) scale(1,1)}25%{transform:translateY(4px) scale(1.06,.92)}55%{transform:translateY(-34px) scale(.96,1.05)}80%{transform:translateY(0) scale(1.04,.96)}100%{transform:none}}
+@keyframes gira{0%{transform:rotateY(0)}50%{transform:rotateY(180deg) translateY(-14px)}100%{transform:rotateY(360deg)}}
+.balao{position:absolute;bottom:92%;right:40%;background:#fff;color:var(--vinho);font:700 .82rem/1.25 var(--txt);padding:9px 12px;border-radius:14px 14px 2px 14px;width:max-content;max-width:170px;box-shadow:var(--sombra);opacity:0;transform:translateY(8px) scale(.9);transform-origin:100% 100%;transition:.25s;pointer-events:none;text-align:left}
+.masc.fala .balao{opacity:1;transform:none}
+.mascote{right:-22px;bottom:-34px;width:190px}
+.masc-pedido{right:0;bottom:-10px;width:110px;font-size:12px}
+.intro{position:relative}
+.bienvenidos{font-family:var(--neonf);font-size:2.6rem;line-height:1;display:block;margin-top:18px}
+.origem{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:#f6d3de;margin-top:22px}
+.flag{width:22px;height:15px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
+.flag.ar{background:linear-gradient(#74acdf 33%,#fff 33% 67%,#74acdf 67%)}
+.flag.br{background:radial-gradient(circle at 50% 50%,#1a3d8f 22%,transparent 23%),conic-gradient(from 45deg,#f6c90e 0 25%,#f6c90e 0 50%,#f6c90e 0 75%,#f6c90e 0) center/12px 9px no-repeat,#169b4a}
+.citacao{margin-top:26px;padding-left:16px;border-left:3px solid var(--neon);color:#fbe3ea;font-style:italic;max-width:34ch}
+.citacao small{display:block;font-style:normal;color:#e7b3c4;margin-top:4px;font-size:.8rem}
+.coracao{width:120px;height:auto;display:block;margin:6px 0 0;stroke:#fff;filter:drop-shadow(0 0 3px var(--neon)) drop-shadow(0 0 10px var(--neon))}
+.kicker i{font-style:normal;color:var(--suave);font-weight:500;letter-spacing:.08em;text-transform:none}
+.vitrine .kicker i{color:#e7b3c4}
+.rodape-mascote{width:84px;margin:0 auto 6px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+@media(max-width:860px){.mascote{width:118px;right:-8px;bottom:-24px;font-size:12px}.masc-pedido{width:84px;bottom:-14px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.masc .corpo{animation:none!important}.masc .tilt{transition:none}}
 .foto-hero .placa{position:absolute;left:-26px;bottom:34px;background:var(--vinho);border-radius:16px;padding:10px 18px;font-size:2.2rem;transform:rotate(-5deg);box-shadow:var(--sombra)}
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:22px;background:var(--xadrez),#fff}
 @media(max-width:860px){
@@ -198,12 +227,15 @@ footer a{color:#fff}
   <div class="wrap">
     <div>
       <a class="selo" href="https://maps.google.com/?cid=10146123524373967041" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span> <b>4,8</b> no Google · 86 avaliações</a>
-      <h1>Medialunas feitas aqui, <em>todo dia.</em></h1>
-      <p class="sub">Cafeteria e padaria argentina em Canasvieiras. Donos argentinos, receita de casa.</p>
+      <span class="bienvenidos neon">¡Bienvenidos!</span>
+      <h1>Medialunas de manteca, <em>feitas aqui.</em></h1>
+      <p class="sub">Cafeteria e padaria argentina em Canasvieiras. Os donos são argentinos e fazem as medialunas no próprio balcão.</p>
       <div class="ctas">
         <a href="#pedido" class="btn btn-zap">Pedir pelo WhatsApp</a>
         <a href="#visite" class="btn btn-claro">Como chegar</a>
       </div>
+      <p class="citacao">"Tudo é feito e servido com muito amor e carinho."<small>Tati, no Google</small></p>
+      <p class="origem"><span class="flag ar" aria-hidden="true"></span><span class="flag br" aria-hidden="true"></span>Sabor argentino, endereço brasileiro</p>
     </div>
     <div class="foto-hero">
       <figure>
@@ -211,6 +243,7 @@ footer a{color:#fff}
         <figcaption>Foto: Eliana Blanco / Google</figcaption>
       </figure>
       <div class="placa neon" aria-hidden="true">Dulce Candela</div>
+      <button type="button" class="masc mascote" aria-label="Mascote da Dulce Candela, toque para dizer oi"><span class="balao" aria-live="polite">¡Hola! Já provou nossas medialunas?</span><div class="tilt"><div class="corpo"><img src="mascote.webp" width="350" height="729" alt="Mascote da Dulce Candela segurando a placa Medialunas de Manteca"><span class="gracias" aria-hidden="true">¡Gracias!</span></div></div></button>
     </div>
   </div>
 </section>
@@ -219,7 +252,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="aval-top">
       <div>
-        <p class="kicker">Quem já foi</p>
+        <p class="kicker">Quem já foi <i>· lo que dicen</i></p>
         <h2>O que dizem <em>no Google</em></h2>
       </div>
       <div class="nota"><b>4,8</b><span><span class="estrelas">★★★★★</span><br>86 avaliações</span></div>
@@ -254,7 +287,7 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="menu-top">
       <div>
-        <p class="kicker">Cardápio</p>
+        <p class="kicker">Cardápio <i>· la carta</i></p>
         <h2>Os favoritos <em>da casa</em></h2>
       </div>
       <p>Sabores e preços do dia no balcão ou pelo WhatsApp.</p>
@@ -262,7 +295,7 @@ footer a{color:#fff}
     <div class="menu">
       <article class="item">
         <figure><img src="medialunas.webp" width="867" height="1083" loading="lazy" alt="Bandeja de medialunas douradas"><figcaption>Foto: Dulce Candela / Google</figcaption></figure>
-        <div class="tx"><h3>Medialunas</h3><p>Feitas no local pelos donos argentinos.</p><span class="tag">A estrela da casa</span></div>
+        <div class="tx"><h3>Medialunas de manteca</h3><p>Feitas no local pelos donos argentinos.</p><span class="tag">A estrela da casa</span></div>
       </article>
       <article class="item empanada">
         <div class="sem-foto"><span>Empanadas</span></div>
@@ -282,8 +315,9 @@ footer a{color:#fff}
 
 <section class="sec vitrine">
   <div class="wrap">
-    <p class="kicker">Direto da vitrine</p>
+    <p class="kicker">Direto da vitrine <i>· recién hechas</i></p>
     <h2>Feito com <em>amor e carinho</em></h2>
+    <svg class="coracao" viewBox="0 0 160 50" fill="none" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M4 34c14 0 18-14 30-14s10 16 22 16 12-22 26-22c10 0 12 10 6 18l-14 14-14-14c-6-8-4-18 6-18 14 0 14 22 28 22s16-14 30-14 12 8 16 8"/></svg>
     <div class="galeria">
       <figure class="g1"><img src="vitrine.webp" width="1000" height="1333" loading="lazy" alt="Vitrine da padaria com o letreiro neon Dulce Candela"><figcaption><b>A vitrine</b>Foto: Thiago Rocha / Google</figcaption></figure>
       <figure class="g2"><img src="facturas.webp" width="1000" height="1333" loading="lazy" alt="Bandeja de medialunas e doces com açúcar"><figcaption>Foto: Ignacio / Google</figcaption></figure>
@@ -297,7 +331,7 @@ footer a{color:#fff}
 <section class="sec pedido" id="pedido">
   <div class="wrap">
     <div class="intro">
-      <p class="kicker">Pedidos e encomendas</p>
+      <p class="kicker">Pedidos e encomendas <i>· para llevar</i></p>
       <h2>Monte seu pedido, <em>a gente confirma</em></h2>
       <p>Escolha o que quer e envie. A mensagem chega pronta no WhatsApp da Dulce Candela.</p>
       <ol class="passos">
@@ -305,6 +339,7 @@ footer a{color:#fff}
         <li><b>2</b>Retirar hoje ou encomendar</li>
         <li><b>3</b>Enviar pelo WhatsApp</li>
       </ol>
+      <div class="masc masc-pedido" id="mascPedido" aria-hidden="true"><span class="balao">Boa escolha!</span><div class="tilt"><div class="corpo"><img src="mascote.webp" width="350" height="729" alt="" loading="lazy"><span class="gracias">¡Gracias!</span></div></div></div>
     </div>
     <form id="form" novalidate>
       <fieldset>
@@ -343,7 +378,7 @@ footer a{color:#fff}
 <section class="sec visite" id="visite">
   <div class="wrap">
     <div>
-      <p class="kicker">Visite</p>
+      <p class="kicker">Visite <i>· te esperamos</i></p>
       <h2>Venha tomar <em>um café</em></h2>
       <ul class="horas" id="horas">
         <li data-d="1"><span>Segunda</span><span>7h às 20h</span></li>
@@ -368,8 +403,9 @@ footer a{color:#fff}
 </main>
 
 <footer>
+  <img class="rodape-mascote" src="mascote.webp" width="350" height="729" loading="lazy" alt="">
   <span class="neon">Dulce Candela</span>
-  Cafeteria e Padaria argentina · Canasvieiras, Florianópolis<br>
+  Cafeteria e Padaria argentina · Canasvieiras, Florianópolis · Hecho con amor<br>
   <a href="https://wa.me/5548988023214">(48) 98802-3214</a> · Fotos e avaliações: Google Maps, com crédito aos autores.
 </footer>
 
@@ -389,12 +425,30 @@ footer a{color:#fff}
   st.lastElementChild.textContent=aberto?'Aberto agora · até 20h':(dia===0||(dia===6&&min>=1200)?'Fechado · abre segunda, 7h':'Fechado · abre às 7h');
   var hoje=document.querySelector('#horas li[data-d="'+dia+'"]'); if(hoje) hoje.classList.add('hoje');
 
+  // mascote
+  var mh=document.querySelector('.mascote'),mp=document.getElementById('mascPedido');
+  var reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function anima(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);setTimeout(function(){el.classList.remove(c)},950)}
+  function falar(el,t,ms){var b=el.querySelector('.balao');b.textContent=t;el.classList.add('fala');clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove('fala')},ms||2200)}
+  function inclina(x,y){if(reduz)return;document.querySelectorAll('.masc').forEach(function(m){m.style.setProperty('--ry',(x*22).toFixed(1)+'deg');m.style.setProperty('--rx',(-y*12).toFixed(1)+'deg')})}
+  addEventListener('pointermove',function(e){if(e.pointerType==='mouse')inclina(e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1)},{passive:true});
+  addEventListener('deviceorientation',function(e){if(e.gamma==null)return;inclina(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))},{passive:true});
+  var frases=['¡Hola! Já provou nossas medialunas?','Feitas aqui, com manteca!','Te esperamos em Canasvieiras!'],fi=0;
+  mh.addEventListener('click',function(){
+    if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission){DeviceOrientationEvent.requestPermission().catch(function(){})}
+    anima(mh,'gira');falar(mh,frases[fi++%frases.length]);
+  });
+  setTimeout(function(){falar(mh,frases[0],2600);fi=1},1400);
+  var falas={'Medialunas':'¡Qué rico! Medialunas!','Empanadas':'Empanada de carne? Clássica!','Sanduíches':'Sanduíche caprichado!','Cafés':'Com medialuna fica perfeito!'};
+  function festa(item){mp.classList.remove('obrigado');anima(mp,'pula');falar(mp,falas[item]||'Boa escolha!')}
+
   // quantidades
   document.querySelectorAll('.qtd').forEach(function(q){
     var o=q.querySelector('output');
     q.addEventListener('click',function(e){
       var b=e.target.closest('button'); if(!b) return;
       o.value=Math.max(0,Math.min(99,(parseInt(o.value,10)||0)+parseInt(b.dataset.d,10)));
+      if(b.dataset.d==='1') festa(q.dataset.item);
     });
   });
   var quando=document.getElementById('quando');
@@ -422,6 +476,7 @@ footer a{color:#fff}
       linhas.push('Para: '+d.split('-').reverse().join('/')+(h?' às '+h:''));
     }
     linhas.push('Nome: '+nome);
+    mp.classList.add('obrigado');falar(mp,'Pedido a caminho!',3500);anima(mp,'pula');
     window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(linhas.join('\n')),'_blank','noopener');
   });
 })();
