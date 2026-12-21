@@ -68,10 +68,15 @@ nav.menu a:hover{text-decoration:underline;text-underline-offset:4px}
 .estrelas{color:var(--limao);letter-spacing:2px}
 .foto-hero{position:relative;justify-self:center;width:min(500px,100%);padding-top:70px}
 .foto-hero .card{width:74%;margin-left:auto}
-.d3{position:absolute;left:-10%;top:-30px;width:76%;aspect-ratio:1;z-index:3;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .6s}
-.d3.on{opacity:1}
-.d3 canvas{width:100%!important;height:100%!important;display:block;filter:drop-shadow(0 18px 18px rgba(59,29,18,.35))}
-.d3 .dica{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);font-size:12px;font-weight:700;background:rgba(59,29,18,.75);color:#fff;padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+.d3{position:absolute;left:-12%;top:-34px;width:80%;z-index:3;perspective:900px;pointer-events:auto}
+.d3 .flut{animation:flut 5.5s ease-in-out infinite}
+.d3 .tilt{transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.d3 img{width:100%;height:auto;display:block;filter:drop-shadow(0 26px 22px rgba(59,29,18,.38)) drop-shadow(0 6px 6px rgba(59,29,18,.18));animation:gira 18s ease-in-out infinite}
+.d3 .brilho{position:absolute;inset:0;pointer-events:none;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 48%,transparent 60%);background-size:250% 100%;animation:luz 6s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes flut{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes gira{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes luz{0%,55%{background-position:120% 0}85%,100%{background-position:-30% 0}}
+@media (prefers-reduced-motion:reduce){.d3 .flut,.d3 img,.d3 .brilho{animation:none}}
 .foto-hero .card{background:#fff;padding:12px 12px 14px;border-radius:26px;transform:rotate(3deg);box-shadow:0 22px 40px rgba(59,29,18,.28)}
 .foto-hero img{border-radius:16px;aspect-ratio:1/1;object-fit:cover;width:100%}
 .foto-hero .card small{color:var(--suave);font-size:11.5px;display:block;margin-top:8px;text-align:center}
@@ -192,7 +197,7 @@ footer a{color:#fff}
   .hero{padding:26px 0 110px}
   .hero .wrap,.festa .wrap,.pedido .wrap,.visita .wrap{grid-template-columns:1fr;gap:34px}
   .foto-hero{width:min(420px,92%);padding-top:56px}
-  .d3{left:-4%;top:-20px;width:74%}
+  .d3{left:-6%;top:-22px;width:80%}
   .selo{right:-6px;bottom:-18px;width:92px;height:92px;font-size:13px}
   .festa{padding:70px 0}
   .mosaico{grid-auto-rows:118px;gap:8px}
@@ -252,7 +257,7 @@ footer a{color:#fff}
         <img src="caixa.webp" width="1080" height="1028" alt="Caixa com doze donuts coloridos, com confeitos, biscoito e coberturas de chocolate, rosa e azul">
         <small>Foto: Paraíso dos Donuts Café (Google)</small>
       </div>
-      <div class="d3" id="d3" aria-hidden="true"><span class="dica">Arraste para girar</span></div>
+      <div class="d3" id="d3"><div class="flut"><div class="tilt" id="tilt"><img src="donut-hero.webp" srcset="donut-hero-760.webp 760w, donut-hero.webp 1400w" sizes="(max-width:860px) 70vw, 400px" width="1400" height="1306" fetchpriority="high" alt="Donut com cobertura rosa e granulado vermelho, rosa e branco"><span class="brilho" style="--m:url(donut-hero-760.webp)"></span></div></div></div>
       <div class="selo">Caixas<br>para<br>festas</div>
     </div>
   </div>
@@ -458,42 +463,12 @@ footer a{color:#fff}
   });
 })();
 </script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-const box=document.getElementById('d3');
-try{
-  const c=document.createElement('canvas');if(!(c.getContext('webgl2')||c.getContext('webgl')))throw 0;
-  const reduz=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,50);cam.position.set(0,0,5);
-  const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
-  scene.add(new THREE.HemisphereLight(0xfff4e8,0x8a4a2a,.8));
-  const sol=new THREE.DirectionalLight(0xffffff,1.6);sol.position.set(2,4,3);scene.add(sol);
-  const g=new THREE.Group(),pivo=new THREE.Group();g.add(pivo);scene.add(g);
-  function tam(){const w=box.clientWidth;renderer.setSize(w,w,false)}
-  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).load('donut.glb?v=4',gl=>{
-    const m=gl.scene,bb=new THREE.Box3().setFromObject(m),sz=bb.getSize(new THREE.Vector3()),ct=bb.getCenter(new THREE.Vector3());
-    m.position.sub(ct);const k=2.55/Math.max(sz.x,sz.z);pivo.scale.setScalar(k);pivo.add(m);
-    box.prepend(renderer.domElement);tam();addEventListener('resize',tam);
-    let rotY=.6,velo=reduz?0:.005,arr=false,x0=0,y0=0,tilt=0;const base=velo,dica=box.querySelector('.dica');
-    box.addEventListener('pointerdown',ev=>{arr=true;x0=ev.clientX;y0=ev.clientY;box.setPointerCapture(ev.pointerId);box.style.cursor='grabbing';dica.style.opacity=0});
-    box.addEventListener('pointermove',ev=>{if(!arr)return;rotY+=(ev.clientX-x0)*.012;tilt=Math.max(-.5,Math.min(.5,tilt+(ev.clientY-y0)*.006));velo=(ev.clientX-x0)*.0015;x0=ev.clientX;y0=ev.clientY});
-    const solta=()=>{arr=false;box.style.cursor='grab'};box.addEventListener('pointerup',solta);box.addEventListener('pointercancel',solta);
-    let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(box);
-    let t0=performance.now();
-    (function loop(t){requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(50,t-t0);t0=t;
-      if(!arr){velo+=(base-velo)*.03;rotY+=velo*dt/16;tilt*=.96}
-      pivo.rotation.y=rotY;g.rotation.x=.62+tilt+(reduz?0:Math.sin(t/1400)*.05);g.position.y=reduz?0:Math.sin(t/900)*.05;
-      renderer.render(scene,cam)})(t0);
-    box.classList.add('on');
-  },undefined,()=>box.remove());
-}catch(err){box.remove()}
+<script>
+(function(){var t=document.getElementById('tilt'),box=document.getElementById('d3');if(!t||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+function mv(x,y){t.style.transform='rotateX('+(-y*16)+'deg) rotateY('+(x*20)+'deg)'}
+addEventListener('pointermove',function(e){var r=box.getBoundingClientRect();mv(Math.max(-1,Math.min(1,(e.clientX-r.left-r.width/2)/(r.width))),Math.max(-1,Math.min(1,(e.clientY-r.top-r.height/2)/(r.height))))});
+addEventListener('deviceorientation',function(e){if(e.gamma==null)return;mv(Math.max(-1,Math.min(1,e.gamma/30)),Math.max(-1,Math.min(1,(e.beta-45)/30)))});
+})();
 </script>
 </body>
 </html>
