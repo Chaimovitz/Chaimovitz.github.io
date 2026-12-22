@@ -51,9 +51,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .palavras span{display:block}
 .palavras .a{display:inline}
 .palavras span:last-child{padding-left:.9em}
-.bolo{position:absolute;left:50%;top:50%;width:min(36vw,520px);transform:translate(-42%,-46%);z-index:2;pointer-events:none}
+.bolo{position:absolute;left:50%;top:50%;width:min(31vw,450px);transform:translate(-42%,-46%);z-index:2;pointer-events:none}
 .bolo .flut{animation:flutua 6s ease-in-out infinite;will-change:transform}
-.bolo img{width:100%;filter:drop-shadow(0 40px 40px rgb(90 15 34/.28));transform:rotate(-6deg)}
+.bolo .flut{filter:drop-shadow(0 34px 40px rgb(90 15 34/.3))}
+.bolo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 38%;clip-path:url(#blob)}
 .bolo .sombra{position:absolute;left:12%;right:12%;bottom:-8%;height:40px;border-radius:50%;background:radial-gradient(closest-side,rgb(90 15 34/.32),transparent);animation:somb 6s ease-in-out infinite;z-index:-1}
 @keyframes flutua{50%{transform:translateY(-22px) rotate(2deg)}}
 @keyframes somb{50%{transform:scale(.82);opacity:.7}}
@@ -111,9 +112,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .faixa .corre b{color:var(--creme);-webkit-text-stroke:0;font-weight:800}
 @keyframes corre{to{transform:translateX(-50%)}}
 .faixa .lin2{animation-direction:reverse;animation-duration:40s;margin-top:-.08em}
-.faixa .rec{position:absolute;z-index:2;pointer-events:none;filter:drop-shadow(0 30px 30px rgb(40 0 10/.4))}
-.faixa .r1{left:12%;top:8%;width:min(24vw,300px);animation:flutua 7s ease-in-out infinite}
-.faixa .r2{right:10%;top:14%;width:min(22vw,280px);animation:flutua 6s ease-in-out -2s infinite}
+.faixa .rec{position:absolute;z-index:2;pointer-events:none;aspect-ratio:1;object-fit:cover;clip-path:url(#blob2)}
+.faixa .r1{left:10%;top:10%;width:min(20vw,260px);object-position:50% 40%;animation:flutua 7s ease-in-out infinite}
+.faixa .r2{right:9%;top:16%;width:min(18vw,240px);object-position:50% 45%;animation:flutua 6s ease-in-out -2s infinite}
 
 /* ---------- pra quem ---------- */
 .praquem{padding:120px 0}
@@ -202,7 +203,7 @@ footer{padding:0 20px 20px}
 .cartao{min-height:calc(100svh - 86px);flex-direction:column}
 .palavras{left:7%;top:5%;font-size:clamp(70px,22vw,120px)}
 .palavras .a{display:block}.palavras span:last-child{padding-left:0}.palavras span:nth-child(2){padding-left:.5em}
-.bolo{width:62vw;left:56%;top:56%;transform:translate(-50%,-50%)}
+.bolo{width:56vw;left:56%;top:57%;transform:translate(-50%,-50%)}
 .selo{width:92px;height:92px;right:5%;top:9%}
 .selo text{font-size:12.5px}
 .lema{left:7%;right:7%;bottom:96px;max-width:none}
@@ -217,7 +218,7 @@ footer{padding:0 20px 20px}
 .grade{grid-template-columns:1fr 1fr;grid-template-rows:none}
 .bloco{grid-column:1/-1;grid-row:auto;padding:36px 24px}
 .faixa{padding:60px 0 70px}
-.faixa .r1{left:2%;top:4%;width:42vw}.faixa .r2{right:2%;top:30%;width:40vw}
+.faixa .r1{left:3%;top:6%;width:34vw}.faixa .r2{right:3%;top:34%;width:32vw}
 .praquem{padding:80px 0}
 .pq{grid-template-columns:1fr}
 .pq-bloco{padding:40px 24px}
@@ -234,6 +235,7 @@ form{grid-template-columns:1fr;gap:22px}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="blob" clipPathUnits="objectBoundingBox"><path d="M.52 .01C.7 .0 .86 .06 .94 .2 1.0 .32 .98 .46 .99 .6 1.0 .76 .93 .9 .78 .96 .64 1.01 .46 .99 .32 .97 .16 .95 .04 .86 .01 .7 -.01 .55 .03 .4 .06 .27 .11 .1 .32 .02 .52 .01Z"/></clipPath><clipPath id="blob2" clipPathUnits="objectBoundingBox"><path d="M.46 .02C.64 -.01 .85 .05 .95 .22 1.02 .36 .97 .52 .98 .67 .99 .84 .86 .97 .68 .99 .52 1.01 .36 .96 .21 .94 .06 .9 0 .76 .02 .6 .04 .45 -.01 .3 .07 .17 .16 .06 .3 .04 .46 .02Z"/></clipPath></svg>
 <header class="topo" id="topo">
   <a class="marca" href="#inicio"><b>Merien</b><small>virtuoso cakes</small></a>
   <nav><a href="#bolos">bolos</a><a href="#praquem">pra quem</a><a href="#depoimentos">clientes</a><a href="#contato">contato</a></nav>
@@ -245,7 +247,7 @@ form{grid-template-columns:1fr;gap:22px}
   <div class="cartao" id="cartao">
     <svg class="forma" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path fill="#fbf1e4" d="M40 30C230 6 380 58 540 34S860 4 962 40c30 150-10 300 18 460s-20 330-8 460c-170 30-330-20-500 4S150 1000 34 962C6 820 46 660 20 500S8 150 40 30Z"/></svg>
     <div class="palavras" id="palavras" aria-hidden="true"><span class="a">feito</span> <span class="a">com</span><span>carinho</span></div>
-    <div class="bolo" id="bolo"><div class="flut"><img src="r-ursos.webp" alt="Bolo de chá revelação com ursinhos, feito pela Merien" width="868" height="1000" fetchpriority="high"></div><div class="sombra"></div></div>
+    <div class="bolo" id="bolo"><div class="flut"><img src="hero.webp" alt="Bolo branco com flores naturais, feito pela Merien" width="900" height="1200" fetchpriority="high"></div><div class="sombra"></div></div>
     <i class="perola" style="width:34px;height:34px;left:62%;top:14%;animation-delay:-1s"></i>
     <i class="perola ouro" style="width:22px;height:22px;left:30%;top:58%;animation-delay:-2.5s"></i>
     <i class="perola" style="width:18px;height:18px;left:70%;top:72%;animation-delay:-3.5s"></i>
@@ -294,8 +296,8 @@ form{grid-template-columns:1fr;gap:22px}
 </section>
 
 <section class="faixa" aria-label="Ocasiões">
-  <img class="rec r1" src="r-castelo.webp" alt="" width="672" height="860" loading="lazy">
-  <img class="rec r2" src="r-junino.webp" alt="" width="735" height="800" loading="lazy">
+  <img class="rec r1" src="pers.webp" alt="" width="700" height="1554" loading="lazy">
+  <img class="rec r2" src="g2.webp" alt="" width="700" height="1554" loading="lazy">
   <div class="corre"><span>aniversário</span><b>·</b><span>chá revelação</span><b>·</b><span>dia das mães</span><b>·</b><span>arraiá</span><b>·</b><span>aniversário</span><b>·</b><span>chá revelação</span><b>·</b><span>dia das mães</span><b>·</b><span>arraiá</span><b>·</b></div>
   <div class="corre lin2"><b>só porque sim</b><span>·</span><b>primeiro aninho</b><span>·</span><b>dia de festa</b><span>·</span><b>só porque sim</b><span>·</span><b>primeiro aninho</b><span>·</span><b>dia de festa</b><span>·</span></div>
 </section>
