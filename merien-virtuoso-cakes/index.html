@@ -31,7 +31,7 @@ a{color:inherit}
 /* ---------- HERO ---------- */
 
 .vitrine{overflow-x:clip}
-.hero{height:300vh;background:radial-gradient(120% 50% at 50% 0,#D62A52,var(--fram) 65%)}
+.hero{height:480vh;background:radial-gradient(120% 50% at 50% 0,#D62A52,var(--fram) 65%)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:0 12px 12px;overflow:hidden}
 nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 8px 12px}
 .logo{font-family:var(--script);font-size:34px;line-height:1;color:var(--creme);text-decoration:none;white-space:nowrap}
@@ -48,9 +48,9 @@ nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:
 .contorno{position:absolute;inset:0;z-index:3;color:transparent;-webkit-text-stroke:1.5px #A8163B;pointer-events:none}
 .palco{position:relative;z-index:2;flex:1;min-height:0;width:100%;margin-top:-13svh}
 .sombra{position:absolute;left:18%;right:18%;bottom:-2%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,21,34,.4),transparent);z-index:-1}
-.bolo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transform:translateY(70px) rotate(12deg) scale(.82);transition:opacity .18s ease,transform .5s cubic-bezier(.2,.9,.3,1);will-change:transform,opacity;backface-visibility:hidden}
+.bolo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transform:translateY(70px) rotate(12deg) scale(.82);transition:opacity .35s ease,transform .7s cubic-bezier(.2,.9,.3,1);will-change:transform,opacity;backface-visibility:hidden}
 .bolo.foi{transform:translateY(-70px) rotate(-12deg) scale(.82)}
-.bolo.on{opacity:1;transform:none;transition:opacity .35s ease .12s,transform .55s cubic-bezier(.2,.9,.3,1) .08s}
+.bolo.on{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.9,.3,1) .2s}
 .perola{position:absolute;border-radius:50%;z-index:3;animation:boia2 7s ease-in-out infinite;will-change:transform}
 .perola:nth-child(1){width:30px;height:30px;left:3%;top:34%;background:radial-gradient(circle at 35% 30%,#F0567A,var(--fram))}
 .perola:nth-child(2){width:14px;height:14px;right:8%;top:50%;background:radial-gradient(circle at 35% 30%,#fff,#E9D9C6);animation-delay:-2s}
@@ -168,6 +168,7 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
 .surge.v{opacity:1;transform:none}
 
 @media (min-width:900px){
+  .hero{height:420vh}
   .pin{padding:0 26px 14px}
   nav{padding:16px 26px 14px}
   .logo{font-size:42px}
