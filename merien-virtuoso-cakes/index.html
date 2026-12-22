@@ -40,38 +40,39 @@ nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:
 .btn:hover{background:var(--fram2);transform:translateY(-2px) rotate(-1deg)}
 .btn.peq{padding:10px 20px;font-size:14px;background:var(--creme);color:var(--fram)}
 .btn.peq:hover{background:#fff}
-.cartao{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:30px 20px 26px;isolation:isolate}
+.cartao{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:24px 18px 20px;isolation:isolate}
 .blob{position:absolute;inset:0;width:100%;height:100%;z-index:-1;fill:var(--creme)}
-.gigante{font-weight:800;font-size:min(23vw,12.5svh);line-height:.78;letter-spacing:-.055em;color:#A8163B;text-transform:lowercase;user-select:none;padding-left:2px}
+.gigante{font-weight:800;font-size:min(21vw,10.4svh);line-height:.78;letter-spacing:-.055em;color:#A8163B;text-transform:lowercase;user-select:none;padding-left:2px}
 .gigante span{display:block}
 .tipo{position:relative;flex:none}
 .contorno{position:absolute;inset:0;z-index:3;color:transparent;-webkit-text-stroke:1.5px #A8163B;pointer-events:none}
-.palco{position:relative;z-index:2;flex:1;min-height:0;width:100%;margin-top:-11svh}
+.palco{position:relative;z-index:2;flex:1;min-height:0;width:100%;margin-top:-13svh}
 .sombra{position:absolute;left:18%;right:18%;bottom:-2%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(90,21,34,.4),transparent);z-index:-1}
-.bolo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transform:translateY(70px) rotate(12deg) scale(.82);transition:opacity .45s,transform .8s cubic-bezier(.2,1.2,.4,1);filter:drop-shadow(0 18px 16px rgba(90,21,34,.22))}
+.bolo{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;opacity:0;transform:translateY(70px) rotate(12deg) scale(.82);transition:opacity .18s ease,transform .5s cubic-bezier(.2,.9,.3,1);will-change:transform,opacity;backface-visibility:hidden}
 .bolo.foi{transform:translateY(-70px) rotate(-12deg) scale(.82)}
-.bolo.on{opacity:1;transform:translateY(calc(var(--y,0)*1px)) rotate(calc(var(--r,0)*1deg))}
-.perola{position:absolute;border-radius:50%;z-index:3;animation:boia2 7s ease-in-out infinite}
-.perola:nth-child(1){width:30px;height:30px;left:3%;top:34%;background:radial-gradient(circle at 35% 30%,#F0567A,var(--fram));filter:blur(1.5px)}
+.bolo.on{opacity:1;transform:none;transition:opacity .35s ease .12s,transform .55s cubic-bezier(.2,.9,.3,1) .08s}
+.perola{position:absolute;border-radius:50%;z-index:3;animation:boia2 7s ease-in-out infinite;will-change:transform}
+.perola:nth-child(1){width:30px;height:30px;left:3%;top:34%;background:radial-gradient(circle at 35% 30%,#F0567A,var(--fram))}
 .perola:nth-child(2){width:14px;height:14px;right:8%;top:50%;background:radial-gradient(circle at 35% 30%,#fff,#E9D9C6);animation-delay:-2s}
-.perola:nth-child(3){width:44px;height:44px;right:2%;bottom:14%;background:radial-gradient(circle at 35% 30%,#F0567A,var(--fram2));filter:blur(4px);animation-delay:-4s}
+.perola:nth-child(3){width:44px;height:44px;right:2%;bottom:14%;background:radial-gradient(closest-side,#E8456C 55%,rgba(190,27,63,0));animation-delay:-4s}
 .perola:nth-child(4){width:12px;height:12px;left:12%;bottom:20%;background:radial-gradient(circle at 35% 30%,#fff,#E9D9C6);animation-delay:-1s}
 @keyframes boia2{50%{transform:translate(6px,-18px)}}
 .selo{position:absolute;z-index:4;right:16px;top:20px;width:92px;height:92px}
-.selo svg{width:100%;height:100%;animation:gira 22s linear infinite}
+.selo svg{width:100%;height:100%;animation:gira 22s linear infinite;will-change:transform}
 .selo b{position:absolute;inset:0;display:grid;place-content:center;font-size:22px;font-weight:800;color:var(--creme);line-height:1;text-align:center}
 .selo b span{display:block;font-size:7px;letter-spacing:.18em;font-weight:600;margin-top:3px}
 @keyframes gira{to{transform:rotate(360deg)}}
-.pilulas{position:relative;z-index:4;flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.pilulas p{width:100%;text-align:center;font-family:var(--mao);font-size:21px;color:var(--fram);line-height:1.1}
-.pil{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.15;text-align:left;padding:6px 6px 6px 16px;border-radius:999px;border:0;background:var(--vinho);color:var(--creme);cursor:pointer;opacity:.72;transition:transform .3s,box-shadow .3s,opacity .3s}
+.pilulas{position:relative;z-index:4;flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:6px}
+.pil .lg{display:none}
+.pilulas p{width:100%;text-align:center;font-family:var(--mao);font-size:20px;color:var(--fram);line-height:1}
+.pil{display:flex;align-items:center;gap:10px;font-family:var(--sans);font-size:13.5px;font-weight:600;line-height:1.15;text-align:left;padding:9px 16px;border-radius:999px;border:0;background:var(--vinho);color:var(--creme);cursor:pointer;opacity:.72;transition:transform .3s,box-shadow .3s,opacity .3s}
 .pil:nth-of-type(2){background:#E6BBA2;color:var(--tinta)}
 .pil:nth-of-type(3){background:var(--fram)}
-.pil::after{content:'+';flex:none;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-weight:400;font-size:17px;line-height:1;transition:transform .4s}
+.pil::after{display:none;content:'+';flex:none;width:26px;height:26px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;font-weight:400;font-size:17px;line-height:1;transition:transform .4s}
 .pil[aria-pressed=true]{opacity:1;transform:scale(1.06) rotate(-2deg);box-shadow:0 10px 18px rgba(90,21,34,.3)}
 .pil[aria-pressed=true]::after{transform:rotate(90deg);background:var(--creme);color:var(--fram);border-color:var(--creme)}
-.chamada{position:relative;z-index:4;flex:none;margin-top:12px;text-align:center}
-.chamada strong{display:block;font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:10px}
+.chamada{position:relative;z-index:4;flex:none;margin-top:10px;text-align:center}
+.chamada strong{display:none;font-size:13.5px;font-weight:600;line-height:1.3;margin-bottom:10px}
 .chamada strong br{display:none}
 .chamada p{display:none;margin:12px 0 20px;max-width:26ch;font-size:16px;line-height:1.45}
 .chamada .btn{padding:12px 22px;font-size:15px}
@@ -159,9 +160,9 @@ footer .logo{font-size:60px;white-space:normal}
 footer address{font-style:normal;margin:22px 0 6px;font-size:16px;line-height:1.6}
 footer a{text-underline-offset:4px}
 footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
-.flut{position:fixed;z-index:20;left:50%;bottom:16px;transform:translate(-50%,90px);transition:transform .4s;box-shadow:0 10px 26px rgba(60,0,15,.4);white-space:nowrap}
-.flut.on{transform:translate(-50%,0)}
-.flut:hover{transform:translate(-50%,-2px)}
+.flut{position:fixed;z-index:20;right:12px;bottom:14px;padding:10px 16px;font-size:13.5px;transform:translateY(90px);transition:transform .4s;box-shadow:0 8px 20px rgba(60,0,15,.4);white-space:nowrap}
+.flut.on{transform:none}
+.flut:hover{transform:translateY(-2px)}
 
 .surge{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .surge.v{opacity:1;transform:none}
@@ -179,14 +180,15 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
   .selo{width:128px;height:128px;right:54px;top:34px}
   .selo b{font-size:30px}.selo b span{font-size:9.5px}
   .chamada{grid-column:1;grid-row:1;margin:0;text-align:left;max-width:280px}
-  .chamada strong{font-size:26px;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
+  .chamada strong{display:block;font-size:26px;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0}
   .chamada strong br{display:inline}
   .chamada p{display:block}
   .chamada .btn{padding:13px 24px;font-size:16px}
   .pilulas{grid-column:3;grid-row:1;flex-direction:column;align-items:flex-end;margin:0;gap:12px}
   .pilulas p{text-align:right;font-size:25px;margin-bottom:4px}
   .pil{font-size:15px;padding:10px 10px 10px 24px;min-width:230px;justify-content:space-between}
-  .pil::after{width:34px;height:34px}
+  .pil::after{display:grid;width:34px;height:34px}
+  .pil .lg{display:inline}.pil .ct{display:none}
   .pil:hover{transform:translateX(-8px);opacity:1}
   .faixa span{font-size:64px}
   .vitrine{padding:110px 40px 40px}
@@ -206,7 +208,7 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
   .papel{padding:40px 60px 46px 96px;background-image:linear-gradient(90deg,transparent 66px,rgba(190,27,63,.35) 66px 67.5px,transparent 67.5px),repeating-linear-gradient(transparent 0 51px,rgba(59,12,24,.16) 51px 52px);background-position:0 0,0 26px}
   .papel p,.papel label,.papel legend,.papel input[type=text],.papel input[type=date],.papel input[type=number],.papel textarea{font-size:30px}
   footer .logo{font-size:92px}
-  .flut{left:auto;right:26px;bottom:26px;transform:translateY(110px)}
+  .flut{right:26px;bottom:26px;padding:13px 24px;font-size:16px;transform:translateY(110px)}
   .flut.on{transform:none}
   .flut:hover{transform:translateY(-2px)}
 }
@@ -245,9 +247,9 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
 
     <div class="pilulas">
       <p>role e veja: um bolo para…</p>
-      <button class="pil" aria-pressed="true" data-i="0">aniversário de 3 anos</button>
-      <button class="pil" aria-pressed="false" data-i="1">festa junina</button>
-      <button class="pil" aria-pressed="false" data-i="2">bolo com morangos</button>
+      <button class="pil" aria-pressed="true" data-i="0"><span class="lg">aniversário de 3 anos</span><span class="ct">3 anos</span></button>
+      <button class="pil" aria-pressed="false" data-i="1"><span class="lg">festa junina</span><span class="ct">junina</span></button>
+      <button class="pil" aria-pressed="false" data-i="2"><span class="lg">bolo com morangos</span><span class="ct">morangos</span></button>
     </div>
 
     <div class="chamada">
@@ -375,7 +377,7 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
   <p class="cred">Fotos: Merien Virtuoso Cakes no Google.<br>Bolo de flores pintadas à mão: foto de Luana Lopes.</p>
 </footer>
 
-<a class="btn flut" id="flut" href="#encomenda">Encomendar meu bolo</a>
+<a class="btn flut" id="flut" href="#encomenda">Encomendar</a>
 
 <script>
 (function(){
@@ -385,13 +387,13 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
   function faixa(){return Math.max(1,hero.offsetHeight-innerHeight)}
   function palcoRola(){
     var p=Math.min(1,Math.max(0,(scrollY-hero.offsetTop)/faixa())), n=bolos.length, i=Math.min(n-1,Math.floor(p*n)), f=p*n-i;
-    palco.style.setProperty('--r',((f-.5)*3).toFixed(2)); palco.style.setProperty('--y',((.5-f)*26).toFixed(1));
     if(i===atual) return; atual=i;
     bolos.forEach(function(b,k){b.classList.toggle('on',k===i);b.classList.toggle('foi',k<i)});
     pils.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});
   }
   pils.forEach(function(b){b.addEventListener('click',function(){var i=+b.dataset.i;scrollTo({top:hero.offsetTop+faixa()*((i+.5)/bolos.length),behavior:'smooth'})})});
-  addEventListener('scroll',palcoRola,{passive:true}); addEventListener('resize',palcoRola); palcoRola();
+  var tick=false; function agenda(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;palcoRola()})}}
+  addEventListener('scroll',agenda,{passive:true}); addEventListener('resize',agenda); palcoRola();
 
   // revelar ao rolar
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.12});
