@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bella Petit · Doceria e Café em Monte Verde, Florianópolis</title>
+<meta name="description" content="Cafeteria pequenina e delicada perto do shopping, em Monte Verde. Começou numa bicicleta com cupcakes e bolo de pote. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#f7e3e1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#fffaf4;--papel:#fdf3ec;--rosa:#f7e3e1;--rosa2:#eab4b6;--rosa3:#c97d85;--menta:#d6eadd;--menta2:#8fbfa3;--lilas:#e7e0f3;--cacau:#4e3431;--cacau2:#7a5d58;--ouro:#d9a441;
+--mao:"Caveat",cursive;--tit:"Fraunces",Georgia,serif;--txt:"Nunito",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--cacau);font:400 17px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.mao{font:700 clamp(26px,3vw,34px)/1 var(--mao);color:var(--rosa3)}
+h2{font:700 clamp(34px,4.6vw,54px)/1.05 var(--tit);letter-spacing:-.02em;margin-top:6px}
+h2 em{font-weight:500;color:var(--rosa3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cacau);color:var(--creme);font:800 16px var(--txt);padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--rosa2)}
+.btn.claro{background:var(--creme);color:var(--cacau);box-shadow:inset 0 0 0 2px var(--rosa2)}
+.btn.zap{background:#2f8f5b}
+.btn svg{width:20px;height:20px}
+/* toldo de casinha */
+.toldo{height:44px;background:repeating-linear-gradient(90deg,var(--rosa2) 0 38px,var(--creme) 38px 76px);position:relative}
+.toldo::after{content:"";position:absolute;left:0;right:0;top:100%;height:19px;background:radial-gradient(circle at 19px 0,var(--rosa2) 18px,transparent 19px) 0 0/76px 19px repeat-x,radial-gradient(circle at 19px 0,var(--creme) 18px,transparent 19px) 38px 0/76px 19px repeat-x;filter:drop-shadow(0 3px 0 rgb(78 52 49/.08))}
+.topo{position:sticky;top:0;z-index:40;background:rgb(255 250 244/.92);backdrop-filter:blur(8px);border-bottom:1px solid rgb(234 180 182/.5)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.marca{text-decoration:none;line-height:1}
+.marca b{font:700 25px var(--tit);letter-spacing:-.01em}
+.marca span{display:block;font:600 11px var(--txt);letter-spacing:.22em;text-transform:uppercase;color:var(--cacau2);margin-top:3px}
+.topo nav{display:flex;gap:22px;font-weight:600;font-size:15px}
+.topo nav a{text-decoration:none;color:var(--cacau2)}.topo nav a:hover{color:var(--cacau)}
+.topo .btn{padding:10px 18px;font-size:14px}
+/* abertura */
+.abre{background:var(--rosa);position:relative;overflow:hidden;padding:70px 0 90px}
+.abre .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.abre h1{font:700 clamp(46px,6.6vw,84px)/.98 var(--tit);letter-spacing:-.03em;margin:10px 0 18px}
+.abre h1 em{font-weight:500;color:var(--rosa3)}
+.abre .sub{font-size:clamp(17px,1.8vw,19px);color:var(--cacau2);max-width:40ch;margin-bottom:26px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.selo{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:var(--creme);padding:10px 16px 10px 12px;border-radius:16px;text-decoration:none;box-shadow:0 2px 0 var(--rosa2)}
+.selo b{font:700 30px/1 var(--tit)}
+.selo small{display:block;font-size:13px;color:var(--cacau2);line-height:1.3}
+.estrelas{color:var(--ouro);letter-spacing:2px;font-size:15px}
+.casa{position:relative;max-width:470px;justify-self:center;width:100%}
+.etiqueta{position:absolute;background:var(--creme);border-radius:14px;padding:8px 14px;font:700 22px/1 var(--mao);box-shadow:0 3px 0 var(--rosa2);white-space:nowrap}
+.etiqueta.e1{left:-6%;top:22%;transform:rotate(-5deg)}
+.etiqueta.e2{right:-2%;bottom:16%;transform:rotate(4deg);color:#2f8f5b}
+.pontos{position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.7) 1.5px,transparent 1.6px);background-size:26px 26px;pointer-events:none;mask:linear-gradient(90deg,transparent,#000 60%)}
+.janela{border-radius:999px 999px 28px 28px;overflow:hidden;border:10px solid var(--creme);box-shadow:0 0 0 2px var(--rosa2),0 24px 40px rgb(201 125 133/.28);aspect-ratio:3/4}
+.janela img{width:100%;height:100%;object-fit:cover}
+.cred{font-size:11px;color:var(--cacau2);opacity:.8;margin-top:10px;text-align:center}
+.cred.c2{margin-top:12px}
+.mosaico{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px}
+.mosaico figure{border-radius:22px;overflow:hidden;background:var(--rosa)}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.mosaico figure:hover img{transform:scale(1.05)}
+.fa,.fc,.fe{grid-row:span 2}
+.fach{margin:-30px -30px 22px;border-radius:26px 26px 0 0;overflow:hidden;position:relative}
+.fach img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.fach .cred{position:absolute;right:10px;bottom:6px;margin:0;color:#fff;opacity:.85;text-shadow:0 1px 2px rgb(0 0 0/.6)}
+/* avaliações */
+.sec{padding:92px 0}
+.cab{max-width:620px;margin-bottom:36px}
+.cab.centro{text-align:center;margin-inline:auto}
+.cab p.d{color:var(--cacau2);margin-top:10px}
+.aval{background:var(--creme)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border-radius:22px;padding:24px 24px 20px;box-shadow:0 1px 0 rgb(78 52 49/.06),0 10px 30px rgb(201 125 133/.10);display:flex;flex-direction:column;gap:12px;position:relative}
+.card::before{content:"“";position:absolute;right:20px;top:4px;font:700 70px/1 var(--tit);color:var(--rosa)}
+.card q{quotes:none;font:500 18px/1.45 var(--tit);font-style:italic}
+.card .quem{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:800}
+.card .quem i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;background:var(--menta);color:#2f6e4a;font-size:14px}
+.card .quem small{display:block;font-weight:400;color:var(--cacau2);font-size:12px}
+.card.grande{grid-column:span 2;background:var(--lilas)}
+.card.grande q{font-size:clamp(20px,2.2vw,25px)}
+.card.rosa{background:var(--rosa)}
+.verg{text-align:center;margin-top:26px;font-size:15px;color:var(--cacau2)}
+.verg a{font-weight:800;color:var(--cacau)}
+/* história */
+.hist{background:var(--papel);position:relative}
+.trilha{position:relative;display:grid;gap:0;max-width:880px;margin-inline:auto}
+.trilha::before{content:"";position:absolute;left:50%;top:40px;bottom:40px;border-left:3px dashed var(--rosa2);transform:translateX(-1.5px)}
+.cap{display:grid;grid-template-columns:1fr 96px 1fr;align-items:center;gap:22px;padding:22px 0}
+.cap .ico{width:96px;height:96px;border-radius:50%;background:var(--creme);display:grid;place-items:center;box-shadow:0 0 0 8px var(--papel),0 3px 0 8px var(--rosa);position:relative;z-index:1}
+.cap .ico svg{width:58px;height:58px}
+.cap .tx{max-width:340px}
+.cap:nth-child(odd) .tx{grid-column:1;grid-row:1;justify-self:end;text-align:right}
+.cap:nth-child(odd) .ico{grid-column:2;grid-row:1}
+.cap:nth-child(even) .ico{grid-column:2}
+.cap:nth-child(even) .tx{grid-column:3}
+.cap .n{font:700 24px/1 var(--mao);color:var(--rosa3)}
+.cap h3{font:700 25px/1.15 var(--tit);margin:4px 0 6px}
+.cap p{color:var(--cacau2);font-size:16px}
+.escolha{max-width:760px;margin:30px auto 0;background:var(--menta);border-radius:28px;padding:34px 36px;text-align:center;position:relative}
+.escolha .mao{color:#2f6e4a}
+.escolha p{font:500 clamp(21px,2.5vw,28px)/1.35 var(--tit);margin-top:10px}
+.escolha p em{font-style:italic}
+.escolha small{display:block;margin-top:14px;font-size:13px;color:#4c6f5b}
+/* balcão */
+.balcao{background:var(--creme)}
+.item{background:#fff;border-radius:22px;padding:22px 20px;text-align:center;box-shadow:inset 0 0 0 1.5px var(--rosa)}
+.item svg{width:74px;height:74px;margin:0 auto 10px}
+.item h3{font:700 20px/1.2 var(--tit)}
+.item p{font-size:14px;color:var(--cacau2);margin-top:4px}
+.item:nth-child(4n+2){background:var(--rosa);box-shadow:none}
+.item:nth-child(4n+3){background:var(--menta);box-shadow:none}
+.item:nth-child(4n+4){background:var(--lilas);box-shadow:none}
+.mais{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.mais span{background:#fff;border-radius:999px;padding:7px 16px;font-weight:600;font-size:14px;box-shadow:inset 0 0 0 1.5px var(--rosa2)}
+/* pedido */
+.pedido{background:var(--rosa)}
+.pedido .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:start}
+.pedido .lado p{color:var(--cacau2);margin-top:12px;max-width:38ch}
+.passos{list-style:none;margin-top:22px;display:grid;gap:10px}
+.passos li{display:flex;gap:12px;align-items:center;font-weight:600}
+.passos b{width:30px;height:30px;border-radius:50%;background:var(--creme);display:grid;place-items:center;font:700 18px var(--mao);color:var(--rosa3);flex:none}
+form{background:var(--creme);border-radius:28px;padding:30px;box-shadow:0 4px 0 var(--rosa2)}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--rosa);padding:5px;border-radius:999px;margin-bottom:20px}
+.tipo label{position:relative;text-align:center;cursor:pointer}
+.tipo input{position:absolute;opacity:0;pointer-events:none}
+.tipo span{display:block;padding:10px 8px;border-radius:999px;font-weight:800;font-size:15px;color:var(--cacau2);transition:background .2s}
+.tipo input:checked+span{background:var(--cacau);color:var(--creme)}
+.tipo input:focus-visible+span{outline:2px solid var(--cacau);outline-offset:2px}
+.campo{display:block;margin-bottom:16px}
+.campo>span{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+.campo input,.campo textarea,.campo select{width:100%;font:400 16px var(--txt);color:var(--cacau);background:#fff;border:1.5px solid var(--rosa2);border-radius:14px;padding:12px 14px;outline:none}
+.campo input:focus,.campo textarea:focus,.campo select:focus{border-color:var(--rosa3);box-shadow:0 0 0 3px rgb(234 180 182/.4)}
+.campo textarea{min-height:92px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:600 13px var(--txt);color:var(--cacau);background:var(--rosa);border:0;border-radius:999px;padding:6px 12px;cursor:pointer}
+.chips button:hover{background:var(--rosa2)}
+.aviso{font-size:13px;color:#b0464f;min-height:18px;margin-top:4px}
+form .btn{width:100%;margin-top:6px}
+.leg{font-size:12px;color:var(--cacau2);text-align:center;margin-top:10px}
+/* visita */
+.visita{background:var(--creme)}
+.visita .wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.bloco{background:#fff;border-radius:26px;padding:30px;box-shadow:inset 0 0 0 1.5px var(--rosa)}
+.bloco h3{font:700 26px var(--tit);margin-bottom:12px}
+.agora{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--menta);color:#2f6e4a;margin-bottom:14px}
+.agora::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.agora.fechado{background:var(--rosa);color:#a0434c}
+.horas{width:100%;border-collapse:collapse;font-size:16px}
+.horas td{padding:10px 0;border-bottom:1px dashed var(--rosa2)}
+.horas td:last-child{text-align:right;font-weight:700}
+.horas tr.hoje td{color:var(--rosa3);font-weight:800}
+.end{font-size:18px;font-weight:600}
+.dicas{list-style:none;margin:14px 0 22px;display:grid;gap:8px;color:var(--cacau2)}
+.dicas li{display:flex;gap:10px;align-items:flex-start}
+.dicas li::before{content:"";flex:none;width:10px;height:10px;margin-top:8px;border-radius:50%;background:var(--rosa2)}
+.mapa{margin-top:4px;height:150px;border-radius:18px;background:var(--menta);position:relative;overflow:hidden}
+.mapa svg{width:100%;height:100%}
+/* rodapé */
+footer{background:var(--cacau);color:var(--rosa);padding:44px 0 90px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer b{font:700 24px var(--tit);color:var(--creme)}
+footer a{color:var(--creme)}
+.flut{position:fixed;right:16px;bottom:16px;z-index:50;width:58px;height:58px;border-radius:50%;background:#2f8f5b;display:grid;place-items:center;box-shadow:0 8px 20px rgb(47 143 91/.35)}
+.flut svg{width:30px;height:30px}
+.rev{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rev.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+.topo nav{display:none}
+.abre .wrap,.pedido .wrap,.visita .wrap{grid-template-columns:1fr}
+.abre{padding:44px 0 70px}
+.casa{max-width:380px}
+.cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+.sec{padding:70px 0}
+.cards{grid-template-columns:1fr}
+.mosaico{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px}
+.fa{grid-row:span 2}.fc,.fe{grid-row:auto}
+.fach{margin:-22px -22px 18px}
+.card.grande{grid-column:auto}
+.trilha::before{left:34px}
+.cap{grid-template-columns:68px 1fr;gap:16px;padding:16px 0}
+.cap .ico{width:68px;height:68px}
+.cap .ico svg{width:42px;height:42px}
+.cap:nth-child(n) .ico{grid-column:1;grid-row:1}
+.cap:nth-child(n) .tx{grid-column:2;grid-row:1;justify-self:start;text-align:left}
+.escolha{padding:28px 22px}
+.duas{grid-template-columns:1fr}
+form,.bloco{padding:22px}
+.etiqueta{font-size:19px}
+.etiqueta.e1{left:0}
+.etiqueta.e2{right:0}
+}
+</style>
+</head>
+<body>
+
+<div class="toldo" aria-hidden="true"></div>
+<header class="topo">
+  <div class="wrap">
+    <a class="marca" href="#"><b>Bella Petit</b><span>Doceria e Café</span></a>
+    <nav aria-label="Seções"><a href="#avaliacoes">Avaliações</a><a href="#historia">Nossa história</a><a href="#balcao">No balcão</a><a href="#visite">Visite</a></nav>
+    <a class="btn" href="#pedido">Fazer pedido</a>
+  </div>
+</header>
+
+<main>
+<section class="abre">
+  <div class="pontos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="mao">uma casinha de doces em Monte Verde</p>
+      <h1>Pequena no nome, <em>grande no carinho.</em></h1>
+      <p class="sub">Café fresco, salgados e doces bem servidos, num cantinho delicado perto do shopping.</p>
+      <div class="acoes">
+        <a class="btn" href="#pedido">Pedir ou encomendar</a>
+        <a class="btn claro" href="#historia">Como tudo começou</a>
+      </div>
+      <a class="selo" href="https://search.google.com/local/reviews?placeid=ChIJuaevEEc5J5UR4PGIKHxqjac" target="_blank" rel="noopener">
+        <b>4,8</b><span><span class="estrelas" aria-hidden="true">★★★★★</span><small>112 avaliações no Google</small></span>
+      </a>
+    </div>
+    <figure class="casa">
+      <div class="janela"><img src="bolo.webp" width="900" height="1200" alt="Bolo caseiro com cobertura e flores sobre toalha xadrez rosa" fetchpriority="high"></div>
+      <span class="etiqueta e1">feito com carinho</span>
+      <span class="etiqueta e2">café fresquinho</span>
+      <figcaption class="cred">Foto: Cafeteria Bella Petit, no Google</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec aval" id="avaliacoes">
+  <div class="wrap">
+    <div class="cab centro rev">
+      <p class="mao">quem já veio, conta</p>
+      <h2>“Parecendo <em>casinha de boneca</em>”</h2>
+    </div>
+    <div class="cards">
+      <article class="card grande rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Ambiente super delicado, meigo parecendo casinha de boneca, o queijo quente e o bolo de dois amores que comemos foi delicioso (com bastante recheio inclusive).</q>
+        <div class="quem"><i>B</i><span>canal Babi kids<small>Avaliação no Google</small></span></div>
+      </article>
+      <article class="card rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Ambiente agradável, atendimento feliz e animado. Comida saborosa e bem servida.</q>
+        <div class="quem"><i>E</i><span>Elivelton Aguiar<small>Pediu escondidinho de costela</small></span></div>
+      </article>
+      <article class="card rosa rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Quer comer uma coxinha maravilhosa nas proximidades do shopping? Aqui é o lugar.</q>
+        <div class="quem"><i>A</i><span>A quem interessar possa<small>Avaliação no Google</small></span></div>
+      </article>
+      <article class="card rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Lugar ótimo, muito boa a comida e café, ambiente agradável e limpo.</q>
+        <div class="quem"><i>L</i><span>Leticia Araujo<small>Avaliação no Google</small></span></div>
+      </article>
+      <article class="card rev">
+        <span class="estrelas" aria-label="5 estrelas">★★★★★</span>
+        <q>Ambiente acolhedor, café fresco.</q>
+        <div class="quem"><i>E</i><span>Emanuela da Silva<small>Avaliação no Google</small></span></div>
+      </article>
+    </div>
+    <p class="verg">Nota 4,8 em 112 avaliações · <a href="https://search.google.com/local/reviews?placeid=ChIJuaevEEc5J5UR4PGIKHxqjac" target="_blank" rel="noopener">ler todas no Google</a></p>
+  </div>
+</section>
+
+<section class="sec hist" id="historia">
+  <div class="wrap">
+    <div class="cab centro rev">
+      <p class="mao">nossa história</p>
+      <h2>Começou numa <em>bicicleta</em></h2>
+    </div>
+    <div class="trilha">
+      <div class="cap rev">
+        <div class="tx"><span class="n">o começo</span><h3>Uma bicicleta como vitrine</h3><p>Cupcakes e bolos de pote, vendidos de bicicleta na frente de um hospital.</p></div>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#4e3431" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="44" r="10"/><circle cx="49" cy="44" r="10"/><path d="M15 44l10-18h18l6 18M25 26l8 18h6M41 20h6"/><rect x="20" y="12" width="14" height="10" rx="3" fill="#eab4b6"/></svg></div>
+      </div>
+      <div class="cap rev">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#4e3431" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 30 32 12l22 18v24H10z" fill="#f7e3e1"/><path d="M26 54V40h12v14"/><circle cx="32" cy="28" r="4"/></svg></div>
+        <div class="tx"><span class="n">o sonho</span><h3>Um cantinho próprio</h3><p>Ela alugou um ponto em plena pandemia, pensando em abrir uma doceria.</p></div>
+      </div>
+      <div class="cap rev">
+        <div class="tx"><span class="n">40 dias depois</span><h3>Uma doceria abriu em frente</h3><p>Os móveis já estavam prontos. Ela decidiu não abrir doceria, para não atrapalhar o negócio do outro.</p></div>
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#4e3431" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 52C16 42 8 34 8 24a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 10-8 18-24 28z" fill="#d6eadd"/></svg></div>
+      </div>
+      <div class="cap rev">
+        <div class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="#4e3431" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 26h34v12a14 14 0 0 1-14 14h-6a14 14 0 0 1-14-14z" fill="#e7e0f3"/><path d="M46 30h4a6 6 0 0 1 0 12h-5M22 10c-2 4 2 6 0 10M32 10c-2 4 2 6 0 10"/></svg></div>
+        <div class="tx"><span class="n">o caminho novo</span><h3>Nasceu a cafeteria</h3><p>Começou pequena e ficou assim por um ano. Depois, cresceu para uma sala maior.</p></div>
+      </div>
+    </div>
+    <div class="escolha rev">
+      <p class="mao">o que ficou dessa escolha</p>
+      <p>Ela tinha tudo pronto para ser doceria e <em>preferiu não atrapalhar o vizinho</em>. É esse cuidado que a gente sente quando entra.</p>
+      <small>História contada pela própria dona da Bella Petit.</small>
+    </div>
+  </div>
+</section>
+
+<section class="sec balcao" id="balcao">
+  <div class="wrap">
+    <div class="cab centro rev">
+      <p class="mao">no balcão</p>
+      <h2>Os queridinhos <em>da casa</em></h2>
+      <p class="d">Pergunte pelo WhatsApp o que tem hoje.</p>
+    </div>
+    <div class="mosaico">
+      <figure class="fa rev"><img src="docinhos.webp" width="700" height="871" alt="Bandeja de docinhos com cobertura amarela" loading="lazy"></figure>
+      <figure class="fb rev"><img src="chocolate.webp" width="639" height="511" alt="Chocolate gelado com chantilly e raspas" loading="lazy"></figure>
+      <figure class="fc rev"><img src="morangos.webp" width="700" height="1554" alt="Morangos cobertos com calda vermelha" loading="lazy"></figure>
+      <figure class="fd rev"><img src="pote.webp" width="700" height="700" alt="Sobremesas de pote com creme e farofa dourada" loading="lazy"></figure>
+      <figure class="fe rev"><img src="brigadeiros.webp" width="700" height="700" alt="Doces cobertos com granulado de chocolate e morangos" loading="lazy"></figure>
+    </div>
+    <p class="cred c2">Fotos: Cafeteria Bella Petit, no Google</p>
+    <div class="mais rev"><span>Bolo dois amores</span><span>Coxinha</span><span>Queijo quente</span><span>Escondidinho de costela</span><span>Café fresco</span><span>Cupcakes</span><span>Bolo de pote</span><span>Salgados</span><span>Doces</span></div>
+  </div>
+</section>
+
+<section class="sec pedido" id="pedido">
+  <div class="wrap">
+    <div class="lado rev">
+      <p class="mao">pedido ou encomenda</p>
+      <h2>Monte seu <em>pedido</em></h2>
+      <p>Preencha e a mensagem chega pronta no WhatsApp da Bella Petit. A loja confirma valores e disponibilidade por lá.</p>
+      <ol class="passos">
+        <li><b>1</b>Escolha retirar ou encomendar</li>
+        <li><b>2</b>Diga o que vai querer e quando</li>
+        <li><b>3</b>Envie pelo WhatsApp</li>
+      </ol>
+    </div>
+    <form id="form" class="rev" novalidate>
+      <div class="tipo" role="radiogroup" aria-label="Tipo de pedido">
+        <label><input type="radio" name="tipo" value="Pedido para retirar" checked><span>Pedido</span></label>
+        <label><input type="radio" name="tipo" value="Encomenda" ><span>Encomenda</span></label>
+      </div>
+      <label class="campo"><span>Seu nome</span><input id="nome" name="nome" autocomplete="name" required></label>
+      <label class="campo"><span>O que você vai querer</span><textarea id="itens" name="itens" placeholder="Ex.: 6 coxinhas e 2 fatias de bolo dois amores" required></textarea></label>
+      <div class="chips" aria-label="Sugestões">
+        <button type="button">Bolo dois amores</button><button type="button">Coxinha</button><button type="button">Cupcakes</button><button type="button">Bolo de pote</button><button type="button">Salgados</button><button type="button">Escondidinho de costela</button>
+      </div>
+      <div class="duas" style="margin-top:16px">
+        <label class="campo"><span>Data</span><input type="date" id="data" name="data" required></label>
+        <label class="campo"><span>Horário</span><select id="hora" name="hora" required><option value="">Escolha a data</option></select></label>
+      </div>
+      <p class="aviso" id="aviso" role="status"></p>
+      <label class="campo"><span>Observações <small style="font-weight:400">(opcional)</small></span><input id="obs" name="obs" placeholder="Ex.: sem lactose, escrita no bolo"></label>
+      <button class="btn zap" type="submit"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pelo WhatsApp</button>
+      <p class="leg">Domingo a loja fica fechada.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec visita" id="visite">
+  <div class="wrap">
+    <div class="bloco rev">
+      <h3>Horários</h3>
+      <span class="agora" id="agora">Aberto agora</span>
+      <table class="horas" id="horas">
+        <tr data-d="1"><td>Segunda</td><td>8h às 19h</td></tr>
+        <tr data-d="2"><td>Terça</td><td>8h às 19h</td></tr>
+        <tr data-d="3"><td>Quarta</td><td>8h às 19h</td></tr>
+        <tr data-d="4"><td>Quinta</td><td>8h às 19h</td></tr>
+        <tr data-d="5"><td>Sexta</td><td>8h às 19h</td></tr>
+        <tr data-d="6"><td>Sábado</td><td>8h30 às 19h</td></tr>
+        <tr data-d="0"><td>Domingo</td><td>Fechado</td></tr>
+      </table>
+    </div>
+    <div class="bloco rev">
+      <figure class="fach"><img src="fachada.webp" width="1200" height="758" alt="Fachada da Bella Petit com toldos brancos, mesinhas e uma bicicleta na calçada" loading="lazy"><figcaption class="cred">Foto: A quem interessar possa, no Google</figcaption></figure>
+      <h3>Como chegar</h3>
+      <p class="end">R. Almiscar, 490, Sala 1 e 2<br>Monte Verde, Florianópolis</p>
+      <ul class="dicas">
+        <li>Pertinho do shopping</li>
+        <li>Estacionamento na frente</li>
+      </ul>
+      <div class="acoes">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cafeteria%20Bella%20Petit%2C%20R.%20Almiscar%2C%20490%2C%20Florian%C3%B3polis&amp;destination_place_id=ChIJuaevEEc5J5UR4PGIKHxqjac" target="_blank" rel="noopener">Abrir rota no mapa</a>
+        <a class="btn claro" href="https://www.instagram.com/bellapetitdoceriaecafe/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Bella Petit</b><br>Doceria e Café · Monte Verde, Florianópolis</div>
+    <div><a href="https://wa.me/5548984152834" target="_blank" rel="noopener">WhatsApp (48) 98415-2834</a> · <a href="https://www.instagram.com/bellapetitdoceriaecafe/" target="_blank" rel="noopener">@bellapetitdoceriaecafe</a></div>
+  </div>
+</footer>
+
+<a class="flut" href="https://wa.me/5548984152834" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+
+<script>
+(()=>{
+const ZAP='5548984152834';
+// hora de Florianópolis
+const agoraBR=()=>{const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());const g=t=>p.find(x=>x.type===t).value;return{d:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')),m:(+g('hour')%24)*60+ +g('minute')}};
+const abre=d=>d===0?null:[d===6?510:480,1140];
+const n=agoraBR(),h=abre(n.d),tag=document.getElementById('agora');
+document.querySelector(`#horas tr[data-d="${n.d}"]`).classList.add('hoje');
+if(!(h&&n.m>=h[0]&&n.m<h[1])){tag.textContent='Fechado agora';tag.classList.add('fechado')}
+// data: mínimo hoje, sem domingo
+const data=document.getElementById('data'),hora=document.getElementById('hora'),aviso=document.getElementById('aviso');
+const hoje=new Date(),iso=x=>new Date(x.getTime()-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+data.min=iso(hoje);
+const horarios=d=>{const r=[],[a,b]=abre(d);for(let m=a;m<=b-30;m+=30)r.push(`${Math.floor(m/60)}h${m%60?'30':''}`);return r};
+data.addEventListener('change',()=>{
+  hora.innerHTML='<option value="">Escolha a data</option>';
+  if(!data.value)return;aviso.textContent='';
+  const d=new Date(data.value+'T12:00').getDay();
+  if(d===0){data.value='';aviso.textContent='Domingo a loja fica fechada. Escolha outro dia.';return}
+  if(data.value<data.min){data.value='';aviso.textContent='Escolha uma data a partir de hoje.';return}
+  hora.innerHTML='<option value="">Escolha</option>'+horarios(d).map(x=>`<option>${x}</option>`).join('');
+});
+// chips
+const itens=document.getElementById('itens');
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{itens.value=(itens.value.trim()?itens.value.trim()+'\n':'')+b.textContent+': ';itens.focus()}));
+// envio
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const f=e.target,nome=f.nome.value.trim(),txt=itens.value.trim();
+  if(!nome||!txt||!data.value||!hora.value){aviso.textContent='Preencha nome, pedido, data e horário.';return}
+  const [y,m,d]=data.value.split('-'),dia=new Date(data.value+'T12:00').toLocaleDateString('pt-BR',{weekday:'long'});
+  const linhas=[`Olá, Bella Petit! Sou ${nome}.`,`${f.tipo.value}:`,'',txt,'',`Para ${dia}, ${d}/${m}/${y}, às ${hora.value}.`];
+  if(f.obs.value.trim())linhas.push(`Observações: ${f.obs.value.trim()}`);
+  linhas.push('','Vi pelo site.');
+  window.open(`https://wa.me/${ZAP}?text=${encodeURIComponent(linhas.join('\n'))}`,'_blank','noopener');
+});
+// revelar
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
