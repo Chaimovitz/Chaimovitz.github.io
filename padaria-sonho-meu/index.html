@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Outfit:wght@400..800&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="c-torta-bolacha.webp">
+<link rel="preload" as="image" href="c-torta-bolacha.webp?v=3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Padaria Sonho Meu","telephone":"+55 48 98861-0005","address":{"@type":"PostalAddress","streetAddress":"R. Júlio Teodoro Martins, 2390 (fundos)","addressLocality":"Biguaçu","addressRegion":"SC","addressCountry":"BR"},"openingHours":"Mo-Sa 06:30-19:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"88"}}</script>
 <style>
 :root{
@@ -50,7 +50,7 @@ nav .links{display:none}
 .sl{position:absolute;inset:0;opacity:0;cursor:pointer;transform:translateY(70px) rotate(10deg) scale(.84);transition:opacity .35s,transform .7s cubic-bezier(.2,.9,.3,1);will-change:transform,opacity}
 .sl.foi{transform:translateY(-70px) rotate(-10deg) scale(.84)}
 .sl.on{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.9,.3,1) .2s}
-.sl img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 26px 22px rgb(43 18 6/.35))}
+.sl img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
 .palco{transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s ease-out}
 .sombra{position:absolute;left:16%;right:16%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgb(43 18 6/.35),transparent);z-index:-1}
 .migalha{position:absolute;border-radius:50%;z-index:3;animation:boia 7s ease-in-out infinite;will-change:transform}
@@ -97,7 +97,7 @@ nav .links{display:none}
 .cat figure{position:relative;background:var(--acucar)}
 .cat figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cat figcaption{position:absolute;left:8px;right:8px;bottom:6px;font-size:9.5px;color:#fff;text-shadow:0 1px 3px #000}
-.cat .rec{background:var(--mel)}.cat .rec img{object-fit:contain;padding:14px;filter:drop-shadow(0 12px 10px rgb(0 0 0/.25))}
+.cat .rec{background:var(--mel)}.cat .rec img{object-fit:contain;padding:14px}
 .cat .sem{display:grid;place-items:center;background:var(--rosa)}
 .cat .sem span{font-family:var(--script);font-size:30px;color:var(--brasa2);transform:rotate(-8deg)}
 .cat:nth-child(4) .sem{background:var(--mel)}.cat:nth-child(4) .sem span{color:var(--choco)}
@@ -121,9 +121,10 @@ nav .links{display:none}
 .vc{flex:0 0 min(72vw,270px);scroll-snap-align:start;background:#fff;border-radius:26px;padding:18px 18px 20px;text-align:center;user-select:none;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 .vc:nth-child(3n+1) .vimg{background:var(--rosa)}.vc:nth-child(3n+2) .vimg{background:var(--mel)}.vc:nth-child(3n) .vimg{background:var(--choco2)}
 .vimg{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
-.vimg img{width:96%;height:auto;max-height:90%;object-fit:contain;filter:drop-shadow(0 14px 12px rgb(0 0 0/.3));transition:transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.vimg img{position:relative;z-index:1;width:96%;height:auto;max-height:90%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.vimg::after{content:"";position:absolute;left:18%;right:18%;bottom:14%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgb(0 0 0/.28),transparent)}
+.vimg.foto::after{display:none}.vimg.menor::after{bottom:27%;left:12%;right:12%}
 .vimg.foto img{width:78%;height:78%;max-height:none;object-fit:cover;border-radius:50%;border:5px solid var(--creme)}
-.vimg.corta{overflow:hidden}.vimg.corta img{width:128%;max-width:none;max-height:none;filter:none}
 .vimg.menor img{width:100%;max-width:none;max-height:none;margin-top:-18.6%}
 .vc:hover .vimg img{transform:scale(1.1) rotate(-5deg)}
 .vc h3{font:600 20px/1.15 var(--serif);margin-bottom:12px}
@@ -278,11 +279,11 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
    <div class="palco" id="palco">
     <i class="migalha"></i><i class="migalha"></i><i class="migalha"></i>
     <div class="sombra"></div>
-    <figure class="sl on"><img src="c-torta-bolacha.webp" width="820" height="714" alt="Torta de bolacha com cobertura de chocolate"></figure>
-    <figure class="sl"><img src="c-red-velvet.webp" width="820" height="760" loading="lazy" alt="Bolo red velvet com morangos e creme"></figure>
-    <figure class="sl"><img src="c-rocambole.webp" width="820" height="645" loading="lazy" alt="Rocambole de morango com chantilly"></figure>
-    <figure class="sl"><img src="c-suspiro.webp" width="820" height="800" loading="lazy" alt="Bolo branco com suspiros e morangos"></figure>
-    <figure class="sl"><img src="c-oreo.webp" width="820" height="755" loading="lazy" alt="Bolo branco com biscoitos de chocolate"></figure>
+    <figure class="sl on"><img src="c-torta-bolacha.webp?v=3" width="820" height="714" alt="Torta de bolacha com cobertura de chocolate"></figure>
+    <figure class="sl"><img src="c-red-velvet.webp?v=3" width="820" height="760" loading="lazy" alt="Bolo red velvet com morangos e creme"></figure>
+    <figure class="sl"><img src="c-rocambole.webp?v=3" width="820" height="645" loading="lazy" alt="Rocambole de morango com chantilly"></figure>
+    <figure class="sl"><img src="c-suspiro.webp?v=3" width="820" height="800" loading="lazy" alt="Bolo branco com suspiros e morangos"></figure>
+    <figure class="sl"><img src="c-oreo.webp?v=3" width="820" height="755" loading="lazy" alt="Bolo branco com biscoitos de chocolate"></figure>
    </div>
 
    <div class="pilulas">
@@ -315,20 +316,20 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  <div class="sobre">
   <div class="tit surge"><i>pra sua festa</i><span>encomendas para festa em Biguaçu</span><p>Aniversário, café da manhã da firma, reunião de família. Conta o que precisa e a gente prepara com carinho.</p></div>
   <div class="cats">
-   <article class="cat surge"><figure class="rec"><img src="c-suspiro.webp" alt="Bolo branco com suspiros e morangos" width="820" height="800" loading="lazy"></figure><div><h3>Bolos de aniversário</h3><p>Bolo de aniversário em Biguaçu, do tamanho da sua festa.</p><small>Consulte sabores e valores</small></div></article>
+   <article class="cat surge"><figure class="rec"><img src="c-suspiro.webp?v=3" alt="Bolo branco com suspiros e morangos" width="820" height="800" loading="lazy"></figure><div><h3>Bolos de aniversário</h3><p>Bolo de aniversário em Biguaçu, do tamanho da sua festa.</p><small>Consulte sabores e valores</small></div></article>
    <article class="cat surge"><figure class="sem" aria-hidden="true"><span>salgados</span></figure><div><h3>Salgados para festa</h3><p>As comidinhas da casa, em quantidade para receber todo mundo.</p><small>Consulte sabores e valores</small></div></article>
    <article class="cat surge"><figure><img src="doces.webp" alt="Cupcakes coloridos" width="800" height="1067" loading="lazy"><figcaption>Foto: Janaina Rocha de Faria, no Google</figcaption></figure><div><h3>Doces para festa</h3><p>Para a mesa de doces, com orelha de gato e tudo.</p><small>Consulte sabores e valores</small></div></article>
    <article class="cat surge"><figure class="sem" aria-hidden="true"><span>pães</span></figure><div><h3>Pães e café da manhã</h3><p>Pães caseiros e recheados para eventos e cestas de café da manhã.</p><small>Consulte opções e valores</small></div></article>
   </div>
   <div class="vitr-cab"><p class="todo" style="margin:0">arraste e escolha o seu</p><div class="setas"><button type="button" class="seta" data-d="-1" aria-label="Anterior">&larr;</button><button type="button" class="seta" data-d="1" aria-label="Próximo">&rarr;</button></div></div>
   <div class="vit" id="vit" tabindex="0" aria-label="Vitrine de bolos e doces">
-   <article class="vc"><div class="vimg"><img src="c-suspiro.webp" alt="Bolo com suspiros" loading="lazy" width="820" height="760"></div><h3>Bolo com suspiros</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo com suspiros">quero esse</button></article>
-   <article class="vc"><div class="vimg"><img src="c-red-velvet.webp" alt="Red velvet com morangos" loading="lazy" width="820" height="760"></div><h3>Red velvet com morangos</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Red velvet com morangos">quero esse</button></article>
-   <article class="vc"><div class="vimg"><img src="c-chocolate.webp" alt="Bolo de chocolate" loading="lazy" width="820" height="760"></div><h3>Bolo de chocolate</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo de chocolate">quero esse</button></article>
-   <article class="vc"><div class="vimg"><img src="c-oreo.webp" alt="Bolo de biscoito" loading="lazy" width="820" height="760"></div><h3>Bolo de biscoito</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo de biscoito">quero esse</button></article>
-   <article class="vc"><div class="vimg"><img src="c-rocambole.webp" alt="Rocambole de morango" loading="lazy" width="820" height="760"></div><h3>Rocambole de morango</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Rocambole de morango">quero esse</button></article>
-   <article class="vc"><div class="vimg"><img src="c-torta-bolacha.webp" alt="Torta de bolacha" loading="lazy" width="820" height="760"></div><h3>Torta de bolacha</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Torta de bolacha">quero esse</button></article>
-   <article class="vc"><div class="vimg menor"><img src="c-torta-banana.webp" alt="Torta de banana" loading="lazy" width="820" height="760"></div><h3>Torta de banana</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Torta de banana">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-suspiro.webp?v=3" alt="Bolo com suspiros" loading="lazy" width="820" height="760"></div><h3>Bolo com suspiros</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo com suspiros">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-red-velvet.webp?v=3" alt="Red velvet com morangos" loading="lazy" width="820" height="760"></div><h3>Red velvet com morangos</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Red velvet com morangos">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-chocolate.webp?v=3" alt="Bolo de chocolate" loading="lazy" width="820" height="760"></div><h3>Bolo de chocolate</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo de chocolate">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-oreo.webp?v=3" alt="Bolo de biscoito" loading="lazy" width="820" height="760"></div><h3>Bolo de biscoito</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo de biscoito">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-rocambole.webp?v=3" alt="Rocambole de morango" loading="lazy" width="820" height="760"></div><h3>Rocambole de morango</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Rocambole de morango">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-torta-bolacha.webp?v=3" alt="Torta de bolacha" loading="lazy" width="820" height="760"></div><h3>Torta de bolacha</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Torta de bolacha">quero esse</button></article>
+   <article class="vc"><div class="vimg menor"><img src="c-torta-banana.webp?v=3" alt="Torta de banana" loading="lazy" width="820" height="760"></div><h3>Torta de banana</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Torta de banana">quero esse</button></article>
    <article class="vc"><div class="vimg foto"><img src="orelha.webp" alt="Orelha de gato" loading="lazy" width="820" height="760"></div><h3>Orelha de gato</h3><button class="quero" type="button" data-item="Orelha de gato de massa de sonho" data-nome="Orelha de gato">quero esse</button></article>
   </div>
   <p class="todo">e todo dia: pães caseiros e pães recheados, fresquinhos. Consulte sabores e valores.</p>
