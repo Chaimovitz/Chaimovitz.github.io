@@ -12,7 +12,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Outfit:wght@400..800&family=Pacifico&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="orelha.webp">
+<link rel="preload" as="image" href="c-torta-bolacha.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Padaria Sonho Meu","telephone":"+55 48 98861-0005","address":{"@type":"PostalAddress","streetAddress":"R. Júlio Teodoro Martins, 2390 (fundos)","addressLocality":"Biguaçu","addressRegion":"SC","addressCountry":"BR"},"openingHours":"Mo-Sa 06:30-19:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"88"}}</script>
 <style>
 :root{
@@ -33,7 +33,7 @@ a{color:inherit}
 .onda{height:22px;background:radial-gradient(circle at 50% 0,var(--c) 0 21px,transparent 22px) 0 0/44px 22px repeat-x}
 
 /* ---------- TOPO FIXO ---------- */
-.hero{height:440vh;background:radial-gradient(120% 50% at 50% 0,#D9581F,var(--brasa) 65%)}
+.hero{height:520vh;background:radial-gradient(120% 50% at 50% 0,#D9581F,var(--brasa) 65%)}
 .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding:0 12px 12px;overflow:hidden}
 nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 8px 10px}
 .logo{font-family:var(--script);font-size:28px;line-height:1.1;color:var(--creme);text-decoration:none;white-space:nowrap}
@@ -46,12 +46,13 @@ nav .links{display:none}
 .gigante span{display:block}
 .gigante .m{display:inline}
 .contorno{position:absolute;inset:0;z-index:3;color:transparent;-webkit-text-stroke:1.5px var(--brasa);pointer-events:none}
-.palco{position:relative;z-index:2;flex:1;min-height:0;width:min(100%,330px);margin:-10svh auto 0}
-.sl{position:absolute;inset:0;border-radius:999px 999px 28px 28px;overflow:hidden;background:var(--acucar);border:6px solid var(--creme);box-shadow:0 24px 40px -18px rgb(43 18 6/.55);opacity:0;transform:translateY(70px) rotate(10deg) scale(.84);transition:opacity .35s,transform .7s cubic-bezier(.2,.9,.3,1);will-change:transform,opacity}
+.palco{position:relative;z-index:2;flex:1;min-height:0;width:100%;margin:-12svh auto 0}
+.sl{position:absolute;inset:0;opacity:0;cursor:pointer;transform:translateY(70px) rotate(10deg) scale(.84);transition:opacity .35s,transform .7s cubic-bezier(.2,.9,.3,1);will-change:transform,opacity}
 .sl.foi{transform:translateY(-70px) rotate(-10deg) scale(.84)}
 .sl.on{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .8s cubic-bezier(.2,.9,.3,1) .2s}
-.sl img{width:100%;height:100%;object-fit:cover}
-.sl figcaption{position:absolute;left:0;right:0;bottom:8px;text-align:center;font-size:10px;color:#fff;text-shadow:0 1px 3px #000}
+.sl img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 26px 22px rgb(43 18 6/.35))}
+.palco{transform:perspective(900px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .4s ease-out}
+.sombra{position:absolute;left:16%;right:16%;bottom:-3%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgb(43 18 6/.35),transparent);z-index:-1}
 .migalha{position:absolute;border-radius:50%;z-index:3;animation:boia 7s ease-in-out infinite;will-change:transform}
 .migalha:nth-child(1){width:28px;height:28px;left:-4%;top:34%;background:radial-gradient(circle at 35% 30%,#F59A5E,var(--brasa))}
 .migalha:nth-child(2){width:14px;height:14px;right:2%;top:16%;background:radial-gradient(circle at 35% 30%,#fff,var(--acucar));animation-delay:-2s}
@@ -68,6 +69,7 @@ nav .links{display:none}
 .pil:nth-of-type(2){background:var(--mel);color:var(--choco)}
 .pil:nth-of-type(3){background:var(--brasa)}
 .pil:nth-of-type(4){background:var(--acucar);color:var(--choco)}
+.pil:nth-of-type(5){background:var(--choco)}
 .pil .lg{display:none}
 .pil[aria-pressed=true]{opacity:1;transform:scale(1.07) rotate(-2deg);box-shadow:0 10px 18px rgb(43 18 6/.3)}
 .chamada{position:relative;z-index:4;flex:none;margin-top:10px;text-align:center}
@@ -95,6 +97,7 @@ nav .links{display:none}
 .cat figure{position:relative;background:var(--acucar)}
 .cat figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cat figcaption{position:absolute;left:8px;right:8px;bottom:6px;font-size:9.5px;color:#fff;text-shadow:0 1px 3px #000}
+.cat .rec{background:var(--mel)}.cat .rec img{object-fit:contain;padding:14px;filter:drop-shadow(0 12px 10px rgb(0 0 0/.25))}
 .cat .sem{display:grid;place-items:center;background:var(--brasa)}
 .cat .sem span{font-family:var(--script);font-size:30px;color:var(--creme);transform:rotate(-8deg)}
 .cat:nth-child(4) .sem{background:var(--mel)}.cat:nth-child(4) .sem span{color:var(--choco)}
@@ -108,6 +111,23 @@ nav .links{display:none}
 .dia figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgb(43 18 6/.85));color:#fff;text-align:center}
 .dia figcaption b{display:block;font:600 20px var(--serif)}
 .dia figcaption small{font-size:9.5px;opacity:.8}
+.vitr-cab{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:56px 0 14px}
+.setas{display:flex;gap:8px}
+.seta{width:46px;height:46px;border-radius:50%;border:0;background:var(--choco);color:var(--creme);font-size:20px;cursor:pointer;transition:transform .2s,background .2s}
+.seta:hover{background:var(--brasa);transform:scale(1.08)}
+.vit{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 20px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.vit::-webkit-scrollbar{display:none}
+.vit.arr{cursor:grabbing;scroll-snap-type:none}
+.vc{flex:0 0 min(72vw,270px);scroll-snap-align:start;background:#fff;border-radius:26px;padding:18px 18px 20px;text-align:center;user-select:none;transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+.vc:nth-child(3n+1) .vimg{background:var(--brasa)}.vc:nth-child(3n+2) .vimg{background:var(--mel)}.vc:nth-child(3n) .vimg{background:var(--choco2)}
+.vimg{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.vimg img{width:96%;height:auto;max-height:90%;object-fit:contain;filter:drop-shadow(0 14px 12px rgb(0 0 0/.3));transition:transform .5s cubic-bezier(.2,.9,.3,1);pointer-events:none}
+.vimg.foto img{width:78%;height:78%;max-height:none;object-fit:cover;border-radius:50%;border:5px solid var(--creme)}
+.vc:hover .vimg img{transform:scale(1.1) rotate(-5deg)}
+.vc h3{font:600 20px/1.15 var(--serif);margin-bottom:12px}
+.quero{font:600 14px var(--sans);border:1.5px solid var(--brasa);color:var(--brasa);background:transparent;border-radius:999px;padding:9px 18px;cursor:pointer;transition:.2s}
+.quero:hover,.quero.ok{background:var(--brasa);color:var(--creme)}
+.quero.ok::before{content:'✓ '}
 .todo{text-align:center;margin-top:26px;font:700 24px/1.2 var(--mao);color:var(--choco2)}
 
 /* ---------- PEDIDO (PAPEL) ---------- */
@@ -194,17 +214,17 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  .rev{grid-column:span 2}.rev.d,.rev.d2{grid-column:span 3}
 }
 @media (min-width:900px){
- .hero{height:420vh}
+ .hero{height:500vh}
  .pin{padding:0 26px 14px}
  nav{padding:14px 26px 12px}
  .logo{font-size:34px}
  nav .links{display:flex;gap:26px;margin-left:auto;margin-right:22px;font-weight:600;font-size:15px}
  nav .links a{text-decoration:none;color:var(--creme);opacity:.85}nav .links a:hover{opacity:1}
- .cartao{display:grid;grid-template-columns:1fr minmax(300px,min(30vw,52vh)) 1fr;column-gap:20px;align-items:end;padding:40px 60px 44px}
+ .cartao{display:grid;grid-template-columns:1fr minmax(340px,min(36vw,64vh)) 1fr;column-gap:20px;align-items:end;padding:40px 60px 44px}
  .tipo{position:absolute;left:0;right:0;top:5vh}
  .gigante{text-align:center;font-size:min(10.5vw,19vh)}
  .contorno{-webkit-text-stroke-width:2px}
- .palco{grid-column:2;grid-row:1;height:58vh;width:100%;margin:0}
+ .palco{grid-column:2;grid-row:1;height:60vh;width:100%;margin:0}
  .selo{width:124px;height:124px;right:54px;top:30px}
  .selo b{font-size:30px}.selo b span{font-size:9.5px}
  .chamada{grid-column:1;grid-row:1;margin:0;text-align:left;max-width:290px}
@@ -252,18 +272,21 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
 
    <div class="palco" id="palco">
     <i class="migalha"></i><i class="migalha"></i><i class="migalha"></i>
-    <figure class="sl on"><img src="orelha.webp" width="1000" height="1000" alt="Orelha de gato de massa de sonho passada no açúcar"><figcaption>Foto: Padaria Sonho Meu, no Google</figcaption></figure>
-    <figure class="sl"><img src="p2.webp" width="800" height="1067" alt="Bolo de cookies com creme" loading="lazy"><figcaption>Foto: Janaina Rocha de Faria, no Google</figcaption></figure>
-    <figure class="sl"><img src="p3.webp" width="405" height="720" alt="Torta de chocolate" loading="lazy"><figcaption>Foto: Padaria Sonho Meu, no Google</figcaption></figure>
-    <figure class="sl"><img src="p4.webp" width="800" height="1000" alt="Doce de chocolate com coração de massa de sonho" loading="lazy"><figcaption>Foto: Padaria Sonho Meu, no Google</figcaption></figure>
+    <div class="sombra"></div>
+    <figure class="sl on"><img src="c-torta-bolacha.webp" width="820" height="714" alt="Torta de bolacha com cobertura de chocolate"></figure>
+    <figure class="sl"><img src="c-red-velvet.webp" width="820" height="760" loading="lazy" alt="Bolo red velvet com morangos e creme"></figure>
+    <figure class="sl"><img src="c-rocambole.webp" width="820" height="645" loading="lazy" alt="Rocambole de morango com chantilly"></figure>
+    <figure class="sl"><img src="c-suspiro.webp" width="820" height="800" loading="lazy" alt="Bolo branco com suspiros e morangos"></figure>
+    <figure class="sl"><img src="c-oreo.webp" width="820" height="755" loading="lazy" alt="Bolo branco com biscoitos de chocolate"></figure>
    </div>
 
    <div class="pilulas">
-    <p>role e veja o que sai do forno</p>
-    <button class="pil" aria-pressed="true" data-i="0"><span class="lg">orelha de gato de massa de sonho</span><span class="ct">orelha de gato</span></button>
-    <button class="pil" aria-pressed="false" data-i="1"><span class="lg">bolos para a sua festa</span><span class="ct">bolos</span></button>
-    <button class="pil" aria-pressed="false" data-i="2"><span class="lg">tortas</span><span class="ct">tortas</span></button>
-    <button class="pil" aria-pressed="false" data-i="3"><span class="lg">doces da casa</span><span class="ct">doces</span></button>
+    <p>role ou toque: um bolo para…</p>
+        <button class="pil" aria-pressed="true" data-i="0"><span class="lg">torta de bolacha</span><span class="ct">torta</span></button>
+    <button class="pil" aria-pressed="false" data-i="1"><span class="lg">bolo red velvet com morangos</span><span class="ct">red velvet</span></button>
+    <button class="pil" aria-pressed="false" data-i="2"><span class="lg">rocambole de morango</span><span class="ct">rocambole</span></button>
+    <button class="pil" aria-pressed="false" data-i="3"><span class="lg">bolo com suspiros</span><span class="ct">suspiros</span></button>
+    <button class="pil" aria-pressed="false" data-i="4"><span class="lg">bolo de biscoito</span><span class="ct">biscoito</span></button>
    </div>
 
    <div class="chamada">
@@ -287,18 +310,23 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  <div class="sobre">
   <div class="tit surge"><i>pra sua festa</i><span>encomendas para festa em Biguaçu</span><p>Aniversário, café da manhã da firma, reunião de família. Conta o que precisa e a gente prepara com carinho.</p></div>
   <div class="cats">
-   <article class="cat surge"><figure><img src="bolo.webp" alt="Bolos decorados com morangos" width="800" height="1000" loading="lazy"><figcaption>Foto: Padaria Sonho Meu, no Google</figcaption></figure><div><h3>Bolos de aniversário</h3><p>Bolo de aniversário em Biguaçu, do tamanho da sua festa.</p><small>Consulte sabores e valores</small></div></article>
+   <article class="cat surge"><figure class="rec"><img src="c-suspiro.webp" alt="Bolo branco com suspiros e morangos" width="820" height="800" loading="lazy"></figure><div><h3>Bolos de aniversário</h3><p>Bolo de aniversário em Biguaçu, do tamanho da sua festa.</p><small>Consulte sabores e valores</small></div></article>
    <article class="cat surge"><figure class="sem" aria-hidden="true"><span>salgados</span></figure><div><h3>Salgados para festa</h3><p>As comidinhas da casa, em quantidade para receber todo mundo.</p><small>Consulte sabores e valores</small></div></article>
    <article class="cat surge"><figure><img src="doces.webp" alt="Cupcakes coloridos" width="800" height="1067" loading="lazy"><figcaption>Foto: Janaina Rocha de Faria, no Google</figcaption></figure><div><h3>Doces para festa</h3><p>Para a mesa de doces, com orelha de gato e tudo.</p><small>Consulte sabores e valores</small></div></article>
    <article class="cat surge"><figure class="sem" aria-hidden="true"><span>pães</span></figure><div><h3>Pães e café da manhã</h3><p>Pães caseiros e recheados para eventos e cestas de café da manhã.</p><small>Consulte opções e valores</small></div></article>
   </div>
-  <div class="dia">
-   <figure class="surge"><img src="orelha.webp" alt="Orelha de gato" width="1000" height="1000" loading="lazy"><figcaption><b>Orelha de gato</b><small>Foto: Padaria Sonho Meu, no Google</small></figcaption></figure>
-   <figure class="surge"><img src="p2.webp" alt="Bolo de cookies" width="800" height="1067" loading="lazy"><figcaption><b>Bolos</b><small>Foto: Janaina Rocha de Faria, no Google</small></figcaption></figure>
-   <figure class="surge"><img src="p5.webp" alt="Comidinhas da padaria" width="800" height="800" loading="lazy"><figcaption><b>Comidinhas</b><small>Foto: Padaria Sonho Meu, no Google</small></figcaption></figure>
-   <figure class="surge"><img src="p4.webp" alt="Doce da casa" width="800" height="1000" loading="lazy"><figcaption><b>Doces da casa</b><small>Foto: Padaria Sonho Meu, no Google</small></figcaption></figure>
+  <div class="vitr-cab"><p class="todo" style="margin:0">arraste e escolha o seu</p><div class="setas"><button type="button" class="seta" data-d="-1" aria-label="Anterior">&larr;</button><button type="button" class="seta" data-d="1" aria-label="Próximo">&rarr;</button></div></div>
+  <div class="vit" id="vit" tabindex="0" aria-label="Vitrine de bolos e doces">
+   <article class="vc"><div class="vimg"><img src="c-suspiro.webp" alt="Bolo com suspiros" loading="lazy" width="820" height="760"></div><h3>Bolo com suspiros</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo com suspiros">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-red-velvet.webp" alt="Red velvet com morangos" loading="lazy" width="820" height="760"></div><h3>Red velvet com morangos</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Red velvet com morangos">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-chocolate.webp" alt="Bolo de chocolate" loading="lazy" width="820" height="760"></div><h3>Bolo de chocolate</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo de chocolate">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-oreo.webp" alt="Bolo de biscoito" loading="lazy" width="820" height="760"></div><h3>Bolo de biscoito</h3><button class="quero" type="button" data-item="Bolo de aniversário" data-nome="Bolo de biscoito">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-rocambole.webp" alt="Rocambole de morango" loading="lazy" width="820" height="760"></div><h3>Rocambole de morango</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Rocambole de morango">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-torta-bolacha.webp" alt="Torta de bolacha" loading="lazy" width="820" height="760"></div><h3>Torta de bolacha</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Torta de bolacha">quero esse</button></article>
+   <article class="vc"><div class="vimg"><img src="c-banana.webp" alt="Torta de banana" loading="lazy" width="820" height="760"></div><h3>Torta de banana</h3><button class="quero" type="button" data-item="Doces para festa" data-nome="Torta de banana">quero esse</button></article>
+   <article class="vc"><div class="vimg foto"><img src="orelha.webp" alt="Orelha de gato" loading="lazy" width="820" height="760"></div><h3>Orelha de gato</h3><button class="quero" type="button" data-item="Orelha de gato de massa de sonho" data-nome="Orelha de gato">quero esse</button></article>
   </div>
-  <p class="todo">e todo dia: pães caseiros e pães recheados, fresquinhos</p>
+  <p class="todo">e todo dia: pães caseiros e pães recheados, fresquinhos. Consulte sabores e valores.</p>
  </div>
 </section>
 
@@ -382,6 +410,23 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  var tk=false,flut=document.getElementById('flut');
  function rola(){tk=false;troca();flut.classList.toggle('on',scrollY>hero.offsetHeight-innerHeight*.5)}
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(rola)}},{passive:true});addEventListener('resize',rola);rola();
+
+ // bolo do topo: toque troca, mouse inclina
+ var palco=document.getElementById('palco');
+ palco.addEventListener('click',function(){var i=(atual+1)%sls.length;scrollTo({top:faixa()*((i+.5)/sls.length),behavior:'smooth'})});
+ if(matchMedia('(hover:hover)').matches){document.querySelector('.cartao').addEventListener('pointermove',function(e){var r=palco.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;palco.style.setProperty('--ry',(x*14)+'deg');palco.style.setProperty('--rx',(-y*10)+'deg')});
+  document.querySelector('.cartao').addEventListener('pointerleave',function(){palco.style.setProperty('--ry','0deg');palco.style.setProperty('--rx','0deg')})}
+ // vitrine arrastável
+ var vit=document.getElementById('vit'),ini=null,sx=0,mov=false;
+ vit.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.target.closest('button'))return;ini=e.clientX;sx=vit.scrollLeft;mov=false;vit.classList.add('arr')});
+ addEventListener('pointermove',function(e){if(ini===null)return;var d=e.clientX-ini;if(Math.abs(d)>4)mov=true;vit.scrollLeft=sx-d});
+ addEventListener('pointerup',function(){if(ini===null)return;ini=null;vit.classList.remove('arr')});
+ document.querySelectorAll('.seta').forEach(function(b){b.addEventListener('click',function(){vit.scrollBy({left:+b.dataset.d*(vit.querySelector('.vc').offsetWidth+16),behavior:'smooth'})})});
+ document.querySelectorAll('.quero').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.quero').forEach(function(x){x.classList.remove('ok')});b.classList.add('ok');
+  var r=document.querySelector('input[name=item][value="'+b.dataset.item+'"]');if(r)r.checked=true;
+  var o=document.getElementById('obs');o.value='Vi no site: '+b.dataset.nome;
+  setTimeout(function(){document.getElementById('pedido').scrollIntoView({behavior:'smooth'})},350)})});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.surge').forEach(function(el){io.observe(el)});
  var ZAP='5548988610005',$=function(id){return document.getElementById(id)},data=$('data'),aviso=$('aviso');
