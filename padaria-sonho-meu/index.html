@@ -147,13 +147,15 @@ fieldset{border:0;min-width:0}
 .tipos label{font:600 14.5px/1.2 var(--sans);cursor:pointer}
 .tipos input{position:absolute;opacity:0}
 .tipos span{display:block;padding:10px 15px;border-radius:999px;border:1.5px solid var(--brasa);color:var(--brasa);background:var(--creme);transition:.2s}
+.dica{font:600 13px var(--sans);opacity:.6;white-space:nowrap}
 .tipos input:checked+span{background:var(--brasa);color:var(--creme);transform:rotate(-2deg)}
 .linha{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}
 .linha label{white-space:nowrap}
 .papel input[type=text],.papel input[type=date],.papel textarea{flex:1 1 150px;min-width:0;width:100%;font:700 26px/52px var(--mao);color:var(--brasa);background:transparent;border:0;border-bottom:2px dashed transparent;outline:0;padding:0 4px;border-radius:0}
 .papel input:focus,.papel textarea:focus{border-bottom:2px solid var(--brasa);background:rgb(247 223 192/.5)}
 .papel input::placeholder,.papel textarea::placeholder{color:rgb(43 18 6/.32);font-weight:500}
-.papel input[type=date]{flex:0 1 210px}
+.papel input[type=date]{flex:0 1 210px;-webkit-appearance:none;appearance:none;min-height:52px;min-width:170px;display:block;text-align:left}
+.papel input[type=date]::-webkit-date-and-time-value{text-align:left}
 .papel textarea{height:104px;resize:none;border-bottom:0}
 .aviso{font:600 14px/1.4 var(--sans)!important;color:var(--brasa2)!important;min-height:1em;margin-top:6px}
 .fim{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
@@ -337,15 +339,15 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  <form class="papel surge" id="form" novalidate>
   <p class="oi">Oi, Sonho Meu!</p>
   <fieldset>
-   <legend>Quero encomendar:</legend>
+   <legend>Quero encomendar: <small class="dica">(pode marcar vários)</small></legend>
    <div class="tipos">
-    <label><input type="radio" name="item" value="Bolo de aniversário"><span>bolo de aniversário</span></label>
-    <label><input type="radio" name="item" value="Salgados para festa"><span>salgados</span></label>
-    <label><input type="radio" name="item" value="Doces para festa"><span>doces</span></label>
-    <label><input type="radio" name="item" value="Orelha de gato de massa de sonho"><span>orelha de gato</span></label>
-    <label><input type="radio" name="item" value="Pães para evento"><span>pães para evento</span></label>
-    <label><input type="radio" name="item" value="Cesta de café da manhã"><span>cesta de café da manhã</span></label>
-    <label><input type="radio" name="item" value="Outro"><span>outro</span></label>
+    <label><input type="checkbox" name="item" value="Bolo de aniversário"><span>bolo de aniversário</span></label>
+    <label><input type="checkbox" name="item" value="Salgados para festa"><span>salgados</span></label>
+    <label><input type="checkbox" name="item" value="Doces para festa"><span>doces</span></label>
+    <label><input type="checkbox" name="item" value="Orelha de gato de massa de sonho"><span>orelha de gato</span></label>
+    <label><input type="checkbox" name="item" value="Pães para evento"><span>pães para evento</span></label>
+    <label><input type="checkbox" name="item" value="Cesta de café da manhã"><span>cesta de café da manhã</span></label>
+    <label><input type="checkbox" name="item" value="Outro"><span>outro</span></label>
    </div>
   </fieldset>
   <div class="linha"><label for="qtd">Para quantos:</label><input type="text" id="qtd" placeholder="30 pessoas, 2 dúzias..."></div>
@@ -409,7 +411,7 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
   sls.forEach(function(e,k){e.classList.toggle('on',k===i);e.classList.toggle('foi',k<i)});pils.forEach(function(e,k){e.setAttribute('aria-pressed',k===i)})}
  pils.forEach(function(b){b.addEventListener('click',function(){scrollTo({top:faixa()*((+b.dataset.i+.5)/sls.length),behavior:'smooth'})})});
  var tk=false,flut=document.getElementById('flut');
- function rola(){tk=false;troca();flut.classList.toggle('on',scrollY>hero.offsetHeight-innerHeight*.5)}
+ function rola(){tk=false;troca();var pr=document.getElementById('form').getBoundingClientRect();flut.classList.toggle('on',scrollY>hero.offsetHeight-innerHeight*.5&&!(pr.top<innerHeight&&pr.bottom>0))}
  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(rola)}},{passive:true});addEventListener('resize',rola);rola();
 
  // bolo do topo: toque troca, mouse inclina
@@ -424,9 +426,9 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  addEventListener('pointerup',function(){if(ini===null)return;ini=null;vit.classList.remove('arr')});
  document.querySelectorAll('.seta').forEach(function(b){b.addEventListener('click',function(){vit.scrollBy({left:+b.dataset.d*(vit.querySelector('.vc').offsetWidth+16),behavior:'smooth'})})});
  document.querySelectorAll('.quero').forEach(function(b){b.addEventListener('click',function(){
-  document.querySelectorAll('.quero').forEach(function(x){x.classList.remove('ok')});b.classList.add('ok');
+  b.classList.add('ok');
   var r=document.querySelector('input[name=item][value="'+b.dataset.item+'"]');if(r)r.checked=true;
-  var o=document.getElementById('obs');o.value='Vi no site: '+b.dataset.nome;
+  var o=document.getElementById('obs'),t='Vi no site: '+b.dataset.nome;if(o.value.indexOf(b.dataset.nome)<0)o.value=o.value?o.value+', '+b.dataset.nome:t;
   setTimeout(function(){document.getElementById('pedido').scrollIntoView({behavior:'smooth'})},350)})});
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.12});
  document.querySelectorAll('.surge').forEach(function(el){io.observe(el)});
@@ -437,14 +439,14 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
  data.addEventListener('change',function(){aviso.textContent=data.value&&dom(data.value)?'Aos domingos a padaria fica fechada. Escolha outro dia, por favor.':''});
  $('form').addEventListener('submit',function(e){
   e.preventDefault();
-  var it=document.querySelector('input[name=item]:checked'),qtd=$('qtd').value.trim(),dv=data.value;
-  if(!it){aviso.textContent='Escolha o que você quer encomendar.';return}
+  var its=[].slice.call(document.querySelectorAll('input[name=item]:checked')).map(function(x){return x.value}),qtd=$('qtd').value.trim(),dv=data.value;
+  if(!its.length){aviso.textContent='Marque o que você quer encomendar.';return}
   if(!qtd){aviso.textContent='Diga a quantidade ou o número de pessoas.';$('qtd').focus();return}
   if(!dv||dv<data.min){aviso.textContent='Escolha a data, a partir de hoje.';data.focus();return}
   if(dom(dv)){aviso.textContent='Aos domingos a padaria fica fechada. Escolha outro dia, por favor.';data.focus();return}
   aviso.textContent='';
   var d=dv.split('-'),modo=document.querySelector('input[name=modo]:checked').value,nome=$('nome').value.trim(),obs=$('obs').value.trim();
-  var l=['Olá, Padaria Sonho Meu! Quero fazer uma encomenda.','','Pedido: '+it.value,'Quantidade: '+qtd,'Data: '+d[2]+'/'+d[1]+'/'+d[0],'Forma: '+modo];
+  var l=['Olá, Padaria Sonho Meu! Quero fazer uma encomenda.','','Pedido: '+its.join(', '),'Quantidade: '+qtd,'Data: '+d[2]+'/'+d[1]+'/'+d[0],'Forma: '+modo];
   if(obs)l.push('Detalhes: '+obs);
   if(nome)l.push('','Meu nome: '+nome);
   window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
