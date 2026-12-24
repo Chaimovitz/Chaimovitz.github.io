@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Padaria Sonho Meu · Padaria em Biguaçu, bolos e encomendas para festa</title>
+<meta name="description" content="Padaria em Biguaçu com pães caseiros, orelha de gato de massa de sonho, bolos de aniversário e encomendas para festa. Nota 4,9 no Google. Peça pelo WhatsApp.">
+<meta property="og:title" content="Padaria Sonho Meu · Biguaçu">
+<meta property="og:description" content="Da porta em porta até a padaria. Pães caseiros, bolos e encomendas para festa em Biguaçu.">
+<meta name="theme-color" content="#3a2216">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Padaria Sonho Meu","telephone":"+55 48 98861-0005","address":{"@type":"PostalAddress","streetAddress":"R. Júlio Teodoro Martins, 2390 (fundos)","addressLocality":"Biguaçu","addressRegion":"SC","addressCountry":"BR"},"openingHours":"Mo-Sa 06:30-19:00","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"88"}}</script>
+<style>
+:root{--creme:#fbf3e6;--creme2:#f4e6cf;--massa:#e9c58f;--dourado:#c9822b;--dourado2:#a9661a;--cacau:#3a2216;--cacau2:#5b3a28;--rosa:#e8a6a0;--verde:#1f8f4e;--tx2:#6e5444;
+--mao:"Caveat",cursive;--tit:"Young Serif",Georgia,serif;--txt:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--creme);color:var(--cacau);font:400 17px/1.6 var(--txt);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 32px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--cacau);color:var(--creme);font:900 16px var(--txt);padding:15px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.zap{background:var(--verde);color:#fff}
+.btn.linha{background:transparent;color:var(--cacau);box-shadow:inset 0 0 0 2px var(--cacau)}
+.btn svg{width:20px;height:20px;flex:none}
+.mao{font:700 clamp(24px,3vw,30px)/1 var(--mao);color:var(--dourado2)}
+/* topo */
+.topo{position:sticky;top:0;z-index:40;background:rgb(251 243 230/.93);backdrop-filter:blur(8px);border-bottom:1px solid rgb(58 34 22/.08)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.selo{width:42px;height:42px;border-radius:50%;background:var(--cacau);color:var(--massa);display:grid;place-items:center;font:400 19px var(--tit)}
+.marca b{display:block;font:400 21px/1 var(--tit)}
+.marca small{font-size:12px;color:var(--tx2);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.topo nav{display:flex;align-items:center;gap:26px;font-weight:700;font-size:15px}
+.topo nav a{text-decoration:none}.topo nav a:not(.btn):hover{color:var(--dourado2)}
+.topo nav .btn{padding:10px 18px;font-size:15px}
+/* hero */
+.hero{padding:56px 0 70px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.onde{display:inline-flex;align-items:center;gap:8px;background:var(--creme2);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+h1{font:400 clamp(42px,6vw,74px)/1.02 var(--tit);letter-spacing:-.02em;margin:18px 0 18px}
+h1 em{font-style:normal;color:var(--dourado2)}
+.sub{font-size:clamp(17px,1.8vw,20px);color:var(--tx2);max-width:42ch;margin-bottom:28px}
+.acoes{display:flex;flex-wrap:wrap;gap:12px}
+.nota{display:flex;align-items:center;gap:12px;margin-top:28px;font-weight:700;color:var(--tx2);text-decoration:none}
+.nota b{font:400 34px var(--tit);color:var(--cacau)}
+.estrelas{color:var(--dourado);letter-spacing:2px;font-size:18px}
+.estrela{position:relative}
+.estrela figure{border-radius:200px 200px 28px 28px;overflow:hidden;aspect-ratio:4/5;background:var(--massa);box-shadow:0 30px 60px -30px rgb(58 34 22/.5)}
+.estrela figure img{width:100%;height:100%;object-fit:cover}
+.etiqueta{position:absolute;left:-28px;bottom:36px;background:#fff;border-radius:20px;padding:16px 20px;max-width:290px;box-shadow:0 18px 40px -18px rgb(58 34 22/.45);transform:rotate(-2deg)}
+.etiqueta .mao{font-size:24px;color:var(--dourado2)}
+.etiqueta strong{display:block;font:400 20px/1.2 var(--tit);margin:2px 0 6px}
+.etiqueta q{font-size:14px;color:var(--tx2);font-style:italic}
+.etiqueta small{display:block;font-size:12px;color:var(--tx2);margin-top:4px;font-weight:700}
+.cred{font-size:11px;color:var(--tx2);opacity:.75;margin-top:8px;text-align:right}
+/* faixa */
+.faixa{background:var(--cacau);color:var(--creme)}
+.faixa .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 40px;padding:16px 0;font-weight:700;font-size:15px}
+.faixa span{display:flex;align-items:center;gap:8px}
+.faixa i{font-style:normal;color:var(--massa)}
+/* secoes */
+.sec{padding:96px 0}
+.cab{max-width:640px;margin-bottom:44px}
+.cab.centro{text-align:center;margin-inline:auto}
+.cab h2{font:400 clamp(34px,4.6vw,54px)/1.06 var(--tit);letter-spacing:-.02em;margin-top:6px}
+.cab p.l{color:var(--tx2);margin-top:12px;font-size:18px}
+/* encomendas */
+.enc{background:var(--creme2)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+.cat{background:#fff;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.cat figure{aspect-ratio:4/3;background:var(--massa);overflow:hidden}
+.cat figure img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.cat:hover figure img{transform:scale(1.05)}
+.cat div{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1}
+.cat h3{font:400 22px/1.15 var(--tit)}
+.cat p{font-size:15px;color:var(--tx2);margin:6px 0 12px;flex:1}
+.cat small{font-size:13px;font-weight:700;color:var(--dourado2)}
+.cat figure{position:relative}.cat figcaption{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;text-shadow:0 1px 3px #000}
+.cat .sem{display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#f6dcae,var(--massa) 60%,#d9a865)}
+.cat .sem span{font:700 clamp(40px,5vw,56px)/1 var(--mao);color:var(--cacau2);transform:rotate(-6deg)}
+.tb{margin-top:22px;text-align:center;color:var(--tx2);font-size:17px}.tb b{color:var(--cacau)}
+.pedido{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;background:var(--cacau);color:var(--creme);border-radius:32px;padding:48px;align-items:start}
+.pedido h3{font:400 clamp(30px,3.6vw,42px)/1.08 var(--tit)}
+.pedido .mao{color:var(--massa)}
+.pedido .info p{color:#e3d2bd;margin-top:14px}
+.passos{list-style:none;margin-top:22px;display:grid;gap:10px}
+.passos li{display:flex;gap:12px;align-items:flex-start;color:#f1e4d3}
+.passos b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--massa);color:var(--cacau);display:grid;place-items:center;font-size:14px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:700;color:#f1e4d3}
+label.w{grid-column:1/-1}
+input,select,textarea{font:400 16px var(--txt);color:var(--cacau);background:var(--creme);border:2px solid transparent;border-radius:14px;padding:13px 14px;width:100%;min-width:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--massa)}
+textarea{resize:vertical;min-height:84px}
+.modo{display:flex;gap:10px;grid-column:1/-1}
+.modo label{flex:1;display:flex;align-items:center;gap:10px;background:rgb(255 255 255/.08);border-radius:14px;padding:13px 14px;cursor:pointer}
+.modo input{width:auto;accent-color:var(--massa)}
+.aviso{grid-column:1/-1;font-size:14px;color:var(--rosa);min-height:1em}
+form .btn{grid-column:1/-1;padding:17px}
+/* produtos */
+.prods{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-auto-rows:260px;gap:16px}
+.pr{position:relative;border-radius:24px;overflow:hidden;background:var(--massa)}
+.pr img{width:100%;height:100%;object-fit:cover}
+.pr.grande{grid-row:span 2}
+.pr div{position:absolute;inset:auto 0 0;padding:44px 20px 18px;background:linear-gradient(transparent,rgb(40 22 12/.85));color:#fff}
+.pr h3{font:400 22px/1.1 var(--tit)}
+.pr p{font-size:14px;opacity:.9}
+.pr small{position:absolute;top:10px;right:12px;font-size:10px;color:#fff;opacity:.8;text-shadow:0 1px 3px #000}
+/* historia */
+.hist .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.hist figure{border-radius:28px;overflow:hidden;aspect-ratio:4/3;background:var(--massa);transform:rotate(-1.5deg)}
+.hist figure img{width:100%;height:100%;object-fit:cover}
+.linha-t{list-style:none;margin-top:28px;border-left:2px dashed var(--massa);padding-left:24px;display:grid;gap:20px}
+.linha-t li{position:relative}
+.linha-t li::before{content:"";position:absolute;left:-32px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--dourado);box-shadow:0 0 0 4px var(--creme)}
+.linha-t h3{font:400 20px var(--tit)}
+.linha-t p{color:var(--tx2);font-size:16px}
+.fala{margin-top:28px;font:700 clamp(26px,3vw,32px)/1.15 var(--mao);color:var(--cacau2)}
+/* avaliacoes */
+.aval{background:var(--cacau);color:var(--creme)}
+.aval .cab p.l{color:#e3d2bd}
+.aval .mao{color:var(--massa)}
+.placar{display:flex;align-items:center;justify-content:center;gap:16px;margin:-16px 0 40px;flex-wrap:wrap}
+.placar b{font:400 64px/1 var(--tit)}
+.placar .estrelas{font-size:24px;color:var(--massa)}
+.placar span{color:#e3d2bd;font-weight:700}
+.revs{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.rev{background:rgb(255 255 255/.06);border:1px solid rgb(255 255 255/.1);border-radius:22px;padding:24px;grid-column:span 2;display:flex;flex-direction:column}
+.rev.d{grid-column:span 3;background:var(--creme);color:var(--cacau)}
+.rev.d p{color:var(--cacau);font-size:19px}
+.rev .estrelas{color:var(--massa);font-size:15px}
+.rev.d .estrelas{color:var(--dourado)}
+.rev p{margin:10px 0 16px;flex:1;color:#f1e4d3}
+.rev cite{font-style:normal;font-weight:900;font-size:14px}
+.rev cite small{display:block;font-weight:400;opacity:.7}
+.mais{text-align:center;margin-top:32px}
+.mais .btn{background:var(--massa);color:var(--cacau)}
+/* visite */
+.vis .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.cartao{background:#fff;border-radius:28px;padding:36px;box-shadow:0 24px 50px -30px rgb(58 34 22/.4)}
+.cartao h3{font:400 24px var(--tit);margin-bottom:6px}
+.cartao dl{display:grid;gap:18px;margin:22px 0 26px}
+.cartao dt{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--dourado2)}
+.cartao dd{font-size:17px}
+.cartao .acoes .btn{flex:1}
+footer{padding:36px 0 110px;text-align:center;font-size:14px;color:var(--tx2)}
+footer b{font:400 20px var(--tit);color:var(--cacau);display:block;margin-bottom:4px}
+/* zap fixo */
+.flut{position:fixed;right:18px;bottom:18px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--verde);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgb(0 0 0/.45)}
+.flut svg{width:32px;height:32px}
+.barra{display:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.rv.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:960px){
+ .hero .wrap,.hist .wrap,.vis .wrap,.pedido{grid-template-columns:1fr}
+ .cats{grid-template-columns:1fr 1fr}
+ .prods{grid-template-columns:1fr 1fr;grid-auto-rows:220px}
+ .pr.grande{grid-column:span 2;grid-row:span 1}
+ .revs{grid-template-columns:1fr 1fr}
+ .rev,.rev.d{grid-column:span 1}
+ .rev.d:first-child{grid-column:1/-1}
+ .hist figure{max-width:460px}
+}
+@media (max-width:720px){
+ .topo nav a:not(.btn){display:none}
+ .hero{padding:28px 0 56px}
+ .estrela{margin:0 8px}
+ .etiqueta{left:-8px;bottom:20px;max-width:250px}
+ .sec{padding:72px 0}
+ .cats{grid-template-columns:1fr}
+ .cat{flex-direction:row}
+ .cat figure{width:38%;aspect-ratio:auto;flex:none}
+ .cat div{padding:16px}
+ .cat h3{font-size:19px}
+ .pedido{padding:28px 20px;border-radius:24px}
+ form{grid-template-columns:1fr}
+ .revs{grid-template-columns:1fr}
+ .rev.d:first-child{grid-column:auto}
+ .prods{grid-auto-rows:190px}
+ .cartao{padding:26px 22px}
+ .flut{display:none}
+ .barra{display:flex;position:fixed;inset:auto 0 0;z-index:50;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgb(251 243 230/.96);backdrop-filter:blur(8px);border-top:1px solid rgb(58 34 22/.1)}
+ .barra .btn{flex:1;padding:14px 10px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="topo">
+ <div class="wrap">
+  <a class="marca" href="#inicio" aria-label="Padaria Sonho Meu, início"><span class="selo" aria-hidden="true">S</span><span><b>Sonho Meu</b><small>Padaria · Biguaçu</small></span></a>
+  <nav aria-label="Principal">
+   <a href="#encomendas">Encomendas</a><a href="#historia">Nossa história</a><a href="#avaliacoes">Avaliações</a><a href="#visite">Visite</a>
+   <a class="btn zap" href="https://wa.me/5548988610005" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+ </div>
+</header>
+
+<main id="inicio">
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <span class="onde">Padaria em Biguaçu · SC</span>
+   <h1>Feito com <em>carinho</em>, desde a porta de casa.</h1>
+   <p class="sub">Pães caseiros, bolos e a nossa famosa orelha de gato de massa de sonho. Fazemos encomendas para o seu aniversário e a sua festa.</p>
+   <div class="acoes">
+    <a class="btn" href="#encomendas">Fazer encomenda</a>
+    <a class="btn linha" href="#produtos">Ver o que tem hoje</a>
+   </div>
+   <a class="nota" href="https://search.google.com/local/reviews?placeid=ChIJf4_NIRRMJ5URpDFZsqtQRLI" target="_blank" rel="noopener"><b>4,9</b><span><span class="estrelas" aria-hidden="true">★★★★★</span><br>88 avaliações no Google</span></a>
+  </div>
+  <div class="estrela rv">
+   <figure><img src="orelha.webp" alt="Orelha de gato de massa de sonho da Padaria Sonho Meu" width="1000" height="1000" fetchpriority="high"></figure>
+   <div class="etiqueta">
+    <span class="mao">a estrela da casa</span>
+    <strong>Orelha de gato de massa de sonho</strong>
+    <q>minha maior perdição</q>
+    <small>juliana monteiro, no Google</small>
+   </div>
+   <p class="cred">Foto: Padaria Sonho Meu, no Google</p>
+  </div>
+ </div>
+</section>
+
+<div class="faixa"><div class="wrap">
+ <span><i>●</i> Segunda a sábado, das 6h30 às 19h</span>
+ <span><i>●</i> R. Júlio Teodoro Martins, 2390 (fundos), Biguaçu</span>
+ <span><i>●</i> Encomendas pelo WhatsApp</span>
+</div></div>
+
+<section class="sec enc" id="encomendas">
+ <div class="wrap">
+  <div class="cab">
+   <span class="mao">para a sua festa</span>
+   <h2>Encomendas para festa em Biguaçu</h2>
+   <p class="l">Aniversário, café da manhã da firma, reunião de família. Conta pra gente o que precisa e a gente prepara com carinho.</p>
+  </div>
+  <div class="cats">
+   <article class="cat rv"><figure><img src="bolo.webp" alt="Bolos decorados com morangos da Padaria Sonho Meu" width="800" height="1000" loading="lazy"><figcaption>Foto: Padaria Sonho Meu, no Google</figcaption></figure><div><h3>Bolos de aniversário</h3><p>Bolo de aniversário em Biguaçu, feito para o tamanho da sua festa.</p><small>Consulte sabores e valores</small></div></article>
+   <article class="cat rv"><figure class="sem" aria-hidden="true"><span>salgados</span></figure><div><h3>Salgados para festa</h3><p>As comidinhas da casa, em quantidade para receber todo mundo.</p><small>Consulte sabores e valores</small></div></article>
+   <article class="cat rv"><figure><img src="doces.webp" alt="Cupcakes coloridos da Padaria Sonho Meu" width="800" height="1067" loading="lazy"><figcaption>Foto: Janaina Rocha de Faria, no Google</figcaption></figure><div><h3>Doces e orelha de gato</h3><p>Para a mesa de doces ou para adoçar o café da tarde.</p><small>Consulte sabores e valores</small></div></article>
+   <article class="cat rv"><figure class="sem" aria-hidden="true"><span>pães</span></figure><div><h3>Pães e café da manhã</h3><p>Pães caseiros e recheados para eventos e cestas de café da manhã.</p><small>Consulte opções e valores</small></div></article>
+  </div>
+
+  <div class="pedido rv" id="pedido">
+   <div class="info">
+    <span class="mao">em 1 minuto</span>
+    <h3>Monte seu pedido e mande pelo WhatsApp</h3>
+    <p>Preencha, toque no botão e a mensagem chega pronta pra gente. Respondemos com sabores, valores e disponibilidade.</p>
+    <ol class="passos">
+     <li><b>1</b>Diga o que você quer e para quantas pessoas.</li>
+     <li><b>2</b>Escolha a data e se vai retirar ou receber.</li>
+     <li><b>3</b>Envie no WhatsApp e combine o resto com a gente.</li>
+    </ol>
+   </div>
+   <form id="form" novalidate>
+    <label class="w">O que você quer encomendar?
+     <select id="item" required>
+      <option value="">Escolha uma opção</option>
+      <option>Bolo de aniversário</option>
+      <option>Salgados para festa</option>
+      <option>Doces para festa</option>
+      <option>Orelha de gato de massa de sonho</option>
+      <option>Pães para evento</option>
+      <option>Cesta de café da manhã</option>
+      <option>Outro (explico abaixo)</option>
+     </select>
+    </label>
+    <label>Quantidade ou nº de pessoas<input id="qtd" type="text" inputmode="numeric" placeholder="Ex.: 30 pessoas" required></label>
+    <label>Para quando?<input id="data" type="date" required></label>
+    <div class="modo" role="radiogroup" aria-label="Retirada ou entrega">
+     <label><input type="radio" name="modo" value="Retirada na padaria" checked> Retiro na padaria</label>
+     <label><input type="radio" name="modo" value="Entrega"> Quero entrega</label>
+    </div>
+    <label class="w">Seu nome<input id="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+    <label class="w">Detalhes (opcional)<textarea id="obs" placeholder="Sabor, tema da festa, bairro para entrega..."></textarea></label>
+    <p class="aviso" id="aviso" aria-live="polite"></p>
+    <button class="btn zap" type="submit"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Enviar pedido no WhatsApp</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="produtos">
+ <div class="wrap">
+  <div class="cab">
+   <span class="mao">todo dia, fresquinho</span>
+   <h2>O que sai do nosso forno</h2>
+   <p class="l">Desde o primeiro pão vendido de porta em porta, o cardápio foi crescendo com o pedido de quem prova.</p>
+  </div>
+  <div class="prods">
+   <article class="pr grande rv"><img src="orelha.webp" alt="Orelha de gato de massa de sonho" loading="lazy" width="1000" height="1000"><div><h3>Orelha de gato</h3><p>De massa de sonho. A mais pedida da casa.</p></div><small>Foto: Padaria Sonho Meu, no Google</small></article>
+   <article class="pr rv"><img src="p2.webp" alt="Bolo de cookies com creme" loading="lazy" width="800" height="1067"><div><h3>Bolos</h3><p>Pro café da tarde ou pra festa.</p></div><small>Foto: Janaina Rocha de Faria, no Google</small></article>
+   <article class="pr rv"><img src="p3.webp" alt="Torta de chocolate" loading="lazy" width="405" height="720"><div><h3>Tortas</h3><p>Pra adoçar a sobremesa.</p></div><small>Foto: Padaria Sonho Meu, no Google</small></article>
+   <article class="pr rv"><img src="p4.webp" alt="Doce de chocolate com coração de massa de sonho" loading="lazy" width="800" height="1000"><div><h3>Doces da casa</h3><p>Feitos com carinho, como dizem os clientes.</p></div><small>Foto: Padaria Sonho Meu, no Google</small></article>
+   <article class="pr rv"><img src="p5.webp" alt="Comidinhas da Padaria Sonho Meu" loading="lazy" width="800" height="800"><div><h3>Comidinhas</h3><p>Sempre com variedade.</p></div><small>Foto: Padaria Sonho Meu, no Google</small></article>
+  </div>
+  <p class="tb">E todo dia: <b>pães caseiros</b>, <b>pães recheados</b> e o que mais sair do forno.</p>
+ </div>
+</section>
+
+<section class="sec hist" id="historia">
+ <div class="wrap">
+  <div class="rv"><figure><img src="historia.webp" alt="Fachada da Padaria Sonho Meu em Biguaçu" loading="lazy" width="1400" height="788"></figure><p class="cred">Foto: Padaria Sonho Meu, no Google</p></div>
+  <div>
+   <span class="mao">nossa história</span>
+   <h2 class="cab" style="margin:6px 0 0;font:400 clamp(34px,4.6vw,54px)/1.06 var(--tit);letter-spacing:-.02em">Da porta em porta até a padaria</h2>
+   <ol class="linha-t">
+    <li class="rv"><h3>Pães feitos em casa</h3><p>Quando o marido ficou desempregado, ela começou a fazer pães caseiros e a vender de porta em porta. Depois vieram o bolo, a orelhinha de gato e os pães recheados.</p></li>
+    <li class="rv"><h3>Quinze dias de coragem</h3><p>O sonho sempre foi ter o próprio negócio. Em plena pandemia, o marido achou esta padaria à venda. Ela foi conversar com o dono, com a cara e a coragem, e ele deu 15 dias. Com a ajuda do cunhado, começaram.</p></li>
+    <li class="rv"><h3>Seis anos de fé</h3><p>No começo teve muito choro. Hoje, com fé, são 6 anos de padaria, e a mesma vontade de fazer tudo com carinho.</p></li>
+   </ol>
+   <p class="fala">"Você quer vender, eu quero comprar."</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec aval" id="avaliacoes">
+ <div class="wrap">
+  <div class="cab centro">
+   <span class="mao">quem prova, volta</span>
+   <h2>O que dizem os clientes</h2>
+  </div>
+  <div class="placar"><b>4,9</b><span class="estrelas" aria-hidden="true">★★★★★</span><span>88 avaliações no Google</span></div>
+  <div class="revs">
+   <blockquote class="rev d rv"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>Sabe aquele comércio que você é tão bem tratado que vira amigo em pouco tempo? É essa padaria, bem atendimento, preço justo e comidinhas saborosas! Recomendo a orelha de gato de massa de sonho, minha maior perdição</p><cite>juliana monteiro<small>Avaliação no Google</small></cite></blockquote>
+   <blockquote class="rev d rv"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>Padaria maravilhosa! Tudo impecável, desde a variedade dos produtos deliciosos, até o ambiente. Ótima opção aqui na região para quem não abre mão de qualidade</p><cite>scheila cristina<small>Avaliação no Google</small></cite></blockquote>
+   <blockquote class="rev rv"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>Um excelente lugar, coisas gostosas feitas com carinho, e um ótimo atendimento</p><cite>Devanilda Vieira<small>Avaliação no Google</small></cite></blockquote>
+   <blockquote class="rev rv"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>Bom atendimento e sempre tem variedade!</p><cite>Vanesca Cabral<small>Avaliação no Google</small></cite></blockquote>
+   <blockquote class="rev rv"><span class="estrelas" aria-label="5 estrelas">★★★★★</span><p>Top atendimento, ótimo, tudo produto de qualidade</p><cite>Maria Cristina<small>Avaliação no Google</small></cite></blockquote>
+  </div>
+  <div class="mais"><a class="btn" href="https://search.google.com/local/reviews?placeid=ChIJf4_NIRRMJ5URpDFZsqtQRLI" target="_blank" rel="noopener">Ver todas no Google</a></div>
+ </div>
+</section>
+
+<section class="sec vis" id="visite">
+ <div class="wrap">
+  <div class="cab" style="margin:0">
+   <span class="mao">vem tomar um café</span>
+   <h2>Padaria de bairro, pertinho de você</h2>
+   <p class="l">Atendimento de quem vira amigo, como dizem os clientes. Passa aqui ou peça pelo WhatsApp.</p>
+  </div>
+  <div class="cartao rv">
+   <h3>Padaria Sonho Meu</h3>
+   <dl>
+    <div><dt>Endereço</dt><dd>R. Júlio Teodoro Martins, 2390 (fundos)<br>Biguaçu, SC</dd></div>
+    <div><dt>Horário</dt><dd>Segunda a sábado, das 6h30 às 19h<br>Domingo fechado</dd></div>
+    <div><dt>WhatsApp</dt><dd>(48) 98861-0005</dd></div>
+   </dl>
+   <div class="acoes">
+    <a class="btn zap" href="https://wa.me/5548988610005" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <a class="btn linha" href="https://www.google.com/maps/search/?api=1&amp;query=Padaria%20Sonho%20Meu%20Bigua%C3%A7u&amp;query_place_id=ChIJf4_NIRRMJ5URpDFZsqtQRLI" target="_blank" rel="noopener">Como chegar</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><b>Padaria Sonho Meu</b>Padaria em Biguaçu · pães caseiros, bolos e encomendas para festa<br>Fotos: Padaria Sonho Meu e Janaina Rocha de Faria, no Google</footer>
+
+<a class="flut" href="https://wa.me/5548988610005" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
+<div class="barra"><a class="btn" href="#pedido">Encomendar</a><a class="btn zap" href="https://wa.me/5548988610005" target="_blank" rel="noopener">WhatsApp</a></div>
+
+<script>
+const ZAP='5548988610005';
+const $=id=>document.getElementById(id);
+const data=$('data'),aviso=$('aviso');
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const amanha=new Date();amanha.setDate(amanha.getDate()+1);if(amanha.getDay()===0)amanha.setDate(amanha.getDate()+1);
+data.min=iso(new Date());data.value=iso(amanha);
+const domingo=v=>new Date(v+'T12:00').getDay()===0;
+data.addEventListener('change',()=>{aviso.textContent=data.value&&domingo(data.value)?'Aos domingos a padaria fica fechada. Escolha outro dia, por favor.':''});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const item=$('item').value,qtd=$('qtd').value.trim(),dv=data.value;
+ if(!item){aviso.textContent='Escolha o que você quer encomendar.';$('item').focus();return}
+ if(!qtd){aviso.textContent='Diga a quantidade ou o número de pessoas.';$('qtd').focus();return}
+ if(!dv||dv<data.min){aviso.textContent='Escolha uma data a partir de hoje.';data.focus();return}
+ if(domingo(dv)){aviso.textContent='Aos domingos a padaria fica fechada. Escolha outro dia, por favor.';data.focus();return}
+ aviso.textContent='';
+ const [a,m,d]=dv.split('-');
+ const modo=document.querySelector('input[name=modo]:checked').value;
+ const nome=$('nome').value.trim(),obs=$('obs').value.trim();
+ const l=['Olá, Padaria Sonho Meu! Quero fazer uma encomenda.','','Pedido: '+item,'Quantidade: '+qtd,'Data: '+d+'/'+m+'/'+a,'Forma: '+modo];
+ if(obs)l.push('Detalhes: '+obs);
+ if(nome)l.push('','Meu nome: '+nome);
+ window.open('https://wa.me/'+ZAP+'?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
+});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
