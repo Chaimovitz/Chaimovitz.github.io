@@ -163,11 +163,11 @@ fieldset{border:0;min-width:0}
 .fim small{font-size:13px;max-width:28ch;line-height:1.35}
 
 /* ---------- HISTÓRIA ---------- */
-.hist{overflow:hidden;background:var(--acucar);padding:30px 20px 80px;text-align:center;position:relative}
+.hist{overflow:hidden;background:#F8D5DA;padding:30px 20px 80px;text-align:center;position:relative}
 .hist>.onda{--c:var(--brasa);position:absolute;left:0;right:0;top:0;transform:rotate(180deg)}
 .hist .tit{margin:56px 0 30px}
-.fachada{max-width:560px;margin:0 auto 40px;transform:rotate(-2deg)}
-.fachada img{border-radius:999px 999px 24px 24px;border:6px solid var(--creme);aspect-ratio:4/3;object-fit:cover;width:100%;box-shadow:0 24px 40px -20px rgb(43 18 6/.5)}
+.fachada{max-width:980px;margin:-6% auto -4%}
+.fachada img{width:100%;height:auto;-webkit-mask:radial-gradient(ellipse 72% 70% at 50% 50%,#000 70%,transparent 100%);mask:radial-gradient(ellipse 72% 70% at 50% 50%,#000 70%,transparent 100%)}
 .fachada figcaption{font-size:11px;margin-top:8px;opacity:.7}
 .passos{max-width:980px;margin:0 auto;display:grid;gap:16px;text-align:left}
 .passo{background:var(--creme);border-radius:22px;padding:24px 22px}
@@ -207,7 +207,7 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
 .surge{opacity:0;transform:translateY(34px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .surge.v{opacity:1;transform:none}
 .papel.surge.v{transform:rotate(-.6deg)}
-.fachada.surge.v{transform:rotate(-2deg)}
+
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.surge{opacity:1;transform:none;transition:none}.faixa div,.selo svg,.migalha{animation:none}.sl{transition:none}}
 
 @media (min-width:700px){
@@ -373,7 +373,7 @@ footer .cred{margin-top:28px;font-size:12px;opacity:.75;line-height:1.6}
 <section class="hist" id="historia">
  <div class="onda" aria-hidden="true"></div>
  <div class="tit surge"><i>vem nos visitar</i><span>padaria de bairro em Biguaçu</span><p>Atendimento de quem vira amigo, como dizem os clientes. Segunda a sábado, das 6h30 às 19h.</p></div>
- <figure class="fachada surge"><img src="historia.webp" alt="Fachada da Padaria Sonho Meu em Biguaçu" width="1400" height="788" loading="lazy"><figcaption>Foto: Padaria Sonho Meu, no Google</figcaption></figure>
+ <figure class="fachada surge"><img src="fachada.webp" alt="Ilustração em aquarela da fachada da Padaria Sonho Meu em Biguaçu" width="1344" height="756" loading="lazy"></figure>
  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Padaria%20Sonho%20Meu%20Bigua%C3%A7u&amp;query_place_id=ChIJf4_NIRRMJ5URpDFZsqtQRLI" target="_blank" rel="noopener">Como chegar</a>
 </section>
 
