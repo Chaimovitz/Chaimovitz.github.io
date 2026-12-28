@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selma Doces e Salgados · Bolos, doces e salgados por encomenda em Penha - SC</title>
+<meta name="description" content="Bolos com renda de chocolate, morangos com chocolate, trufas, doces e salgados por encomenda em Penha - SC. Nota 4,8 no Google. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#2A1710">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--cacau:#2A1710;--cacau2:#3D2318;--leite:#6B3F2A;--creme:#F7EEDF;--creme2:#EFE1C9;--ouro:#C9A25A;--ouro2:#E4C98C;--morango:#B8323F;--zap:#1F8A4C;
+ --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--script:'Pinyon Script',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--creme);color:var(--cacau);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.w{width:min(1160px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;font:600 15px var(--sans);letter-spacing:.02em;padding:15px 26px;border-radius:2px;border:1px solid var(--ouro);background:var(--ouro);color:var(--cacau);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,transform .3s}
+.btn:hover{background:transparent;color:var(--ouro2);transform:translateY(-2px)}
+.btn.lin{background:transparent;color:var(--creme);border-color:rgba(247,238,223,.4)}
+.btn.lin:hover{border-color:var(--ouro);color:var(--ouro2)}
+.btn.zap{background:var(--zap);border-color:var(--zap);color:#fff}
+.btn.zap:hover{background:#17703D;color:#fff}
+.btn svg{width:19px;height:19px;fill:currentColor}
+:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
+.eye{font:600 11.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
+h2{font:600 clamp(38px,6vw,64px)/1.02 var(--serif);letter-spacing:-.01em}
+h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--ouro);font-size:1.15em;line-height:.8}
+.surge{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.surge.v{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
+.top.s{background:rgba(42,23,16,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(201,162,90,.25)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:72px}
+.marca{text-decoration:none;color:var(--creme);line-height:1}
+.marca b{font:400 32px var(--script);display:block}
+.marca small{font:600 9.5px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--ouro2)}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a{color:var(--creme);text-decoration:none;font-size:14px;opacity:.85}
+.top nav a:hover{opacity:1;color:var(--ouro2)}
+.top nav .btn{padding:10px 18px;font-size:13.5px;opacity:1}
+@media (max-width:860px){.top nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(90% 70% at 75% 40%,#4A2A1C 0,var(--cacau) 60%);color:var(--creme);padding:130px 0 120px;overflow:hidden;isolation:isolate}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.07;background:radial-gradient(circle at 50% 50%,var(--ouro2) 1.2px,transparent 1.6px) 0 0/22px 22px}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font:600 clamp(48px,7.4vw,96px)/.95 var(--serif);letter-spacing:-.02em;margin:18px 0 22px}
+.hero h1 span{display:block;font:400 1.08em/1 var(--script);color:var(--ouro2);margin:.08em 0 0 .12em}
+.hero p.l{font-size:18px;max-width:42ch;color:rgba(247,238,223,.82)}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.prova{display:flex;align-items:center;gap:14px;margin-top:36px;font-size:14px;color:rgba(247,238,223,.75)}
+.prova b{font:600 34px var(--serif);color:var(--ouro2)}
+.estrelas{color:var(--ouro);letter-spacing:2px;font-size:15px}
+.palco{position:relative;aspect-ratio:1;max-width:540px;justify-self:center;width:100%}
+.halo{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(201,162,90,.35)}
+.halo::after{content:'';position:absolute;inset:-22px;border-radius:50%;border:1px dashed rgba(201,162,90,.22);animation:gira 60s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.foto-hero{position:absolute;inset:11%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 40% 35%,#5A3424,#24130D 72%);box-shadow:0 40px 80px rgba(0,0,0,.45),inset 0 0 0 6px rgba(201,162,90,.15)}
+.foto-hero img{width:100%;height:100%;object-fit:cover}
+.bolo-svg{position:absolute;inset:0;width:100%;height:100%;animation:flutua 7s ease-in-out infinite}
+@keyframes flutua{50%{transform:translateY(-10px)}}
+.selo{position:absolute;right:2%;bottom:8%;width:118px;height:118px;border-radius:50%;background:var(--ouro);color:var(--cacau);display:grid;place-content:center;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-8deg)}
+.selo b{font:400 30px/1 var(--script)}
+.selo small{font:700 9px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.calda{position:absolute;left:0;right:0;bottom:-1px;height:70px;color:var(--creme)}
+@media (max-width:860px){.hero{padding:104px 0 100px}.hero .w{grid-template-columns:1fr}.palco{max-width:400px;order:-1;margin-bottom:-10px}.selo{width:96px;height:96px}.selo b{font-size:24px}}
+
+/* faixa */
+.faixa{background:var(--creme);overflow:hidden;padding:26px 0 8px;border-bottom:1px solid var(--creme2)}
+.faixa div{display:flex;width:max-content;animation:corre 38s linear infinite}
+.faixa span{font:italic 500 26px var(--serif);color:var(--leite);white-space:nowrap;padding-right:34px}
+.faixa span::after{content:'';display:inline-block;width:7px;height:7px;background:var(--ouro);transform:rotate(45deg);margin-left:34px;vertical-align:middle}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* história */
+.hist{padding:110px 0}
+.hist .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.retrato{position:relative;aspect-ratio:4/5;border-radius:240px 240px 4px 4px;overflow:hidden;background:linear-gradient(160deg,var(--leite),var(--cacau));box-shadow:24px 24px 0 var(--creme2)}
+.retrato img{width:100%;height:100%;object-fit:cover}
+.retrato .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--ouro2);font:400 54px/1 var(--script)}
+.retrato .ph small{font:600 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(247,238,223,.6);margin-top:14px}
+.aspas{font:500 clamp(24px,3vw,32px)/1.35 var(--serif);font-style:italic;color:var(--leite);border-left:2px solid var(--ouro);padding-left:24px;margin:28px 0}
+.hist p{font-size:17px;max-width:56ch;margin-top:14px}
+.ass{font:400 40px var(--script);color:var(--cacau);margin-top:22px}
+@media (max-width:860px){.hist{padding:80px 0}.hist .w{grid-template-columns:1fr;gap:44px}.retrato{max-width:340px;width:85%}}
+
+/* vitrine */
+.vit{background:var(--cacau);color:var(--creme);padding:110px 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:48px}
+.cab p{max-width:40ch;color:rgba(247,238,223,.75)}
+.grade{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.peca{position:relative;border-radius:4px;overflow:hidden;min-height:300px;background:radial-gradient(circle at 50% 38%,#5C3526,#1E0F0A 78%);grid-column:span 4;border:1px solid rgba(201,162,90,.2)}
+.peca:nth-child(1){grid-column:span 7;grid-row:span 2;min-height:620px}
+.peca:nth-child(2){grid-column:span 5}
+.peca:nth-child(3){grid-column:span 5}
+.peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.peca:hover img{transform:scale(1.05)}
+.peca .ic{position:absolute;inset:0 0 30%;display:grid;place-items:center}
+.peca .ic svg{width:44%;max-width:190px;height:auto;opacity:.9}
+.peca .info{position:absolute;inset:auto 0 0;padding:26px 24px 22px;background:linear-gradient(transparent,rgba(20,10,6,.92))}
+.peca h3{font:600 28px/1.05 var(--serif)}
+.peca p{font-size:14px;color:rgba(247,238,223,.78);margin-top:6px;max-width:40ch}
+.peca .quero{margin-top:14px;background:none;border:0;border-bottom:1px solid var(--ouro);color:var(--ouro2);font:600 13px var(--sans);letter-spacing:.08em;padding:2px 0;cursor:pointer}
+.cred{position:absolute;top:12px;right:12px;font-size:10.5px;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:20px;color:rgba(255,255,255,.8)}
+.cred:empty{display:none}
+@media (max-width:860px){.vit{padding:80px 0}.grade{grid-template-columns:1fr 1fr;gap:12px}.peca,.peca:nth-child(n){grid-column:span 1;grid-row:auto;min-height:250px}.peca:nth-child(1){grid-column:span 2;min-height:380px}.peca:last-child{grid-column:span 2;min-height:220px}.peca h3{font-size:22px}.peca .info{padding:18px 14px 14px}.peca p{display:none}.peca:nth-child(1) p{display:block}}
+
+/* passos */
+.passos{padding:110px 0}
+.passos .tit{text-align:center;max-width:640px;margin:0 auto 60px}
+.linha{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:p;position:relative}
+.linha::before{content:'';position:absolute;top:34px;left:12%;right:12%;border-top:1px dashed var(--ouro)}
+.passo{text-align:center;position:relative}
+.passo i{counter-increment:p;display:grid;place-content:center;width:68px;height:68px;margin:0 auto 22px;border-radius:50%;background:var(--cacau);color:var(--ouro2);font:600 28px var(--serif);font-style:normal;box-shadow:0 0 0 8px var(--creme)}
+.passo i::before{content:counter(p)}
+.passo h3{font:600 24px var(--serif)}
+.passo p{font-size:15px;color:var(--leite);margin-top:6px}
+@media (max-width:860px){.passos{padding:80px 0}.linha{grid-template-columns:1fr;gap:30px}.linha::before{top:0;bottom:0;left:34px;right:auto;border-top:0;border-left:1px dashed var(--ouro)}.passo{text-align:left;display:grid;grid-template-columns:68px 1fr;gap:0 20px}.passo i{margin:0;grid-row:span 2}}
+
+/* pedido */
+.ped{background:linear-gradient(180deg,var(--creme2),var(--creme));padding:110px 0}
+.ped .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
+.ped .lado p{font-size:17px;margin-top:18px;max-width:38ch}
+.ped .lado ul{list-style:none;margin-top:28px;display:grid;gap:12px;font-size:15px}
+.ped .lado li{display:flex;gap:12px}
+.ped .lado li::before{content:'';flex:0 0 8px;height:8px;margin-top:8px;background:var(--ouro);transform:rotate(45deg)}
+form{background:#FFFBF4;border:1px solid var(--creme2);padding:38px;border-radius:4px;box-shadow:0 30px 60px -30px rgba(42,23,16,.35);display:grid;gap:20px}
+.c2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label,legend{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--leite)}
+input,select,textarea{width:100%;margin-top:7px;font:500 16px var(--sans);color:var(--cacau);background:transparent;border:0;border-bottom:1px solid #D8C4A4;padding:9px 2px;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--cacau)}
+textarea{resize:vertical;min-height:70px}
+fieldset{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips label{letter-spacing:0;text-transform:none;font:500 14px var(--sans);color:var(--cacau)}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;padding:9px 15px;border:1px solid #D8C4A4;border-radius:40px;cursor:pointer;transition:.25s}
+.chips input:checked+span{background:var(--cacau);border-color:var(--cacau);color:var(--creme)}
+.chips input:focus-visible+span{outline:2px solid var(--ouro);outline-offset:2px}
+.aviso{color:var(--morango);font-size:13.5px;min-height:1em}
+form .btn{width:100%;padding:17px}
+@media (max-width:860px){.ped{padding:80px 0}.ped .w{grid-template-columns:1fr;gap:36px}form{padding:26px 20px}.c2{grid-template-columns:1fr}}
+
+/* avaliações */
+.aval{padding:110px 0;background:var(--cacau2);color:var(--creme);overflow:hidden}
+.aval .cab p{color:rgba(247,238,223,.75)}
+.nota{display:flex;align-items:center;gap:16px}
+.nota b{font:600 72px/1 var(--serif);color:var(--ouro2)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{border:1px solid rgba(201,162,90,.28);padding:30px 26px;border-radius:4px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
+.card::before{content:'\201C';font:600 70px/.6 var(--serif);color:var(--ouro);height:30px}
+.card p{font:italic 500 19px/1.45 var(--serif);flex:1}
+.card footer{margin-top:22px;font-size:13px;color:rgba(247,238,223,.7)}
+.card footer b{display:block;color:var(--creme);font-size:15px}
+.aval .mais{margin-top:36px;text-align:center}
+@media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.aval{padding:80px 0}.cards{grid-template-columns:1fr}}
+
+/* visita */
+.vis{padding:100px 0 0}
+.vis .w{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
+.dados{display:grid;gap:24px;margin-top:30px}
+.dados div{border-top:1px solid var(--creme2);padding-top:14px}
+.dados h3{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.dados p{font:500 21px/1.35 var(--serif);margin-top:4px}
+.mapa{aspect-ratio:4/3;border-radius:4px;overflow:hidden;border:1px solid var(--creme2)}
+.mapa iframe{width:100%;height:100%;border:0;filter:sepia(.25)}
+@media (max-width:860px){.vis{padding:80px 0 0}.vis .w{grid-template-columns:1fr}}
+.rod{margin-top:100px;background:var(--cacau);color:rgba(247,238,223,.7);padding:46px 0;font-size:13.5px}
+.rod .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.rod a{color:var(--ouro2)}
+.flut{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--zap);display:grid;place-content:center;box-shadow:0 10px 25px rgba(0,0,0,.3);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.flut.on{transform:scale(1)}
+.flut svg{width:28px;height:28px;fill:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
+
+<header class="top" id="top"><div class="w">
+ <a class="marca" href="#"><b>Selma</b><small>Doces e Salgados</small></a>
+ <nav><a href="#historia">História</a><a href="#vitrine">Vitrine</a><a href="#como">Como encomendar</a><a href="#avaliacoes">Avaliações</a><a class="btn" href="#pedido">Encomendar</a></nav>
+</div></header>
+
+<section class="hero">
+ <div class="w">
+  <div>
+   <span class="eye">Penha · Santa Catarina</span>
+   <h1>Feito com capricho, <span>do jeitinho que você sonhou</span></h1>
+   <p class="l">Bolos com renda de chocolate, morangos com chocolate, trufas, doces e salgados por encomenda, preparados um a um pela Selma.</p>
+   <div class="acoes"><a class="btn" href="#pedido">Fazer minha encomenda</a><a class="btn lin" href="#vitrine">Ver a vitrine</a></div>
+   <div class="prova"><b>4,8</b><div><div class="estrelas">★★★★★</div>45 avaliações no Google</div></div>
+  </div>
+  <div class="palco" aria-hidden="true">
+   <div class="halo"></div>
+   <div class="foto-hero" id="fotoHero">
+    <!-- TROCAR: quando chegar a foto do bolo com renda, coloque em selma/fotos/hero.webp (quadrada) -->
+    <svg class="bolo-svg" viewBox="0 0 400 400">
+     <defs>
+      <linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6B3F2A"/><stop offset="1" stop-color="#3A2016"/></linearGradient>
+      <linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4A2A1C"/><stop offset="1" stop-color="#2A1710"/></linearGradient>
+      <pattern id="renda" width="24" height="26" patternUnits="userSpaceOnUse"><circle cx="12" cy="10" r="7" fill="none" stroke="#2A1710" stroke-width="2.4"/><circle cx="12" cy="10" r="2" fill="#2A1710"/><path d="M0 22 Q6 14 12 22 Q18 14 24 22" fill="none" stroke="#2A1710" stroke-width="2"/></pattern>
+      <radialGradient id="gm" cx=".4" cy=".35"><stop offset="0" stop-color="#E8505C"/><stop offset="1" stop-color="#9E1F2C"/></radialGradient>
+     </defs>
+     <ellipse cx="200" cy="318" rx="150" ry="22" fill="#C9A25A" opacity=".85"/>
+     <ellipse cx="200" cy="312" rx="138" ry="16" fill="#E4C98C"/>
+     <rect x="92" y="190" width="216" height="122" rx="8" fill="url(#gc)"/>
+     <rect x="92" y="236" width="216" height="76" fill="url(#renda)" opacity=".9"/>
+     <path d="M92 236 h216" stroke="#C9A25A" stroke-width="2"/>
+     <ellipse cx="200" cy="190" rx="108" ry="18" fill="#7A4A33"/>
+     <path d="M92 190 v18 q8 16 16 0 v10 q9 20 18 0 v-6 q8 14 16 0 v14 q9 18 18 0 v-8 q8 12 16 0 v16 q9 20 18 0 v-12 q8 14 16 0 v8 q9 18 18 0 v-10 q8 14 16 0 v12 q9 16 18 0 v-6 q7 10 14 0 v-34z" fill="url(#gr)"/>
+     <circle cx="150" cy="176" r="15" fill="url(#gm)"/><path d="M143 163 l7 5 7-5" stroke="#3E7B3A" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <circle cx="196" cy="170" r="18" fill="url(#gm)"/><path d="M188 155 l8 6 8-6" stroke="#3E7B3A" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <circle cx="246" cy="176" r="15" fill="url(#gm)"/><path d="M239 163 l7 5 7-5" stroke="#3E7B3A" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <circle cx="174" cy="186" r="9" fill="#2A1710"/><circle cx="222" cy="186" r="9" fill="#2A1710"/>
+     <circle cx="172" cy="183" r="2.5" fill="#E4C98C"/><circle cx="220" cy="183" r="2.5" fill="#E4C98C"/>
+     <g fill="#C9A25A"><circle cx="130" cy="186" r="2"/><circle cx="268" cy="184" r="2"/><circle cx="210" cy="160" r="1.6"/></g>
+     <circle cx="70" cy="318" r="14" fill="#2A1710"/><circle cx="66" cy="313" r="3" fill="#E4C98C" opacity=".7"/>
+     <circle cx="332" cy="318" r="14" fill="#3D2318"/><path d="M322 312 q10-8 20 0" stroke="#C9A25A" stroke-width="2" fill="none"/>
+    </svg>
+   </div>
+   <div class="selo"><b>Selma</b><small>por encomenda</small></div>
+  </div>
+ </div>
+ <svg class="calda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 70V30c40 0 50 26 80 26s30-36 70-36 40 40 80 40 30-22 70-22 50 30 90 30 30-40 80-40 40 18 70 18 50-30 90-30 40 34 80 34 30-26 70-26 50 22 80 22 40-36 80-36 40 28 80 28 30-20 70-20 50 30 90 30 40-34 80-34 30 22 70 22 50-24 90-24 30 20 60 20v32z"/></svg>
+</section>
+
+<div class="faixa" aria-hidden="true"><div>
+ <span>Bolos com renda de chocolate</span><span>Morangos com chocolate</span><span>Trufas</span><span>Doces para festa</span><span>Salgados</span><span>Feito à mão em Penha</span>
+ <span>Bolos com renda de chocolate</span><span>Morangos com chocolate</span><span>Trufas</span><span>Doces para festa</span><span>Salgados</span><span>Feito à mão em Penha</span>
+</div></div>
+
+<section class="hist" id="historia"><div class="w">
+ <div class="retrato surge" id="retrato"><div class="ph">Selma<small>Bolos · Doces · Salgados</small></div></div>
+ <div class="surge">
+  <span class="eye">Nossa história</span>
+  <h2>Um dom, dois filhos <em>e muito amor</em></h2>
+  <blockquote class="aspas">“Com o dom que Deus me deu. Resolvi, depois de ficar sozinha com 2 filhos, iniciar nos bolos, doces e salgados.”</blockquote>
+  <p>Foi assim que a Selma Regina Bittencourt começou: com fé, coragem e as próprias mãos. Hoje cada encomenda que sai da cozinha dela em Penha leva o mesmo cuidado do primeiro bolo.</p>
+  <p>Quem prova costuma lembrar de duas coisas: o sabor e o capricho em cada detalhe, da renda de chocolate ao último salgadinho da bandeja.</p>
+  <div class="ass">Selma</div>
+ </div>
+</div></section>
+
+<section class="vit" id="vitrine"><div class="w">
+ <div class="cab surge">
+  <div><span class="eye">A vitrine</span><h2>Para adoçar <em>cada ocasião</em></h2></div>
+  <p>Tudo é feito por encomenda, no sabor e no tamanho da sua festa. Escolha o que deseja e a Selma combina os detalhes com você.</p>
+ </div>
+ <div class="grade" id="grade"></div>
+</div></section>
+
+<section class="passos" id="como"><div class="w">
+ <div class="tit surge"><span class="eye">Simples assim</span><h2>Como <em>encomendar</em></h2></div>
+ <div class="linha">
+  <div class="passo surge"><i></i><h3>Escolha</h3><p>Veja a vitrine e pense no que combina com a sua festa.</p></div>
+  <div class="passo surge"><i></i><h3>Conte os detalhes</h3><p>Preencha o pedido abaixo com data, quantidade e sabores.</p></div>
+  <div class="passo surge"><i></i><h3>Combine no WhatsApp</h3><p>A Selma responde, confirma valores e acerta tudo com você.</p></div>
+  <div class="passo surge"><i></i><h3>Busque e celebre</h3><p>Retire na Rua da Liberdade, 371, no Centro de Penha.</p></div>
+ </div>
+</div></section>
+
+<section class="ped" id="pedido"><div class="w">
+ <div class="lado surge">
+  <span class="eye">Pedido</span>
+  <h2>Monte sua <em>encomenda</em></h2>
+  <p>Preencha e toque em enviar: a mensagem já chega pronta no WhatsApp da Selma.</p>
+  <ul><li>Atendimento de segunda a sábado, das 8h às 18h</li><li>Peça com antecedência, principalmente para bolos decorados</li><li>Valores e sabores são confirmados direto com a Selma</li></ul>
+ </div>
+ <form id="form" class="surge" novalidate>
+  <div class="c2">
+   <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" required></div>
+   <div><label for="data">Para quando</label><input id="data" type="date" required></div>
+  </div>
+  <fieldset><legend>O que você deseja</legend>
+   <div class="chips">
+    <label><input type="checkbox" name="item" value="Bolo com renda de chocolate"><span>Bolo com renda de chocolate</span></label>
+    <label><input type="checkbox" name="item" value="Morangos com chocolate"><span>Morangos com chocolate</span></label>
+    <label><input type="checkbox" name="item" value="Trufas"><span>Trufas</span></label>
+    <label><input type="checkbox" name="item" value="Doces para festa"><span>Doces para festa</span></label>
+    <label><input type="checkbox" name="item" value="Salgados"><span>Salgados</span></label>
+    <label><input type="checkbox" name="item" value="Bolo de strogonoff de nozes com prestigio"><span>Strogonoff de nozes com prestígio</span></label>
+   </div>
+  </fieldset>
+  <div class="c2">
+   <div><label for="qtd">Quantidade ou pessoas</label><input id="qtd" placeholder="Ex.: bolo para 30 pessoas"></div>
+   <div><label for="ocasiao">Ocasião</label><select id="ocasiao"><option value="">Escolha</option><option>Aniversário</option><option>Casamento</option><option>Chá de bebê</option><option>Batizado</option><option>Confraternização</option><option>Outra</option></select></div>
+  </div>
+  <div><label for="obs">Sabores e detalhes</label><textarea id="obs" placeholder="Sabor da massa, recheio, cores, tema..."></textarea></div>
+  <p class="aviso" id="aviso" role="status"></p>
+  <button class="btn zap" type="submit"><svg><use href="#zap"/></svg>Enviar pedido pelo WhatsApp</button>
+ </form>
+</div></section>
+
+<section class="aval" id="avaliacoes"><div class="w">
+ <div class="cab surge">
+  <div><span class="eye">Quem já provou</span><h2>Palavras <em>doces</em></h2></div>
+  <div class="nota"><b>4,8</b><div><div class="estrelas">★★★★★</div>45 avaliações no Google</div></div>
+ </div>
+ <div class="cards">
+  <article class="card surge"><p>Vim passar o aniversário do meu irmão na cidade e, como não conheço ninguém por aqui, encontrei a Selma pelo Google. Fui prontamente atendida, com muito carinho, atenção e profissionalismo... O bolo estava maravilhoso, simplesmente delicioso!</p><footer><b>Eva Vilma</b>Avaliação no Google</footer></article>
+  <article class="card surge"><p>Tudo maravilhoso, os doces, os salgados, a decoração do bolo, a atenção que nos foi dispensada pela Sra. Selma. O ambiente onde são preparados os doces é de extrema limpeza.</p><footer><b>Dinha</b>Avaliação no Google</footer></article>
+  <article class="card surge"><p>A Selma é maravilhosa e seus salgados, doces e bolo além de deliciosos, são muito lindos. Amamos!</p><footer><b>Giselle</b>Avaliação no Google</footer></article>
+  <article class="card surge"><p>Encomendei um bolo de strogonoff de nozes e prestígio, ficou maravilhoso!</p><footer><b>Vânia</b>Avaliação no Google</footer></article>
+ </div>
+ <div class="mais"><a class="btn lin" href="https://www.google.com/maps/place/?q=place_id:ChIJX6kr2mLR2JQREYmnoIqh7zc" target="_blank" rel="noopener">Ver todas no Google</a></div>
+</div></section>
+
+<section class="vis" id="visita"><div class="w">
+ <div class="surge">
+  <span class="eye">Onde estamos</span>
+  <h2>Venha buscar <em>sua encomenda</em></h2>
+  <div class="dados">
+   <div><h3>Endereço</h3><p>Rua da Liberdade, 371, Centro<br>Penha - SC, 88385-000</p></div>
+   <div><h3>Horário</h3><p>Segunda a sábado, 8h às 18h<br>Domingo fechado</p></div>
+   <div><h3>WhatsApp</h3><p><a href="https://wa.me/5547984648445" target="_blank" rel="noopener">(47) 98464-8445</a></p></div>
+  </div>
+  <div class="acoes"><a class="btn zap" href="https://wa.me/5547984648445" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a><a class="btn" style="background:var(--cacau);color:var(--creme);border-color:var(--cacau)" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Liberdade+371+Penha+SC&destination_place_id=ChIJX6kr2mLR2JQREYmnoIqh7zc" target="_blank" rel="noopener">Como chegar</a></div>
+ </div>
+ <div class="mapa surge"><iframe title="Mapa: Rua da Liberdade, 371, Penha - SC" loading="lazy" src="https://www.google.com/maps?q=Rua+da+Liberdade,+371,+Centro,+Penha+-+SC,+88385-000&output=embed"></iframe></div>
+</div>
+<footer class="rod"><div class="w">
+ <span>Selma Doces e Salgados · Selma Regina Bittencourt · Penha - SC</span>
+ <a href="https://www.facebook.com/selmaregina.bittencourt" target="_blank" rel="noopener">Facebook</a>
+</div></footer>
+</section>
+
+<a class="flut" id="flut" href="https://wa.me/5547984648445" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg><use href="#zap"/></svg></a>
+
+<script>
+/* ====== FOTOS: para trocar, salve os arquivos em selma/fotos/ e ajuste "src" e "credito" ======
+   hero.webp (quadrada) e selma.webp (retrato) entram sozinhas se existirem. */
+var VITRINE=[
+ {t:'Bolos com renda de chocolate',d:'O destaque da casa: renda delicada de chocolate envolvendo o bolo, com morangos frescos por cima.',v:'Bolo com renda de chocolate',src:'fotos/1.webp',credito:'',ic:'bolo'},
+ {t:'Morangos com chocolate',d:'Morangos banhados em chocolate, lindos para mesas de festa e presentes.',v:'Morangos com chocolate',src:'fotos/2.webp',credito:'',ic:'morango'},
+ {t:'Trufas',d:'Docinhos de chocolate para festas, presentes e lembrancinhas.',v:'Trufas',src:'fotos/3.webp',credito:'',ic:'trufa'},
+ {t:'Strogonoff de nozes com prestígio',d:'Um dos queridinhos de quem já encomendou.',v:'Bolo de strogonoff de nozes com prestigio',src:'fotos/4.webp',credito:'',ic:'fatia'},
+ {t:'Doces para festa',d:'Docinhos caprichados para completar a mesa.',v:'Doces para festa',src:'fotos/5.webp',credito:'',ic:'doce'},
+ {t:'Salgados',d:'Salgados para aniversários, festas e eventos.',v:'Salgados',src:'fotos/6.webp',credito:'',ic:'salgado'}
+];
+var IC={
+ bolo:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="82" rx="40" ry="6" fill="#C9A25A"/><rect x="20" y="44" width="60" height="38" rx="3" fill="#6B3F2A"/><path d="M20 60h60" stroke="#C9A25A"/><g fill="none" stroke="#2A1710" stroke-width="1.6"><circle cx="27" cy="70" r="4"/><circle cx="39" cy="70" r="4"/><circle cx="51" cy="70" r="4"/><circle cx="63" cy="70" r="4"/><circle cx="75" cy="70" r="4"/></g><path d="M20 44v8q4 7 8 0v4q4 8 8 0v-3q4 6 8 0v6q4 8 8 0v-4q4 6 8 0v5q4 7 8 0v-3q3 5 6 0v-13z" fill="#2A1710"/><circle cx="38" cy="38" r="6" fill="#B8323F"/><circle cx="52" cy="35" r="7" fill="#B8323F"/><circle cx="65" cy="38" r="6" fill="#B8323F"/></svg>',
+ morango:'<svg viewBox="0 0 100 100"><path d="M50 88C30 70 22 52 28 40c5-10 39-10 44 0 6 12-2 30-22 48z" fill="#B8323F"/><path d="M27 52c8-10 38-10 46 0 2 12-8 26-23 36-15-10-25-24-23-36z" fill="#2A1710"/><path d="M36 60q14-6 28 0" stroke="#E4C98C" stroke-width="2" fill="none"/><path d="M38 34l12 8 12-8M50 42V26" stroke="#3E7B3A" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+ trufa:'<svg viewBox="0 0 100 100"><path d="M22 70h56l-6 16H28z" fill="#C9A25A"/><circle cx="50" cy="52" r="24" fill="#2A1710"/><path d="M34 46q16-12 32 0" stroke="#6B3F2A" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="42" cy="42" r="3" fill="#E4C98C" opacity=".6"/></svg>',
+ fatia:'<svg viewBox="0 0 100 100"><path d="M14 74 L86 74 L86 44 L14 60z" fill="#E4C98C"/><path d="M14 60 L86 44 L86 52 L14 66z" fill="#6B3F2A"/><path d="M14 68 L86 60 L86 64 L14 71z" fill="#3D2318"/><path d="M14 60 L86 44 L80 36 L14 54z" fill="#2A1710"/><circle cx="60" cy="38" r="5" fill="#8B5A3C"/><circle cx="44" cy="44" r="4" fill="#F7EEDF"/></svg>',
+ doce:'<svg viewBox="0 0 100 100"><path d="M28 60l6 22h32l6-22z" fill="#C9A25A"/><path d="M28 60l6 22M40 60l2 22M50 60v22M60 60l-2 22M72 60l-6 22" stroke="#9E7A3A"/><circle cx="50" cy="48" r="18" fill="#3D2318"/><g fill="#E4C98C"><circle cx="44" cy="40" r="1.6"/><circle cx="54" cy="38" r="1.6"/><circle cx="58" cy="48" r="1.6"/><circle cx="46" cy="52" r="1.6"/><circle cx="50" cy="45" r="1.6"/></g></svg>',
+ salgado:'<svg viewBox="0 0 100 100"><path d="M50 22C38 40 26 56 30 72c3 10 37 10 40 0 4-16-8-32-20-50z" fill="#C9874A"/><path d="M34 66q16 8 32 0" stroke="#8A5A2E" stroke-width="2" fill="none"/><g fill="#F0D6A4"><circle cx="44" cy="52" r="1.5"/><circle cx="54" cy="46" r="1.5"/><circle cx="50" cy="60" r="1.5"/><circle cx="58" cy="58" r="1.5"/></g><ellipse cx="72" cy="76" rx="12" ry="9" fill="#B8733C"/></svg>'
+};
+(function(){
+ var g=document.getElementById('grade');
+ g.innerHTML=VITRINE.map(function(p,i){return '<article class="peca surge"><div class="ic">'+IC[p.ic]+'</div><img src="'+p.src+'" alt="'+p.t+'" loading="lazy" onerror="this.remove()"><span class="cred">'+(p.credito?'Foto: '+p.credito:'')+'</span><div class="info"><h3>'+p.t+'</h3><p>'+p.d+'</p><button class="quero" type="button" data-v="'+p.v+'">Quero encomendar</button></div></article>'}).join('');
+ function opc(id,src,alt){var im=new Image();im.onload=function(){var el=document.getElementById(id);im.alt=alt;el.innerHTML='';el.appendChild(im)};im.src=src}
+ opc('fotoHero','fotos/hero.webp','Bolo com renda de chocolate da Selma');opc('retrato','fotos/selma.webp','Selma Regina Bittencourt');
+ document.querySelectorAll('.quero').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('input[name=item]').forEach(function(c){if(c.value===b.dataset.v)c.checked=true});
+  document.getElementById('pedido').scrollIntoView({behavior:'smooth'})})});
+ var top=document.getElementById('top'),flut=document.getElementById('flut'),form=document.getElementById('form');
+ function rola(){top.classList.toggle('s',scrollY>40);var r=form.getBoundingClientRect();flut.classList.toggle('on',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))}
+ addEventListener('scroll',rola,{passive:true});rola();
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.1});
+ document.querySelectorAll('.surge').forEach(function(el){io.observe(el)});
+ var $=function(id){return document.getElementById(id)},data=$('data'),aviso=$('aviso');
+ var hoje=new Date();data.min=new Date(hoje.getTime()-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ function dom(v){return new Date(v+'T12:00').getDay()===0}
+ data.addEventListener('change',function(){aviso.textContent=data.value&&dom(data.value)?'Aos domingos a Selma não atende. Escolha outro dia, por favor.':''});
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var nome=$('nome').value.trim(),dv=data.value,its=[].slice.call(document.querySelectorAll('input[name=item]:checked')).map(function(x){return x.value});
+  if(!nome){aviso.textContent='Conte seu nome, por favor.';$('nome').focus();return}
+  if(!dv){aviso.textContent='Escolha a data da encomenda.';data.focus();return}
+  if(dom(dv)){aviso.textContent='Aos domingos a Selma não atende. Escolha outro dia, por favor.';data.focus();return}
+  if(!its.length){aviso.textContent='Marque pelo menos um item.';return}
+  aviso.textContent='';
+  var p=dv.split('-'),l=['Ola, Selma! Vim pelo site e gostaria de fazer uma encomenda.','','Nome: '+nome,'Data: '+p[2]+'/'+p[1]+'/'+p[0],'Itens: '+its.join(', ')];
+  if($('qtd').value.trim())l.push('Quantidade: '+$('qtd').value.trim());
+  if($('ocasiao').value)l.push('Ocasiao: '+$('ocasiao').value);
+  if($('obs').value.trim())l.push('Detalhes: '+$('obs').value.trim());
+  window.open('https://wa.me/5547984648445?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
+ });
+})();
+</script>
+</body>
+</html>
