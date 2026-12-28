@@ -98,11 +98,11 @@ h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--ou
 .peca:nth-child(1){grid-column:span 7;grid-row:span 2;min-height:620px}
 .peca:nth-child(2){grid-column:span 5}
 .peca:nth-child(3){grid-column:span 5}
-.peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.peca img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#1E0F0A;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .peca:hover img{transform:scale(1.05)}
 .peca .ic{position:absolute;inset:0 0 30%;display:grid;place-items:center}
 .peca .ic svg{width:44%;max-width:190px;height:auto;opacity:.9}
-.peca .info{position:absolute;inset:auto 0 0;padding:26px 24px 22px;background:linear-gradient(transparent,rgba(20,10,6,.92))}
+.peca .info{position:absolute;inset:auto 0 0;padding:26px 24px 22px;background:linear-gradient(transparent,rgba(20,10,6,.75) 35%,rgba(20,10,6,.95))}
 .peca h3{font:600 28px/1.05 var(--serif)}
 .peca p{font-size:14px;color:rgba(247,238,223,.78);margin-top:6px;max-width:40ch}
 .peca .quero{margin-top:14px;background:none;border:0;border-bottom:1px solid var(--ouro);color:var(--ouro2);font:600 13px var(--sans);letter-spacing:.08em;padding:2px 0;cursor:pointer}
@@ -199,7 +199,7 @@ form .btn{width:100%;padding:17px}
   <div class="palco" aria-hidden="true">
    <div class="halo"></div>
    <div class="foto-hero" id="fotoHero">
-    <!-- TROCAR: quando chegar a foto do bolo com renda, coloque em selma/fotos/hero.webp (quadrada) -->
+    <!-- Foto do topo: selma/fotos/hero.webp (quadrada). A ilustracao aparece se o arquivo faltar. -->
     <svg class="bolo-svg" viewBox="0 0 400 400">
      <defs>
       <linearGradient id="gc" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6B3F2A"/><stop offset="1" stop-color="#3A2016"/></linearGradient>
@@ -282,6 +282,7 @@ form .btn{width:100%;padding:17px}
     <label><input type="checkbox" name="item" value="Bolo com renda de chocolate"><span>Bolo com renda de chocolate</span></label>
     <label><input type="checkbox" name="item" value="Morangos com chocolate"><span>Morangos com chocolate</span></label>
     <label><input type="checkbox" name="item" value="Trufas"><span>Trufas</span></label>
+    <label><input type="checkbox" name="item" value="Bolo decorado"><span>Bolo decorado</span></label>
     <label><input type="checkbox" name="item" value="Doces para festa"><span>Doces para festa</span></label>
     <label><input type="checkbox" name="item" value="Salgados"><span>Salgados</span></label>
     <label><input type="checkbox" name="item" value="Bolo de strogonoff de nozes com prestigio"><span>Strogonoff de nozes com prestígio</span></label>
@@ -336,12 +337,12 @@ form .btn{width:100%;padding:17px}
 /* ====== FOTOS: para trocar, salve os arquivos em selma/fotos/ e ajuste "src" e "credito" ======
    hero.webp (quadrada) e selma.webp (retrato) entram sozinhas se existirem. */
 var VITRINE=[
- {t:'Bolos com renda de chocolate',d:'O destaque da casa: renda delicada de chocolate envolvendo o bolo, com morangos frescos por cima.',v:'Bolo com renda de chocolate',src:'fotos/1.webp',credito:'',ic:'bolo'},
- {t:'Morangos com chocolate',d:'Morangos banhados em chocolate, lindos para mesas de festa e presentes.',v:'Morangos com chocolate',src:'fotos/2.webp',credito:'',ic:'morango'},
- {t:'Trufas',d:'Docinhos de chocolate para festas, presentes e lembrancinhas.',v:'Trufas',src:'fotos/3.webp',credito:'',ic:'trufa'},
- {t:'Strogonoff de nozes com prestígio',d:'Um dos queridinhos de quem já encomendou.',v:'Bolo de strogonoff de nozes com prestigio',src:'fotos/4.webp',credito:'',ic:'fatia'},
- {t:'Doces para festa',d:'Docinhos caprichados para completar a mesa.',v:'Doces para festa',src:'fotos/5.webp',credito:'',ic:'doce'},
- {t:'Salgados',d:'Salgados para aniversários, festas e eventos.',v:'Salgados',src:'fotos/6.webp',credito:'',ic:'salgado'}
+ {t:'Bolos com renda de chocolate',d:'O destaque da casa: renda delicada de chocolate envolvendo o bolo, com flores e acabamento caprichado.',v:'Bolo com renda de chocolate',src:'fotos/1.webp',credito:'Selma Regina',ic:'bolo'},
+ {t:'Bolos decorados',d:'Acabamento dourado, flores e detalhes pensados para a sua festa.',v:'Bolo decorado',src:'fotos/2.webp',credito:'Selma Regina',ic:'fatia'},
+ {t:'Doces para festa',d:'Docinhos finos para completar a mesa.',v:'Doces para festa',src:'fotos/3.webp',credito:'Selma Regina',ic:'doce'},
+ {t:'Datas especiais',d:'Bolos para declarar amor, celebrar e surpreender.',v:'Bolo decorado',src:'fotos/4.webp',credito:'Selma Regina',ic:'bolo'},
+ {t:'Mesas de festa',d:'Bolo, doces e salgados para a festa inteira.',v:'Doces para festa',src:'fotos/5.webp',credito:'Selma Regina',ic:'doce'},
+ {t:'Para todas as ocasiões',d:'Aniversários, casamentos, chás e confraternizações.',v:'Bolo decorado',src:'fotos/6.webp',credito:'Selma Regina',ic:'trufa'}
 ];
 var IC={
  bolo:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="82" rx="40" ry="6" fill="#C9A25A"/><rect x="20" y="44" width="60" height="38" rx="3" fill="#6B3F2A"/><path d="M20 60h60" stroke="#C9A25A"/><g fill="none" stroke="#2A1710" stroke-width="1.6"><circle cx="27" cy="70" r="4"/><circle cx="39" cy="70" r="4"/><circle cx="51" cy="70" r="4"/><circle cx="63" cy="70" r="4"/><circle cx="75" cy="70" r="4"/></g><path d="M20 44v8q4 7 8 0v4q4 8 8 0v-3q4 6 8 0v6q4 8 8 0v-4q4 6 8 0v5q4 7 8 0v-3q3 5 6 0v-13z" fill="#2A1710"/><circle cx="38" cy="38" r="6" fill="#B8323F"/><circle cx="52" cy="35" r="7" fill="#B8323F"/><circle cx="65" cy="38" r="6" fill="#B8323F"/></svg>',
