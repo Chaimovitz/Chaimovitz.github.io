@@ -4,321 +4,330 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Selma Doces e Salgados · Bolos, doces e salgados por encomenda em Penha - SC</title>
-<meta name="description" content="Bolos com renda de chocolate, morangos com chocolate, trufas, doces e salgados por encomenda em Penha - SC. Nota 4,8 no Google. Peça pelo WhatsApp.">
-<meta name="theme-color" content="#2A1710">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23C9A25A%22/%3E%3Ctext x=%2251%22 y=%2270%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2262%22 fill=%22%232A1710%22%3ES%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Bolos com renda de chocolate, bolos decorados, doces e salgados por encomenda em Penha - SC. Nota 4,8 no Google. Peça pelo WhatsApp.">
+<meta name="theme-color" content="#FFF3E3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23D62839%22/%3E%3Ctext x=%2251%22 y=%2270%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2262%22 fill=%22%23FFF3E3%22%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--cacau:#2A1710;--cacau2:#3D2318;--leite:#6B3F2A;--creme:#F7EEDF;--creme2:#EFE1C9;--ouro:#C9A25A;--ouro2:#E4C98C;--morango:#B8323F;--zap:#1F8A4C;
- --serif:'Cormorant Garamond',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--script:'Pinyon Script',cursive}
+:root{--choco:#2A140C;--choco2:#45241A;--creme:#FFF3E3;--branco:#FFFBF5;--morango:#D62839;--morango2:#B21E2E;--rosa:#F6B8C1;--ouro:#E8A928;--zap:#1F8A4C;
+ --disp:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--script:'Pinyon Script',cursive;--sombra:6px 6px 0 var(--choco)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--creme);color:var(--cacau);line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}
+body{font-family:var(--sans);background:var(--creme);color:var(--choco);line-height:1.55;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit}
-.w{width:min(1160px,100% - 40px);margin-inline:auto}
-.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;font:600 15px var(--sans);letter-spacing:.02em;padding:15px 26px;border-radius:2px;border:1px solid var(--ouro);background:var(--ouro);color:var(--cacau);text-decoration:none;cursor:pointer;transition:background .3s,color .3s,transform .3s}
-.btn:hover{background:transparent;color:var(--ouro2);transform:translateY(-2px)}
-.btn.lin{background:transparent;color:var(--creme);border-color:rgba(247,238,223,.4)}
-.btn.lin:hover{border-color:var(--ouro);color:var(--ouro2)}
-.btn.zap{background:var(--zap);border-color:var(--zap);color:#fff}
-.btn.zap:hover{background:#17703D;color:#fff}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 15px var(--sans);padding:15px 24px;border-radius:999px;border:2px solid var(--choco);background:var(--choco);color:var(--creme);text-decoration:none;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translate(-3px,-3px);box-shadow:var(--sombra)}
+.btn.cl{background:var(--creme);color:var(--choco)}
+.btn.vm{background:var(--morango);border-color:var(--morango);color:#fff}
+.btn.zap{background:var(--zap);border-color:var(--choco);color:#fff}
 .btn svg{width:19px;height:19px;fill:currentColor}
-:focus-visible{outline:2px solid var(--ouro);outline-offset:3px}
-.eye{font:600 11.5px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro)}
-h2{font:600 clamp(38px,6vw,64px)/1.02 var(--serif);letter-spacing:-.01em}
-h2 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--ouro);font-size:1.15em;line-height:.8}
-.surge{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.tag{display:inline-block;font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:999px;background:var(--choco);color:var(--creme)}
+.tag.vm{background:var(--morango);color:#fff}.tag.cl{background:var(--creme);color:var(--choco)}
+h2{font:800 clamp(44px,7.4vw,104px)/.9 var(--disp);letter-spacing:-.045em;margin-top:18px}
+h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padding-right:.08em}
+.surge{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
 .surge.v{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.surge{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
 
-/* identidade: monograma e renda */
-.mono{width:46px;height:46px;flex:0 0 auto}
-.mono{--m1:var(--ouro);--m2:var(--cacau);--m3:var(--cacau)}
-.renda-faixa{height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='26'%3E%3Cpath d='M0 0h40v8a10 10 0 0 1-20 0 10 10 0 0 1-20 0z' fill='%232A1710'/%3E%3Ccircle cx='10' cy='12' r='3' fill='none' stroke='%232A1710' stroke-width='1.4'/%3E%3Ccircle cx='30' cy='12' r='3' fill='none' stroke='%232A1710' stroke-width='1.4'/%3E%3Ccircle cx='20' cy='20' r='1.6' fill='%23C9A25A'/%3E%3Ccircle cx='0' cy='20' r='1.6' fill='%23C9A25A'/%3E%3Ccircle cx='40' cy='20' r='1.6' fill='%23C9A25A'/%3E%3C/svg%3E") 0 0/40px 26px repeat-x}
-.renda-faixa.inv{transform:scaleY(-1)}
-.renda-anel{position:absolute;inset:-1%;width:102%;height:102%;animation:gira 80s linear infinite}
-/* topo */
-.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
-.top.s{background:rgba(42,23,16,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 rgba(201,162,90,.25)}
-.top .w{display:flex;align-items:center;justify-content:space-between;height:72px}
-.marca{text-decoration:none;color:var(--creme);line-height:1;display:flex;align-items:center;gap:12px}
-.marca b{font:400 32px var(--script);display:block}
-.marca small{font:600 9.5px var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--ouro2)}
-.top nav{display:flex;gap:28px;align-items:center}
-.top nav a{color:var(--creme);text-decoration:none;font-size:14px;opacity:.85}
-.top nav a:hover{opacity:1;color:var(--ouro2)}
-.top nav .btn{padding:10px 18px;font-size:13.5px;opacity:1}
-@media (max-width:860px){.top nav a:not(.btn){display:none}}
+/* nav */
+.top{position:fixed;z-index:60;left:0;right:0;top:14px;pointer-events:none}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,251,245,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid var(--choco);border-radius:999px;padding:8px 8px 8px 10px;pointer-events:auto}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca i{width:40px;height:40px;border-radius:50%;background:var(--morango);color:var(--creme);display:grid;place-content:center;font:400 30px/1 var(--script);font-style:normal;padding:4px 2px 0 0}
+.marca b{font:800 22px/1 var(--disp);letter-spacing:-.03em}
+.marca small{display:block;font:700 9px var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-top:2px}
+.top nav{display:flex;align-items:center;gap:24px}
+.top nav a{font:600 14px var(--sans);text-decoration:none}
+.top nav a:hover{color:var(--morango)}
+.top nav .btn{padding:10px 18px;font-size:14px}
+.top nav .btn:hover{color:var(--creme)}
+@media (max-width:900px){.top nav a:not(.btn){display:none}.top{top:10px}.top .w{width:calc(100% - 20px)}}
 
 /* hero interativo */
-.hero{position:relative;height:460vh;background:var(--cacau);color:var(--creme)}
-.fixo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(60% 55% at 50% 62%,#5A3324 0,#3A2117 45%,var(--cacau) 80%)}
-.fixo::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.08;background:radial-gradient(circle at 50% 50%,var(--ouro2) 1.2px,transparent 1.6px) 0 0/22px 22px}
-.gig{position:absolute;left:0;right:0;top:calc(72px + 1svh);text-align:center;font:400 min(30vw,38svh)/1 var(--script);letter-spacing:-.01em;white-space:nowrap;user-select:none;pointer-events:none}
-.gig.cheio{z-index:1;background:linear-gradient(180deg,#E9CF95 10%,#B88A3E 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.gig.contorno{z-index:4;color:transparent;-webkit-text-stroke:1px rgba(233,207,149,.55)}
-.palco{position:absolute;z-index:3;left:50%;bottom:3svh;width:min(64svh,600px);aspect-ratio:1;transform:translateX(-50%);cursor:pointer}
-.palco .renda-anel{inset:8% 4% 0;width:92%;height:auto;aspect-ratio:1;top:auto;bottom:-14%;transform-origin:50% 50%;opacity:.95}
-.sombra{position:absolute;left:14%;right:14%;bottom:9%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
-.sl{position:absolute;inset:4% 2% 10%;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(40px) scale(.82) rotate(-7deg);transition:opacity .7s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
-.sl img{max-width:100%;max-height:100%;object-fit:contain}
+.hero{position:relative;height:460vh}
+.fixo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate}
+.fixo::before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(circle at 50% 50%,rgba(42,20,12,.09) 1.3px,transparent 1.8px) 0 0/24px 24px}
+.titulo{position:absolute;left:0;right:0;top:calc(92px + 2svh);text-align:center;font:800 min(15vw,24svh)/.82 var(--disp);letter-spacing:-.06em;pointer-events:none;user-select:none}
+.titulo span{display:block}
+.titulo em{font:400 1.08em/0 var(--script);letter-spacing:0;color:var(--morango);padding:0 .06em 0 .02em}
+.titulo.frente{z-index:4;color:transparent;-webkit-text-stroke:2px var(--choco)}
+.titulo.frente em{-webkit-text-stroke:0;color:transparent}
+.titulo.fundo{z-index:1}
+.palco{position:absolute;z-index:3;left:50%;bottom:4svh;width:min(50svh,520px);aspect-ratio:1;transform:translateX(-50%);cursor:pointer}
+.disco{position:absolute;inset:6%;border-radius:50%;background:var(--cor,var(--choco));transition:background .8s ease;box-shadow:inset 0 -30px 60px rgba(0,0,0,.18)}
+.renda{position:absolute;inset:0;width:100%;height:100%;animation:gira 70s linear infinite;color:var(--cor,var(--choco));transition:color .8s}
+@keyframes gira{to{transform:rotate(360deg)}}
+.sl{position:absolute;inset:0 0 6%;display:flex;align-items:flex-end;justify-content:center;opacity:0;transform:translateY(60px) scale(.8) rotate(-10deg);transition:opacity .6s ease,transform 1s cubic-bezier(.2,.9,.25,1.1)}
+.sl img{max-width:96%;max-height:96%;object-fit:contain}
 .sl.on{opacity:1;transform:none}
-.sl.foi{transform:translateY(-40px) scale(.9) rotate(7deg)}
-.legenda{position:absolute;left:50%;bottom:0;transform:translateX(-50%);z-index:5;background:var(--creme);color:var(--cacau);font:600 italic 19px var(--serif);padding:6px 18px;border-radius:30px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.esq{position:absolute;z-index:5;left:max(20px,(100vw - 1160px)/2);bottom:12svh;width:min(300px,26vw)}
-.esq h1{font:600 30px/1.08 var(--serif);margin:10px 0 18px}
-.esq h1 em{font-style:italic;color:var(--ouro2)}
-.esq .btn{padding:14px 22px}
-.dir{position:absolute;z-index:5;right:max(20px,(100vw - 1160px)/2);bottom:12svh;width:220px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-.dir p{font:400 26px var(--script);color:var(--ouro2);margin-bottom:4px}
-.pil{font:600 13px var(--sans);padding:9px 16px;border-radius:30px;border:1px solid rgba(201,162,90,.45);background:rgba(42,23,16,.5);color:var(--creme);cursor:pointer;transition:.3s;white-space:nowrap}
-.pil[aria-pressed=true]{background:var(--ouro);border-color:var(--ouro);color:var(--cacau);transform:translateX(-8px)}
-.nota-selo{position:absolute;z-index:5;right:max(20px,(100vw - 1160px)/2);top:96px;width:104px;height:104px;border-radius:50%;background:var(--ouro);color:var(--cacau);display:grid;place-content:center;text-align:center;transform:rotate(10deg);box-shadow:0 12px 26px rgba(0,0,0,.35)}
-.nota-selo b{font:600 34px/1 var(--serif)}
-.nota-selo small{font:700 8.5px var(--sans);letter-spacing:.18em;text-transform:uppercase}
-.nota-selo i{font-style:normal;font-size:10px;letter-spacing:1px}
-.rolar{position:absolute;z-index:5;left:50%;top:calc(100svh - 0px);transform:translateX(-50%)}
-.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media (max-width:1000px) and (min-width:861px){.esq{width:230px}.esq h1{font-size:24px}.dir{width:180px}}
-@media (max-width:860px){
+.sl.foi{transform:translateY(-60px) scale(.85) rotate(10deg)}
+.legenda{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%) rotate(-3deg);z-index:5;background:var(--branco);border:2px solid var(--choco);box-shadow:4px 4px 0 var(--choco);font:800 16px var(--disp);padding:7px 16px;border-radius:999px;white-space:nowrap}
+.selo{position:absolute;z-index:5;right:max(20px,(100vw - 1200px)/2);top:calc(100px + 2svh);width:124px;height:124px}
+.selo svg{position:absolute;inset:0;animation:gira 22s linear infinite}
+.selo div{position:absolute;inset:22px;border-radius:50%;background:var(--morango);color:#fff;display:grid;place-content:center;text-align:center;font:800 28px/1 var(--disp)}
+.selo div small{font:700 9px var(--sans);letter-spacing:.1em}
+.esq{position:absolute;z-index:5;left:max(20px,(100vw - 1200px)/2);bottom:9svh;width:min(310px,24vw)}
+.esq p{font:600 16px/1.45 var(--sans);margin:14px 0 20px}
+.dir{position:absolute;z-index:5;right:max(20px,(100vw - 1200px)/2);bottom:9svh;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.dir p{font:400 30px/1 var(--script);color:var(--morango);margin-bottom:4px}
+.pil{display:flex;align-items:center;gap:9px;font:700 13.5px var(--sans);padding:8px 15px 8px 9px;border-radius:999px;border:2px solid var(--choco);background:var(--branco);color:var(--choco);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap}
+.pil i{width:16px;height:16px;border-radius:50%;background:var(--c);border:2px solid var(--choco)}
+.pil[aria-pressed=true]{background:var(--choco);color:var(--creme);transform:translate(-3px,-3px);box-shadow:4px 4px 0 var(--morango)}
+@media (max-width:1100px) and (min-width:901px){.esq{width:220px}.esq p{font-size:14px}.pil{font-size:12px}}
+@media (max-width:900px){
  .hero{height:400vh}
- .gig{top:92px;font-size:36vw}
- .palco{width:min(94vw,44svh);bottom:calc(150px + 2svh)}
- .esq{left:0;right:0;bottom:22px;width:auto;text-align:center}.esq .eye,.esq h1{display:none}
- .dir{left:12px;right:12px;bottom:92px;width:auto;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;align-items:center;padding:2px 4px}
- .dir::-webkit-scrollbar{display:none}
- .dir p{display:none}.pil{font-size:12.5px;padding:8px 13px}.pil[aria-pressed=true]{transform:none}
- .nota-selo{width:76px;height:76px;top:auto;bottom:calc(150px + 2svh + min(94vw,44svh)*.78);right:14px}.nota-selo b{font-size:24px}.nota-selo small{font-size:6.5px}.nota-selo i{display:none}
- .legenda{font-size:16px;padding:4px 14px}}
-.calda{position:relative;display:block;margin-top:-1px;height:70px;width:100%;color:var(--creme);background:var(--cacau)}
+ .titulo{top:88px;font-size:22vw}
+ .palco{width:min(94vw,46svh);bottom:150px}
+ .selo{width:92px;height:92px;top:auto;bottom:calc(150px + min(94vw,46svh)*.72);right:10px}.selo div{inset:16px;font-size:20px}.selo div small{font-size:7px}
+ .esq{left:16px;right:16px;bottom:20px;width:auto;display:flex;gap:10px}.esq .tag,.esq p{display:none}.esq .btn{flex:1;padding:14px 10px}
+ .dir{left:0;right:0;bottom:90px;flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:6px 16px;gap:8px}
+ .dir::-webkit-scrollbar{display:none}.dir p{display:none}.pil{font-size:12.5px}.legenda{font-size:14px}}
+@media (max-width:900px) and (max-height:700px){.palco{width:min(80vw,40svh)}.titulo{font-size:19vw}}
 
 /* faixa */
-.faixa{background:var(--creme);overflow:hidden;padding:26px 0 8px;border-bottom:1px solid var(--creme2)}
-.faixa div{display:flex;width:max-content;animation:corre 38s linear infinite}
-.faixa span{font:italic 500 26px var(--serif);color:var(--leite);white-space:nowrap;padding-right:34px}
-.faixa span::after{content:'';display:inline-block;width:7px;height:7px;background:var(--ouro);transform:rotate(45deg);margin-left:34px;vertical-align:middle}
+.faixa{background:var(--morango);color:#fff;border-block:2px solid var(--choco);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:-14px 0 0;position:relative;z-index:6;width:100%}
+.faixa div{display:flex;width:max-content;animation:corre 30s linear infinite}
+.faixa span{font:800 clamp(26px,3.4vw,44px)/1 var(--disp);letter-spacing:-.03em;white-space:nowrap;padding-right:30px}
+.faixa span::after{content:'✦';margin-left:30px;color:var(--rosa)}
 @keyframes corre{to{transform:translateX(-50%)}}
 
-/* história */
-.hist{padding:110px 0}
-.hist .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.retrato{position:relative;aspect-ratio:4/5;border-radius:240px 240px 4px 4px;overflow:hidden;background:linear-gradient(160deg,var(--leite),var(--cacau));box-shadow:24px 24px 0 var(--creme2)}
-.retrato img{width:100%;height:100%;object-fit:cover}
-.retrato .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:var(--ouro2);font:400 54px/1 var(--script)}
-.retrato .ph small{font:600 10px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:rgba(247,238,223,.6);margin-top:14px}
-.aspas{font:500 clamp(24px,3vw,32px)/1.35 var(--serif);font-style:italic;color:var(--leite);border-left:2px solid var(--ouro);padding-left:24px;margin:28px 0}
-.hist p{font-size:17px;max-width:56ch;margin-top:14px}
-.ass{font:400 40px var(--script);color:var(--cacau);margin-top:22px}
-@media (max-width:860px){.hist{padding:80px 0}.hist .w{grid-template-columns:1fr;gap:44px}.retrato{max-width:340px;width:85%}}
+/* encomendas bento */
+.enc{padding:120px 0 110px}
+.enc .cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.enc .cab p{max-width:36ch;font-size:17px;font-weight:500}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:250px;gap:18px}
+.bx{position:relative;border:2px solid var(--choco);border-radius:28px;overflow:hidden;padding:26px;box-shadow:var(--sombra);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;justify-content:flex-end}
+.bx:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--choco)}
+.bx h3{font:800 30px/1 var(--disp);letter-spacing:-.03em;position:relative;z-index:2}
+.bx p{font-size:14.5px;font-weight:500;margin-top:8px;max-width:34ch;position:relative;z-index:2}
+.bx small{position:relative;z-index:2;display:inline-block;margin-top:12px;font:800 11px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.b1{grid-column:span 2;grid-row:span 2;background:var(--choco);color:var(--creme)}
+.b1 img{position:absolute;right:-2%;top:3%;width:60%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.b1:hover img{transform:rotate(-4deg) scale(1.04)}
+.b1 h3{font-size:clamp(34px,4vw,52px)}
+.b2{grid-column:span 2;background:var(--morango);color:#fff}
+.b2 img{position:absolute;right:-2%;bottom:-8%;height:118%;width:auto}
+.b2 h3,.b2 p,.b2 small{max-width:52%}
+.b1::after,.b2::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
+.b1::after{background:linear-gradient(0deg,var(--choco) 18%,transparent 55%)}
+.b2::after{background:linear-gradient(90deg,var(--morango) 40%,transparent 75%)}
+.b3{background:var(--rosa)}
+.b3 .grande{position:absolute;top:18px;left:22px;font:400 64px/1 var(--script);color:var(--morango2)}
+.b4{background:var(--ouro)}
+.b4 .grande{position:absolute;top:14px;right:20px;font:800 64px/1 var(--disp);letter-spacing:-.05em;opacity:.25}
+@media (max-width:900px){.enc{padding:90px 0 80px}.bento{grid-template-columns:1fr 1fr;grid-auto-rows:210px;gap:14px}.b1{grid-row:span 2}.b2{grid-column:span 2}.bx{padding:18px;border-radius:22px}.bx h3{font-size:23px}.b3 p,.b4 p{display:none}.b2 h3,.b2 p,.b2 small{max-width:55%}}
 
-/* encomendas */
-.enc{padding:110px 0}
-.enc .tit{text-align:center;max-width:620px;margin:0 auto 54px}
-.enc .tit p{margin-top:16px;font-size:17px;color:var(--leite)}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.cat{background:#FFFBF4;border:1px solid var(--creme2);border-radius:4px;overflow:hidden;transition:transform .4s,box-shadow .4s}
-.cat:hover{transform:translateY(-6px);box-shadow:0 24px 40px -24px rgba(42,23,16,.4)}
-.cat figure{aspect-ratio:5/4;background:radial-gradient(circle at 50% 45%,#5C3526,#1E0F0A 80%);display:grid;place-items:center;overflow:hidden}
-.cat figure img{width:100%;height:100%;object-fit:cover}
-.cat figure svg{width:42%;height:auto}
-.cat div{padding:20px 20px 22px}
-.cat h3{font:600 24px/1.1 var(--serif)}
-.cat p{font-size:14.5px;color:var(--leite);margin-top:6px}
-.cat small{display:block;margin-top:12px;font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ouro)}
-@media (max-width:1000px){.cats{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.enc{padding:80px 0}.cats{gap:12px}.cat div{padding:14px}.cat h3{font-size:19px}.cat p{font-size:13px}}
-/* vitrine carrossel */
-.vit{background:var(--cacau);color:var(--creme);padding:110px 0}
-.cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+/* vitrine */
+.vit{background:var(--choco);color:var(--creme);padding:110px 0;border-block:2px solid var(--choco)}
+.vit .cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.vit h2 em{color:var(--rosa)}
 .setas{display:flex;gap:10px}
-.seta{width:50px;height:50px;border-radius:50%;border:1px solid rgba(201,162,90,.5);background:transparent;color:var(--ouro2);font-size:20px;cursor:pointer;transition:.3s}
-.seta:hover{background:var(--ouro);color:var(--cacau)}
-.trilho{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,(100vw - 1160px)/2) 10px;scroll-padding:0 max(20px,(100vw - 1160px)/2);scrollbar-width:none;cursor:grab}
+.seta{width:54px;height:54px;border-radius:50%;border:2px solid var(--creme);background:transparent;color:var(--creme);font:700 20px var(--sans);cursor:pointer;transition:.25s}
+.seta:hover{background:var(--creme);color:var(--choco)}
+.trilho{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(20px,(100vw - 1200px)/2) 18px;scroll-padding:0 max(20px,(100vw - 1200px)/2);scrollbar-width:none;cursor:grab}
 .trilho::-webkit-scrollbar{display:none}
-.trilho.arr{cursor:grabbing;scroll-snap-type:none}
-.trilho.arr img{pointer-events:none}
-.vc{flex:0 0 clamp(260px,24vw,300px);scroll-snap-align:start;background:var(--creme);color:var(--cacau);border-radius:6px;padding:26px 22px 24px;text-align:center;transition:transform .4s}
-.vc:hover{transform:translateY(-6px)}
-.vimg{position:relative;aspect-ratio:1;margin-bottom:6px}
-.vimg .disco{position:absolute;inset:6%;border-radius:50%;background:var(--d,var(--cacau))}
-.vimg .renda-anel{animation-duration:120s}
-.vimg img{position:absolute;inset:4% -2% 12%;width:104%;height:84%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.vc:hover .vimg img{transform:scale(1.07) rotate(-3deg)}
-.vc h3{font:600 25px/1.1 var(--serif);margin-top:10px}
-.vc p{font-size:14px;color:var(--leite);margin-top:4px;min-height:42px}
-.quero{margin-top:14px;background:var(--cacau);border:0;border-radius:30px;color:var(--creme);font:600 13px var(--sans);letter-spacing:.04em;padding:9px 18px;cursor:pointer;transition:.3s}
-.quero:hover{background:var(--ouro);color:var(--cacau)}
-.cred{display:block;font-size:10.5px;color:#9C7B62;margin-top:10px}
-.arraste{margin-top:22px;text-align:center;font:400 26px var(--script);color:var(--ouro2)}
-@media (max-width:860px){.vit{padding:80px 0}.vc{flex-basis:76vw}.setas{display:none}}
+.trilho.arr{cursor:grabbing;scroll-snap-type:none}.trilho.arr img{pointer-events:none}
+.vc{flex:0 0 clamp(270px,25vw,320px);scroll-snap-align:start;background:var(--c);color:var(--t,var(--choco));border:2px solid var(--creme);border-radius:28px;padding:18px 20px 22px;display:flex;flex-direction:column;transition:transform .35s}
+.vc:hover{transform:translateY(-8px) rotate(-1deg)}
+.vc .num{font:800 13px var(--sans);letter-spacing:.14em;opacity:.7}
+.vc figure{position:relative;aspect-ratio:1;margin:4px 0 10px;overflow:hidden}
+.vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.vc:hover img{transform:scale(1.07)}
+.vc h3{font:800 28px/1 var(--disp);letter-spacing:-.03em}
+.vc p{font-size:14px;font-weight:500;margin-top:6px;flex:1;opacity:.85}
+.quero{margin-top:16px;align-self:flex-start;font:800 13px var(--sans);padding:10px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:.25s}
+.quero:hover{background:var(--t,var(--choco));color:var(--c)}
+.cred{font-size:10.5px;margin-top:10px;opacity:.7}
+.arraste{text-align:center;margin-top:20px;font:400 30px var(--script);color:var(--rosa)}
+@media (max-width:900px){.vit{padding:90px 0}.vc{flex-basis:78vw}.setas{display:none}}
+
+/* história */
+.hist{padding:120px 0}
+.hist .w{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+.aspas{font:700 clamp(30px,3.6vw,50px)/1.08 var(--disp);letter-spacing:-.035em;margin:22px 0 26px}
+.aspas mark{background:var(--rosa);color:inherit;padding:0 .12em;border-radius:8px}
+.hist p{font-size:17px;font-weight:500;max-width:54ch;margin-top:12px}
+.ass{font:400 48px var(--script);color:var(--morango);margin-top:18px}
+.foto-h{position:relative}
+.foto-h .moldura{aspect-ratio:4/5;border:2px solid var(--choco);border-radius:220px 220px 28px 28px;overflow:hidden;box-shadow:12px 12px 0 var(--morango);background:var(--choco)}
+.foto-h img{width:100%;height:100%;object-fit:cover}
+.foto-h .adesivo{position:absolute;left:-26px;bottom:40px;transform:rotate(-8deg);background:var(--ouro);border:2px solid var(--choco);box-shadow:4px 4px 0 var(--choco);border-radius:16px;padding:12px 16px;font:800 18px/1.1 var(--disp)}
+@media (max-width:900px){.hist{padding:90px 0}.hist .w{grid-template-columns:1fr;gap:50px}.foto-h{max-width:330px;width:86%;margin:0 auto}.foto-h .adesivo{left:-14px}}
 
 /* passos */
-.passos{padding:110px 0}
-.passos .tit{text-align:center;max-width:640px;margin:0 auto 60px}
-.linha{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;counter-reset:p;position:relative}
-.linha::before{content:'';position:absolute;top:34px;left:12%;right:12%;border-top:1px dashed var(--ouro)}
-.passo{text-align:center;position:relative}
-.passo i{counter-increment:p;display:grid;place-content:center;width:68px;height:68px;margin:0 auto 22px;border-radius:50%;background:var(--cacau);color:var(--ouro2);font:600 28px var(--serif);font-style:normal;box-shadow:0 0 0 8px var(--creme)}
-.passo i::before{content:counter(p)}
-.passo h3{font:600 24px var(--serif)}
-.passo p{font-size:15px;color:var(--leite);margin-top:6px}
-@media (max-width:860px){.passos{padding:80px 0}.linha{grid-template-columns:1fr;gap:30px}.linha::before{top:0;bottom:0;left:34px;right:auto;border-top:0;border-left:1px dashed var(--ouro)}.passo{text-align:left;display:grid;grid-template-columns:68px 1fr;gap:0 20px}.passo i{margin:0;grid-row:span 2}}
+.passos{padding:0 0 120px}
+.passos .cab{margin-bottom:44px}
+.linha4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ps{background:var(--branco);border:2px solid var(--choco);border-radius:28px;padding:26px 24px 28px;box-shadow:var(--sombra)}
+.ps b{display:block;font:800 76px/.9 var(--disp);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px var(--morango)}
+.ps h3{font:800 24px/1.05 var(--disp);letter-spacing:-.02em;margin-top:16px}
+.ps p{font-size:15px;font-weight:500;margin-top:8px}
+.ps:nth-child(2){transform:translateY(24px)}.ps:nth-child(4){transform:translateY(24px)}
+@media (max-width:900px){.passos{padding:0 0 90px}.linha4{grid-template-columns:1fr 1fr;gap:14px}.ps{padding:20px 18px}.ps b{font-size:56px}.ps h3{font-size:20px}.ps p{font-size:14px}.ps:nth-child(n){transform:none}}
 
 /* pedido */
-.ped{background:linear-gradient(180deg,var(--creme2),var(--creme));padding:110px 0}
-.ped .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:start}
-.ped .lado p{font-size:17px;margin-top:18px;max-width:38ch}
-.ped .lado ul{list-style:none;margin-top:28px;display:grid;gap:12px;font-size:15px}
-.ped .lado li{display:flex;gap:12px}
-.ped .lado li::before{content:'';flex:0 0 8px;height:8px;margin-top:8px;background:var(--ouro);transform:rotate(45deg)}
-form{background:#FFFBF4;border:1px solid var(--creme2);padding:38px;border-radius:4px;box-shadow:0 30px 60px -30px rgba(42,23,16,.35);display:grid;gap:20px}
+.ped{background:var(--morango);color:#fff;padding:110px 0;border-block:2px solid var(--choco)}
+.ped .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+.ped h2 em{color:var(--rosa)}
+.ped .lado p{font-size:18px;font-weight:500;margin-top:20px;max-width:36ch}
+.ped ul{list-style:none;margin-top:28px;display:grid;gap:10px}
+.ped li{font-weight:600;display:flex;gap:10px;align-items:center}
+.ped li::before{content:'✦';color:var(--rosa)}
+form{background:var(--branco);color:var(--choco);border:2px solid var(--choco);border-radius:28px;box-shadow:10px 10px 0 var(--choco);padding:34px;display:grid;gap:20px}
+form .oi{font:400 40px/1 var(--script);color:var(--morango)}
 .c2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-label,legend{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--leite)}
-input,select,textarea{width:100%;margin-top:7px;font:500 16px var(--sans);color:var(--cacau);background:transparent;border:0;border-bottom:1px solid #D8C4A4;padding:9px 2px;border-radius:0}
-input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--cacau)}
-textarea{resize:vertical;min-height:70px}
+label,legend{font:800 12px var(--sans);letter-spacing:.1em;text-transform:uppercase}
+input,select,textarea{width:100%;margin-top:8px;font:600 16px var(--sans);color:var(--choco);background:var(--creme);border:2px solid var(--choco);border-radius:14px;padding:12px 14px}
+input:focus,select:focus,textarea:focus{outline:0;box-shadow:3px 3px 0 var(--morango)}
+textarea{resize:vertical;min-height:84px}
 fieldset{border:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips label{letter-spacing:0;text-transform:none;font:500 14px var(--sans);color:var(--cacau)}
+.chips label{letter-spacing:0;text-transform:none;font:700 14px var(--sans)}
 .chips input{position:absolute;opacity:0;width:1px;height:1px}
-.chips span{display:block;padding:9px 15px;border:1px solid #D8C4A4;border-radius:40px;cursor:pointer;transition:.25s}
-.chips input:checked+span{background:var(--cacau);border-color:var(--cacau);color:var(--creme)}
-.chips input:focus-visible+span{outline:2px solid var(--ouro);outline-offset:2px}
-.aviso{color:var(--morango);font-size:13.5px;min-height:1em}
+.chips span{display:block;padding:9px 15px;border:2px solid var(--choco);border-radius:999px;cursor:pointer;transition:.2s;background:var(--branco)}
+.chips input:checked+span{background:var(--choco);color:var(--creme);box-shadow:3px 3px 0 var(--morango)}
+.chips input:focus-visible+span{outline:3px solid var(--ouro);outline-offset:2px}
+.aviso{color:var(--morango2);font-weight:700;font-size:14px;min-height:1em}
 form .btn{width:100%;padding:17px}
-@media (max-width:860px){.ped{padding:80px 0}.ped .w{grid-template-columns:1fr;gap:36px}form{padding:26px 20px}.c2{grid-template-columns:1fr}}
+@media (max-width:900px){.ped{padding:90px 0}.ped .w{grid-template-columns:1fr;gap:36px}form{padding:24px 18px;box-shadow:6px 6px 0 var(--choco)}.c2{grid-template-columns:1fr}}
 
 /* avaliações */
-.aval{padding:110px 0;background:var(--cacau2);color:var(--creme);overflow:hidden}
-.aval .cab p{color:rgba(247,238,223,.75)}
-.nota{display:flex;align-items:center;gap:16px}
-.nota b{font:600 72px/1 var(--serif);color:var(--ouro2)}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.card{border:1px solid rgba(201,162,90,.28);padding:30px 26px;border-radius:4px;background:rgba(255,255,255,.02);display:flex;flex-direction:column}
-.card::before{content:'\201C';font:600 70px/.6 var(--serif);color:var(--ouro);height:30px}
-.card p{font:italic 500 19px/1.45 var(--serif);flex:1}
-.card footer{margin-top:22px;font-size:13px;color:rgba(247,238,223,.7)}
-.card footer b{display:block;color:var(--creme);font-size:15px}
-.aval .mais{margin-top:36px;text-align:center}
+.aval{padding:120px 0}
+.aval .cab{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.placar{display:flex;align-items:center;gap:16px;background:var(--choco);color:var(--creme);border-radius:24px;padding:16px 24px;box-shadow:6px 6px 0 var(--morango)}
+.placar b{font:800 64px/1 var(--disp);letter-spacing:-.04em}
+.est{color:var(--ouro);letter-spacing:3px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
+.card{background:var(--branco);border:2px solid var(--choco);border-radius:28px;padding:26px;box-shadow:var(--sombra)}
+.card:nth-child(2){background:var(--rosa)}.card:nth-child(3){background:var(--ouro)}
+.card .est{color:var(--morango)}
+.card p{font:600 17px/1.45 var(--sans);margin-top:12px}
+.card footer{margin-top:18px;font-size:13px;font-weight:600}
+.card footer b{display:block;font:800 18px var(--disp)}
+.aval .mais{text-align:center;margin-top:40px}
 @media (max-width:1000px){.cards{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.aval{padding:80px 0}.cards{grid-template-columns:1fr}}
+@media (max-width:620px){.aval{padding:90px 0}.cards{grid-template-columns:1fr}}
 
 /* visita */
-.vis{padding:100px 0 0}
-.vis .w{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;align-items:center}
-.dados{display:grid;gap:24px;margin-top:30px}
-.dados div{border-top:1px solid var(--creme2);padding-top:14px}
-.dados h3{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
-.dados p{font:500 21px/1.35 var(--serif);margin-top:4px}
-.mapa{aspect-ratio:4/3;border-radius:4px;overflow:hidden;border:1px solid var(--creme2)}
-.mapa iframe{width:100%;height:100%;border:0;filter:sepia(.25)}
-@media (max-width:860px){.vis{padding:80px 0 0}.vis .w{grid-template-columns:1fr}}
-.rod{margin-top:100px;background:var(--cacau);color:rgba(247,238,223,.7);padding:46px 0;font-size:13.5px}
-.rod .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
-.rod a{color:var(--ouro2)}
-.flut{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--zap);display:grid;place-content:center;box-shadow:0 10px 25px rgba(0,0,0,.3);transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.vis{background:var(--choco);color:var(--creme);padding:110px 0 0}
+.vis .w{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}
+.vis h2 em{color:var(--rosa)}
+.dados{display:grid;gap:18px;margin:30px 0}
+.dados div{border-top:2px solid rgba(255,243,227,.2);padding-top:14px}
+.dados h3{font:800 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--rosa)}
+.dados p{font:700 22px/1.3 var(--disp);letter-spacing:-.01em;margin-top:4px}
+.vis .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.vis .btn.cl{border-color:var(--creme)}
+.mapa{aspect-ratio:4/3;border:2px solid var(--creme);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--morango)}
+.mapa iframe{width:100%;height:100%;border:0}
+.rod{margin-top:100px;border-top:2px solid rgba(255,243,227,.15);padding:30px 0;font-size:13.5px;font-weight:500}
+.rod .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.rod .assin{font:400 60px/1 var(--script);color:var(--morango)}
+@media (max-width:900px){.vis{padding:90px 0 0}.vis .w{grid-template-columns:1fr}}
+.flut{position:fixed;right:16px;bottom:16px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--zap);border:2px solid var(--choco);box-shadow:4px 4px 0 var(--choco);display:grid;place-content:center;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
 .flut.on{transform:scale(1)}
 .flut svg{width:28px;height:28px;fill:#fff}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mono" viewBox="0 0 100 100"><g fill="var(--m1)"><circle cx="94.0" cy="50.0" r="6.5"/><circle cx="92.5" cy="61.4" r="6.5"/><circle cx="88.1" cy="72.0" r="6.5"/><circle cx="81.1" cy="81.1" r="6.5"/><circle cx="72.0" cy="88.1" r="6.5"/><circle cx="61.4" cy="92.5" r="6.5"/><circle cx="50.0" cy="94.0" r="6.5"/><circle cx="38.6" cy="92.5" r="6.5"/><circle cx="28.0" cy="88.1" r="6.5"/><circle cx="18.9" cy="81.1" r="6.5"/><circle cx="11.9" cy="72.0" r="6.5"/><circle cx="7.5" cy="61.4" r="6.5"/><circle cx="6.0" cy="50.0" r="6.5"/><circle cx="7.5" cy="38.6" r="6.5"/><circle cx="11.9" cy="28.0" r="6.5"/><circle cx="18.9" cy="18.9" r="6.5"/><circle cx="28.0" cy="11.9" r="6.5"/><circle cx="38.6" cy="7.5" r="6.5"/><circle cx="50.0" cy="6.0" r="6.5"/><circle cx="61.4" cy="7.5" r="6.5"/><circle cx="72.0" cy="11.9" r="6.5"/><circle cx="81.1" cy="18.9" r="6.5"/><circle cx="88.1" cy="28.0" r="6.5"/><circle cx="92.5" cy="38.6" r="6.5"/><circle cx="50" cy="50" r="44"/></g><g fill="var(--m2)"><circle cx="88.7" cy="55.1" r="1.1"/><circle cx="86.0" cy="64.9" r="1.1"/><circle cx="81.0" cy="73.7" r="1.1"/><circle cx="73.8" cy="80.9" r="1.1"/><circle cx="65.0" cy="86.0" r="1.1"/><circle cx="55.1" cy="88.7" r="1.1"/><circle cx="44.9" cy="88.7" r="1.1"/><circle cx="35.1" cy="86.0" r="1.1"/><circle cx="26.3" cy="81.0" r="1.1"/><circle cx="19.1" cy="73.8" r="1.1"/><circle cx="14.0" cy="65.0" r="1.1"/><circle cx="11.3" cy="55.1" r="1.1"/><circle cx="11.3" cy="44.9" r="1.1"/><circle cx="14.0" cy="35.1" r="1.1"/><circle cx="19.0" cy="26.3" r="1.1"/><circle cx="26.2" cy="19.1" r="1.1"/><circle cx="35.0" cy="14.0" r="1.1"/><circle cx="44.9" cy="11.3" r="1.1"/><circle cx="55.1" cy="11.3" r="1.1"/><circle cx="64.9" cy="14.0" r="1.1"/><circle cx="73.7" cy="19.0" r="1.1"/><circle cx="80.9" cy="26.2" r="1.1"/><circle cx="86.0" cy="35.0" r="1.1"/><circle cx="88.7" cy="44.9" r="1.1"/></g><circle cx="50" cy="50" r="34" fill="none" stroke="var(--m2)" stroke-width=".8"/><text x="51" y="66" text-anchor="middle" fill="var(--m3)" font-family="Pinyon Script,cursive" font-size="50">S</text></symbol><symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="zap" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></symbol></svg>
 
-<header class="top" id="top"><div class="w">
- <a class="marca" href="#"><svg class="mono" aria-hidden="true"><use href="#mono"/></svg><span><b>Selma</b><small>Doces e Salgados</small></span></a>
- <nav><a href="#historia">História</a><a href="#encomendas">Encomendas</a><a href="#vitrine">Vitrine</a><a href="#como">Como encomendar</a><a href="#avaliacoes">Avaliações</a><a class="btn" href="#pedido">Encomendar</a></nav>
+<header class="top"><div class="w">
+ <a class="marca" href="#"><i>S</i><span><b>Selma</b><small>Doces e Salgados</small></span></a>
+ <nav><a href="#encomendas">Encomendas</a><a href="#vitrine">Vitrine</a><a href="#historia">História</a><a href="#avaliacoes">Avaliações</a><a class="btn" href="#pedido">Encomendar</a></nav>
 </div></header>
 
 <section class="hero" id="hero">
  <div class="fixo">
-  <div class="gig cheio" aria-hidden="true">Selma</div>
+  <h1 class="titulo fundo"><span>feito com</span><span><em>fé</em>&amp; capricho</span></h1>
   <div class="palco" id="palco" title="Toque para ver o próximo">
-   <svg class="renda-anel" viewBox="0 0 200 200" aria-hidden="true"><g fill="var(--d,#3D2318)"><circle cx="195.0" cy="100.0" r="5.2"/><circle cx="194.2" cy="112.4" r="5.2"/><circle cx="191.8" cy="124.6" r="5.2"/><circle cx="187.8" cy="136.4" r="5.2"/><circle cx="182.3" cy="147.5" r="5.2"/><circle cx="175.4" cy="157.8" r="5.2"/><circle cx="167.2" cy="167.2" r="5.2"/><circle cx="157.8" cy="175.4" r="5.2"/><circle cx="147.5" cy="182.3" r="5.2"/><circle cx="136.4" cy="187.8" r="5.2"/><circle cx="124.6" cy="191.8" r="5.2"/><circle cx="112.4" cy="194.2" r="5.2"/><circle cx="100.0" cy="195.0" r="5.2"/><circle cx="87.6" cy="194.2" r="5.2"/><circle cx="75.4" cy="191.8" r="5.2"/><circle cx="63.6" cy="187.8" r="5.2"/><circle cx="52.5" cy="182.3" r="5.2"/><circle cx="42.2" cy="175.4" r="5.2"/><circle cx="32.8" cy="167.2" r="5.2"/><circle cx="24.6" cy="157.8" r="5.2"/><circle cx="17.7" cy="147.5" r="5.2"/><circle cx="12.2" cy="136.4" r="5.2"/><circle cx="8.2" cy="124.6" r="5.2"/><circle cx="5.8" cy="112.4" r="5.2"/><circle cx="5.0" cy="100.0" r="5.2"/><circle cx="5.8" cy="87.6" r="5.2"/><circle cx="8.2" cy="75.4" r="5.2"/><circle cx="12.2" cy="63.6" r="5.2"/><circle cx="17.7" cy="52.5" r="5.2"/><circle cx="24.6" cy="42.2" r="5.2"/><circle cx="32.8" cy="32.8" r="5.2"/><circle cx="42.2" cy="24.6" r="5.2"/><circle cx="52.5" cy="17.7" r="5.2"/><circle cx="63.6" cy="12.2" r="5.2"/><circle cx="75.4" cy="8.2" r="5.2"/><circle cx="87.6" cy="5.8" r="5.2"/><circle cx="100.0" cy="5.0" r="5.2"/><circle cx="112.4" cy="5.8" r="5.2"/><circle cx="124.6" cy="8.2" r="5.2"/><circle cx="136.4" cy="12.2" r="5.2"/><circle cx="147.5" cy="17.7" r="5.2"/><circle cx="157.8" cy="24.6" r="5.2"/><circle cx="167.2" cy="32.8" r="5.2"/><circle cx="175.4" cy="42.2" r="5.2"/><circle cx="182.3" cy="52.5" r="5.2"/><circle cx="187.8" cy="63.6" r="5.2"/><circle cx="191.8" cy="75.4" r="5.2"/><circle cx="194.2" cy="87.6" r="5.2"/></g><circle cx="100" cy="100" r="92" fill="var(--d,#3D2318)"/><g fill="none" stroke="#C9A25A" stroke-width=".6"><circle cx="195.0" cy="100.0" r="3.4"/><circle cx="194.2" cy="112.4" r="3.4"/><circle cx="191.8" cy="124.6" r="3.4"/><circle cx="187.8" cy="136.4" r="3.4"/><circle cx="182.3" cy="147.5" r="3.4"/><circle cx="175.4" cy="157.8" r="3.4"/><circle cx="167.2" cy="167.2" r="3.4"/><circle cx="157.8" cy="175.4" r="3.4"/><circle cx="147.5" cy="182.3" r="3.4"/><circle cx="136.4" cy="187.8" r="3.4"/><circle cx="124.6" cy="191.8" r="3.4"/><circle cx="112.4" cy="194.2" r="3.4"/><circle cx="100.0" cy="195.0" r="3.4"/><circle cx="87.6" cy="194.2" r="3.4"/><circle cx="75.4" cy="191.8" r="3.4"/><circle cx="63.6" cy="187.8" r="3.4"/><circle cx="52.5" cy="182.3" r="3.4"/><circle cx="42.2" cy="175.4" r="3.4"/><circle cx="32.8" cy="167.2" r="3.4"/><circle cx="24.6" cy="157.8" r="3.4"/><circle cx="17.7" cy="147.5" r="3.4"/><circle cx="12.2" cy="136.4" r="3.4"/><circle cx="8.2" cy="124.6" r="3.4"/><circle cx="5.8" cy="112.4" r="3.4"/><circle cx="5.0" cy="100.0" r="3.4"/><circle cx="5.8" cy="87.6" r="3.4"/><circle cx="8.2" cy="75.4" r="3.4"/><circle cx="12.2" cy="63.6" r="3.4"/><circle cx="17.7" cy="52.5" r="3.4"/><circle cx="24.6" cy="42.2" r="3.4"/><circle cx="32.8" cy="32.8" r="3.4"/><circle cx="42.2" cy="24.6" r="3.4"/><circle cx="52.5" cy="17.7" r="3.4"/><circle cx="63.6" cy="12.2" r="3.4"/><circle cx="75.4" cy="8.2" r="3.4"/><circle cx="87.6" cy="5.8" r="3.4"/><circle cx="100.0" cy="5.0" r="3.4"/><circle cx="112.4" cy="5.8" r="3.4"/><circle cx="124.6" cy="8.2" r="3.4"/><circle cx="136.4" cy="12.2" r="3.4"/><circle cx="147.5" cy="17.7" r="3.4"/><circle cx="157.8" cy="24.6" r="3.4"/><circle cx="167.2" cy="32.8" r="3.4"/><circle cx="175.4" cy="42.2" r="3.4"/><circle cx="182.3" cy="52.5" r="3.4"/><circle cx="187.8" cy="63.6" r="3.4"/><circle cx="191.8" cy="75.4" r="3.4"/><circle cx="194.2" cy="87.6" r="3.4"/></g><g fill="#C9A25A"><circle cx="189.5" cy="100.0" r="0.9"/><circle cx="188.7" cy="111.7" r="0.9"/><circle cx="186.5" cy="123.2" r="0.9"/><circle cx="182.7" cy="134.3" r="0.9"/><circle cx="177.5" cy="144.8" r="0.9"/><circle cx="171.0" cy="154.5" r="0.9"/><circle cx="163.3" cy="163.3" r="0.9"/><circle cx="154.5" cy="171.0" r="0.9"/><circle cx="144.8" cy="177.5" r="0.9"/><circle cx="134.3" cy="182.7" r="0.9"/><circle cx="123.2" cy="186.5" r="0.9"/><circle cx="111.7" cy="188.7" r="0.9"/><circle cx="100.0" cy="189.5" r="0.9"/><circle cx="88.3" cy="188.7" r="0.9"/><circle cx="76.8" cy="186.5" r="0.9"/><circle cx="65.7" cy="182.7" r="0.9"/><circle cx="55.3" cy="177.5" r="0.9"/><circle cx="45.5" cy="171.0" r="0.9"/><circle cx="36.7" cy="163.3" r="0.9"/><circle cx="29.0" cy="154.5" r="0.9"/><circle cx="22.5" cy="144.8" r="0.9"/><circle cx="17.3" cy="134.3" r="0.9"/><circle cx="13.5" cy="123.2" r="0.9"/><circle cx="11.3" cy="111.7" r="0.9"/><circle cx="10.5" cy="100.0" r="0.9"/><circle cx="11.3" cy="88.3" r="0.9"/><circle cx="13.5" cy="76.8" r="0.9"/><circle cx="17.3" cy="65.7" r="0.9"/><circle cx="22.5" cy="55.3" r="0.9"/><circle cx="29.0" cy="45.5" r="0.9"/><circle cx="36.7" cy="36.7" r="0.9"/><circle cx="45.5" cy="29.0" r="0.9"/><circle cx="55.2" cy="22.5" r="0.9"/><circle cx="65.7" cy="17.3" r="0.9"/><circle cx="76.8" cy="13.5" r="0.9"/><circle cx="88.3" cy="11.3" r="0.9"/><circle cx="100.0" cy="10.5" r="0.9"/><circle cx="111.7" cy="11.3" r="0.9"/><circle cx="123.2" cy="13.5" r="0.9"/><circle cx="134.3" cy="17.3" r="0.9"/><circle cx="144.8" cy="22.5" r="0.9"/><circle cx="154.5" cy="29.0" r="0.9"/><circle cx="163.3" cy="36.7" r="0.9"/><circle cx="171.0" cy="45.5" r="0.9"/><circle cx="177.5" cy="55.2" r="0.9"/><circle cx="182.7" cy="65.7" r="0.9"/><circle cx="186.5" cy="76.8" r="0.9"/><circle cx="188.7" cy="88.3" r="0.9"/></g><g fill="none" stroke="#6B3F2A" stroke-width="1"><circle cx="186.0" cy="100.0" r="3"/><circle cx="183.1" cy="122.3" r="3"/><circle cx="174.5" cy="143.0" r="3"/><circle cx="160.8" cy="160.8" r="3"/><circle cx="143.0" cy="174.5" r="3"/><circle cx="122.3" cy="183.1" r="3"/><circle cx="100.0" cy="186.0" r="3"/><circle cx="77.7" cy="183.1" r="3"/><circle cx="57.0" cy="174.5" r="3"/><circle cx="39.2" cy="160.8" r="3"/><circle cx="25.5" cy="143.0" r="3"/><circle cx="16.9" cy="122.3" r="3"/><circle cx="14.0" cy="100.0" r="3"/><circle cx="16.9" cy="77.7" r="3"/><circle cx="25.5" cy="57.0" r="3"/><circle cx="39.2" cy="39.2" r="3"/><circle cx="57.0" cy="25.5" r="3"/><circle cx="77.7" cy="16.9" r="3"/><circle cx="100.0" cy="14.0" r="3"/><circle cx="122.3" cy="16.9" r="3"/><circle cx="143.0" cy="25.5" r="3"/><circle cx="160.8" cy="39.2" r="3"/><circle cx="174.5" cy="57.0" r="3"/><circle cx="183.1" cy="77.7" r="3"/></g><circle cx="100" cy="100" r="83" fill="none" stroke="#C9A25A" stroke-width=".5"/></svg>
-   <div class="sombra"></div>
-   <div class="sl on"><img src="fotos/s-renda.webp" alt="Bolo com renda de chocolate, morangos e brigadeiros" width="926" height="892"></div>
-   <div class="sl"><img src="fotos/s-teamo.webp" alt="Bolo branco Te Amo com corações vermelhos" width="870" height="888" loading="lazy"></div>
-   <div class="sl"><img src="fotos/s-coracao.webp" alt="Bolo vermelho com corações" width="916" height="933" loading="lazy"></div>
-   <div class="sl"><img src="fotos/s-teamo-vermelho.webp" alt="Bolo vermelho Te Amo" width="871" height="923" loading="lazy"></div>
-   <div class="sl"><img src="fotos/r-dourado.webp" alt="Bolo dourado com rosas" width="1100" height="1048" loading="lazy"></div>
+   <div class="disco"></div>
+   <svg class="renda" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor"><circle cx="192.0" cy="100.0" r="6.4"/><circle cx="190.9" cy="114.4" r="6.4"/><circle cx="187.5" cy="128.4" r="6.4"/><circle cx="182.0" cy="141.8" r="6.4"/><circle cx="174.4" cy="154.1" r="6.4"/><circle cx="165.1" cy="165.1" r="6.4"/><circle cx="154.1" cy="174.4" r="6.4"/><circle cx="141.8" cy="182.0" r="6.4"/><circle cx="128.4" cy="187.5" r="6.4"/><circle cx="114.4" cy="190.9" r="6.4"/><circle cx="100.0" cy="192.0" r="6.4"/><circle cx="85.6" cy="190.9" r="6.4"/><circle cx="71.6" cy="187.5" r="6.4"/><circle cx="58.2" cy="182.0" r="6.4"/><circle cx="45.9" cy="174.4" r="6.4"/><circle cx="34.9" cy="165.1" r="6.4"/><circle cx="25.6" cy="154.1" r="6.4"/><circle cx="18.0" cy="141.8" r="6.4"/><circle cx="12.5" cy="128.4" r="6.4"/><circle cx="9.1" cy="114.4" r="6.4"/><circle cx="8.0" cy="100.0" r="6.4"/><circle cx="9.1" cy="85.6" r="6.4"/><circle cx="12.5" cy="71.6" r="6.4"/><circle cx="18.0" cy="58.2" r="6.4"/><circle cx="25.6" cy="45.9" r="6.4"/><circle cx="34.9" cy="34.9" r="6.4"/><circle cx="45.9" cy="25.6" r="6.4"/><circle cx="58.2" cy="18.0" r="6.4"/><circle cx="71.6" cy="12.5" r="6.4"/><circle cx="85.6" cy="9.1" r="6.4"/><circle cx="100.0" cy="8.0" r="6.4"/><circle cx="114.4" cy="9.1" r="6.4"/><circle cx="128.4" cy="12.5" r="6.4"/><circle cx="141.8" cy="18.0" r="6.4"/><circle cx="154.1" cy="25.6" r="6.4"/><circle cx="165.1" cy="34.9" r="6.4"/><circle cx="174.4" cy="45.9" r="6.4"/><circle cx="182.0" cy="58.2" r="6.4"/><circle cx="187.5" cy="71.6" r="6.4"/><circle cx="190.9" cy="85.6" r="6.4"/></g><g fill="#FFF3E3"><circle cx="193.5" cy="100.0" r="2.1"/><circle cx="192.3" cy="114.6" r="2.1"/><circle cx="188.9" cy="128.9" r="2.1"/><circle cx="183.3" cy="142.4" r="2.1"/><circle cx="175.6" cy="155.0" r="2.1"/><circle cx="166.1" cy="166.1" r="2.1"/><circle cx="155.0" cy="175.6" r="2.1"/><circle cx="142.4" cy="183.3" r="2.1"/><circle cx="128.9" cy="188.9" r="2.1"/><circle cx="114.6" cy="192.3" r="2.1"/><circle cx="100.0" cy="193.5" r="2.1"/><circle cx="85.4" cy="192.3" r="2.1"/><circle cx="71.1" cy="188.9" r="2.1"/><circle cx="57.6" cy="183.3" r="2.1"/><circle cx="45.0" cy="175.6" r="2.1"/><circle cx="33.9" cy="166.1" r="2.1"/><circle cx="24.4" cy="155.0" r="2.1"/><circle cx="16.7" cy="142.4" r="2.1"/><circle cx="11.1" cy="128.9" r="2.1"/><circle cx="7.7" cy="114.6" r="2.1"/><circle cx="6.5" cy="100.0" r="2.1"/><circle cx="7.7" cy="85.4" r="2.1"/><circle cx="11.1" cy="71.1" r="2.1"/><circle cx="16.7" cy="57.6" r="2.1"/><circle cx="24.4" cy="45.0" r="2.1"/><circle cx="33.9" cy="33.9" r="2.1"/><circle cx="45.0" cy="24.4" r="2.1"/><circle cx="57.6" cy="16.7" r="2.1"/><circle cx="71.1" cy="11.1" r="2.1"/><circle cx="85.4" cy="7.7" r="2.1"/><circle cx="100.0" cy="6.5" r="2.1"/><circle cx="114.6" cy="7.7" r="2.1"/><circle cx="128.9" cy="11.1" r="2.1"/><circle cx="142.4" cy="16.7" r="2.1"/><circle cx="155.0" cy="24.4" r="2.1"/><circle cx="166.1" cy="33.9" r="2.1"/><circle cx="175.6" cy="45.0" r="2.1"/><circle cx="183.3" cy="57.6" r="2.1"/><circle cx="188.9" cy="71.1" r="2.1"/><circle cx="192.3" cy="85.4" r="2.1"/></g><g fill="none" stroke="#FFF3E3" stroke-width=".9" opacity=".8"><circle cx="185.7" cy="106.7" r="3.6"/><circle cx="179.5" cy="132.9" r="3.6"/><circle cx="165.4" cy="155.9" r="3.6"/><circle cx="144.9" cy="173.3" r="3.6"/><circle cx="120.1" cy="183.6" r="3.6"/><circle cx="93.3" cy="185.7" r="3.6"/><circle cx="67.1" cy="179.5" r="3.6"/><circle cx="44.1" cy="165.4" r="3.6"/><circle cx="26.7" cy="144.9" r="3.6"/><circle cx="16.4" cy="120.1" r="3.6"/><circle cx="14.3" cy="93.3" r="3.6"/><circle cx="20.5" cy="67.1" r="3.6"/><circle cx="34.6" cy="44.1" r="3.6"/><circle cx="55.1" cy="26.7" r="3.6"/><circle cx="79.9" cy="16.4" r="3.6"/><circle cx="106.7" cy="14.3" r="3.6"/><circle cx="132.9" cy="20.5" r="3.6"/><circle cx="155.9" cy="34.6" r="3.6"/><circle cx="173.3" cy="55.1" r="3.6"/><circle cx="183.6" cy="79.9" r="3.6"/></g></svg>
+   <div class="sl on" data-cor="#2A140C"><img src="fotos/s-renda.webp" alt="Bolo com renda de chocolate, morangos e brigadeiros" width="926" height="892"></div>
+   <div class="sl" data-cor="#F6B8C1"><img src="fotos/s-teamo.webp" alt="Bolo branco Te Amo com corações vermelhos" width="870" height="888" loading="lazy"></div>
+   <div class="sl" data-cor="#E8A928"><img src="fotos/s-coracao.webp" alt="Bolo vermelho com corações" width="916" height="933" loading="lazy"></div>
+   <div class="sl" data-cor="#45241A"><img src="fotos/s-teamo-vermelho.webp" alt="Bolo vermelho Te Amo" width="871" height="923" loading="lazy"></div>
+   <div class="sl" data-cor="#D62839"><img src="fotos/r-dourado.webp" alt="Bolo dourado com rosas" width="1100" height="1048" loading="lazy"></div>
    <span class="legenda" id="legenda">Renda de chocolate</span>
   </div>
-  <div class="gig contorno" aria-hidden="true">Selma</div>
-  <div class="nota-selo"><b>4,8</b><i>★★★★★</i><small>no Google</small></div>
-  <div class="esq">
-   <span class="eye">Penha · Santa Catarina</span>
-   <h1>Bolos, doces e salgados feitos com <em>fé e capricho</em>.</h1>
-   <a class="btn" href="#pedido">Fazer minha encomenda</a>
+  <div class="titulo frente" aria-hidden="true"><span>feito com</span><span><em>fé</em>&amp; capricho</span></div>
+  <div class="selo" aria-label="Nota 4,8 no Google">
+   <svg viewBox="0 0 124 124" aria-hidden="true"><defs><path id="cir" d="M62 62m-52 0a52 52 0 1 1 104 0a52 52 0 1 1-104 0"/></defs><text font-family="Manrope" font-weight="800" font-size="10.5" letter-spacing="2.6" fill="#2A140C"><textPath href="#cir">45 AVALIAÇÕES NO GOOGLE ✦ FEITO COM FÉ ✦ PENHA SC ✦</textPath></text></svg>
+   <div>4,8<small>★★★★★</small></div>
   </div>
-  <div class="dir" role="group" aria-label="Escolha o destaque">
-   <p>role ou toque: um bolo...</p>
-   <button class="pil" type="button" data-i="0" aria-pressed="true">Renda de chocolate</button>
-   <button class="pil" type="button" data-i="1" aria-pressed="false">Te Amo</button>
-   <button class="pil" type="button" data-i="2" aria-pressed="false">Corações</button>
-   <button class="pil" type="button" data-i="3" aria-pressed="false">Red velvet Te Amo</button>
-   <button class="pil" type="button" data-i="4" aria-pressed="false">Dourado com rosas</button>
+  <div class="esq">
+   <span class="tag vm">Penha · SC</span>
+   <p>Bolos, doces e salgados por encomenda, feitos um a um pela Selma.</p>
+   <a class="btn" href="#pedido">Fazer encomenda</a>
+   <a class="btn zap" href="https://wa.me/5547984648445" target="_blank" rel="noopener" aria-label="WhatsApp" style="display:none" id="zapHero"><svg><use href="#zap"/></svg>WhatsApp</a>
+  </div>
+  <div class="dir" role="group" aria-label="Escolha o bolo em destaque">
+   <p>role ou toque...</p>
+   <button class="pil" type="button" data-i="0" aria-pressed="true" style="--c:#2A140C"><i></i>Renda de chocolate</button>
+   <button class="pil" type="button" data-i="1" aria-pressed="false" style="--c:#F6B8C1"><i></i>Te Amo</button>
+   <button class="pil" type="button" data-i="2" aria-pressed="false" style="--c:#E8A928"><i></i>Corações</button>
+   <button class="pil" type="button" data-i="3" aria-pressed="false" style="--c:#45241A"><i></i>Red velvet Te Amo</button>
+   <button class="pil" type="button" data-i="4" aria-pressed="false" style="--c:#D62839"><i></i>Dourado com rosas</button>
   </div>
  </div>
 </section>
-<svg class="calda" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 70V30c40 0 50 26 80 26s30-36 70-36 40 40 80 40 30-22 70-22 50 30 90 30 30-40 80-40 40 18 70 18 50-30 90-30 40 34 80 34 30-26 70-26 50 22 80 22 40-36 80-36 40 28 80 28 30-20 70-20 50 30 90 30 40-34 80-34 30 22 70 22 50-24 90-24 30 20 60 20v32z"/></svg>
 
 <div class="faixa" aria-hidden="true"><div>
- <span>Bolos com renda de chocolate</span><span>Morangos com chocolate</span><span>Trufas</span><span>Doces para festa</span><span>Salgados</span><span>Feito à mão em Penha</span>
- <span>Bolos com renda de chocolate</span><span>Morangos com chocolate</span><span>Trufas</span><span>Doces para festa</span><span>Salgados</span><span>Feito à mão em Penha</span>
+ <span>bolos com renda de chocolate</span><span>doces para festa</span><span>salgados</span><span>por encomenda</span><span>feito à mão em Penha</span>
+ <span>bolos com renda de chocolate</span><span>doces para festa</span><span>salgados</span><span>por encomenda</span><span>feito à mão em Penha</span>
 </div></div>
 
-<section class="hist" id="historia"><div class="w">
- <div class="retrato surge" id="retrato" style="position:relative"><div class="ph">Selma<small>Bolos · Doces · Salgados</small></div></div>
- <div class="surge">
-  <span class="eye">Nossa história</span>
-  <h2>Um dom, dois filhos <em>e muito amor</em></h2>
-  <blockquote class="aspas">“Com o dom que Deus me deu. Resolvi, depois de ficar sozinha com 2 filhos, iniciar nos bolos, doces e salgados.”</blockquote>
-  <p>Foi assim que a Selma Regina Bittencourt começou: com fé, coragem e as próprias mãos. Hoje cada encomenda que sai da cozinha dela em Penha leva o mesmo cuidado do primeiro bolo.</p>
-  <p>Quem prova costuma lembrar de duas coisas: o sabor e o capricho em cada detalhe, da renda de chocolate ao último salgadinho da bandeja.</p>
-  <div class="ass">Selma</div>
- </div>
-</div></section>
-
 <section class="enc" id="encomendas"><div class="w">
- <div class="tit surge"><span class="eye">Encomendas</span><h2>Pra sua <em>festa</em></h2><p>Aniversário, casamento, chá de bebê ou um mimo para quem você ama. Conte o que precisa e a Selma prepara com carinho.</p></div>
- <div class="cats">
-  <article class="cat surge"><figure><img src="fotos/c1.webp" alt="Bolo decorado com rosas" width="700" height="560" loading="lazy"></figure><div><h3>Bolos decorados</h3><p>Do tamanho e do tema da sua festa, com a renda de chocolate que é o destaque da casa.</p><small>Consulte sabores e valores</small></div></article>
-  <article class="cat surge"><figure><img src="fotos/c2.webp" alt="Bandejas de doces finos" width="700" height="560" loading="lazy"></figure><div><h3>Doces para festa</h3><p>Docinhos e doces finos para a mesa ficar completa.</p><small>Consulte sabores e valores</small></div></article>
-  <article class="cat surge"><figure aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 88C30 70 22 52 28 40c5-10 39-10 44 0 6 12-2 30-22 48z" fill="#B8323F"/><path d="M27 52c8-10 38-10 46 0 2 12-8 26-23 36-15-10-25-24-23-36z" fill="#2A1710"/><path d="M36 60q14-6 28 0" stroke="#E4C98C" stroke-width="2" fill="none"/><path d="M38 34l12 8 12-8M50 42V26" stroke="#3E7B3A" stroke-width="5" fill="none" stroke-linecap="round"/></svg></figure><div><h3>Morangos e trufas</h3><p>Morangos com chocolate e trufas para festas, presentes e lembrancinhas.</p><small>Consulte sabores e valores</small></div></article>
-  <article class="cat surge"><figure aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 22C38 40 26 56 30 72c3 10 37 10 40 0 4-16-8-32-20-50z" fill="#C9874A"/><path d="M34 66q16 8 32 0" stroke="#8A5A2E" stroke-width="2" fill="none"/><g fill="#F0D6A4"><circle cx="44" cy="52" r="1.5"/><circle cx="54" cy="46" r="1.5"/><circle cx="50" cy="60" r="1.5"/><circle cx="58" cy="58" r="1.5"/></g><ellipse cx="72" cy="76" rx="12" ry="9" fill="#B8733C"/></svg></figure><div><h3>Salgados</h3><p>Salgados para aniversários, festas e eventos, na quantidade certa.</p><small>Consulte sabores e valores</small></div></article>
+ <div class="cab surge"><div><span class="tag">Encomendas</span><h2>pra sua <em>festa</em></h2></div><p>Aniversário, casamento, chá de bebê ou um mimo para quem você ama. Conte o que precisa e a Selma prepara com carinho.</p></div>
+ <div class="bento">
+  <article class="bx b1 surge"><img src="fotos/s-renda.webp" alt="Bolo com renda de chocolate" width="926" height="892" loading="lazy"><h3>Bolos decorados</h3><p>Do tamanho e do tema da sua festa, com a renda de chocolate que é o destaque da casa.</p><small>Consulte sabores e valores →</small></article>
+  <article class="bx b2 surge"><img src="fotos/r-doces.webp" alt="Bandeja de doces finos" width="1100" height="1044" loading="lazy"><h3>Doces para festa</h3><p>Docinhos finos para a mesa ficar completa.</p><small>Consulte sabores →</small></article>
+  <article class="bx b3 surge"><span class="grande" aria-hidden="true">doce</span><h3>Morangos e trufas</h3><p>Para festas, presentes e lembrancinhas.</p></article>
+  <article class="bx b4 surge"><span class="grande" aria-hidden="true">+</span><h3>Salgados</h3><p>Na quantidade certa para receber todo mundo.</p></article>
  </div>
 </div></section>
 
-<div class="renda-faixa inv" aria-hidden="true" style="background-color:var(--creme)"></div>
 <section class="vit" id="vitrine">
- <div class="w cab surge">
-  <div><span class="eye">A vitrine</span><h2>Feitos pela <em>Selma</em></h2></div>
-  <div class="setas"><button type="button" class="seta" data-d="-1" aria-label="Anterior">&larr;</button><button type="button" class="seta" data-d="1" aria-label="Próximo">&rarr;</button></div>
- </div>
+ <div class="w cab surge"><div><span class="tag cl">A vitrine</span><h2>feitos pela <em>Selma</em></h2></div><div class="setas"><button type="button" class="seta" data-d="-1" aria-label="Anterior">&larr;</button><button type="button" class="seta" data-d="1" aria-label="Próximo">&rarr;</button></div></div>
  <div class="trilho" id="trilho" tabindex="0" aria-label="Vitrine de bolos e doces"></div>
  <p class="arraste">arraste e escolha o seu</p>
 </section>
 
-<div class="renda-faixa" aria-hidden="true"></div>
+<section class="hist" id="historia"><div class="w">
+ <div class="surge">
+  <span class="tag vm">Nossa história</span>
+  <blockquote class="aspas">“Com o dom que Deus me deu. Resolvi, depois de ficar sozinha com 2 filhos, <mark>iniciar nos bolos, doces e salgados.</mark>”</blockquote>
+  <p>Foi assim que a Selma Regina Bittencourt começou: com fé, coragem e as próprias mãos. Hoje cada encomenda que sai da cozinha dela em Penha leva o mesmo cuidado do primeiro bolo.</p>
+  <p>Quem prova costuma lembrar de duas coisas: o sabor e o capricho em cada detalhe, da renda de chocolate ao último salgadinho da bandeja.</p>
+  <div class="ass">Selma</div>
+ </div>
+ <div class="foto-h surge"><div class="moldura"><img src="fotos/selma.webp" alt="Bolo decorado com flores feito pela Selma" width="900" height="1125" loading="lazy"></div><div class="adesivo">feito à mão,<br>com fé</div></div>
+</div></section>
+
 <section class="passos" id="como"><div class="w">
- <div class="tit surge"><span class="eye">Simples assim</span><h2>Como <em>encomendar</em></h2></div>
- <div class="linha">
-  <div class="passo surge"><i></i><h3>Escolha</h3><p>Veja a vitrine e pense no que combina com a sua festa.</p></div>
-  <div class="passo surge"><i></i><h3>Conte os detalhes</h3><p>Preencha o pedido abaixo com data, quantidade e sabores.</p></div>
-  <div class="passo surge"><i></i><h3>Combine no WhatsApp</h3><p>A Selma responde, confirma valores e acerta tudo com você.</p></div>
-  <div class="passo surge"><i></i><h3>Busque e celebre</h3><p>Retire na Rua da Liberdade, 371, no Centro de Penha.</p></div>
+ <div class="cab surge"><span class="tag">Simples assim</span><h2>como <em>encomendar</em></h2></div>
+ <div class="linha4">
+  <div class="ps surge"><b>01</b><h3>Escolha</h3><p>Veja a vitrine e pense no que combina com a sua festa.</p></div>
+  <div class="ps surge"><b>02</b><h3>Conte os detalhes</h3><p>Preencha o pedido com data, quantidade e sabores.</p></div>
+  <div class="ps surge"><b>03</b><h3>Combine no WhatsApp</h3><p>A Selma responde, confirma valores e acerta tudo.</p></div>
+  <div class="ps surge"><b>04</b><h3>Busque e celebre</h3><p>Retire na Rua da Liberdade, 371, Centro de Penha.</p></div>
  </div>
 </div></section>
 
 <section class="ped" id="pedido"><div class="w">
  <div class="lado surge">
-  <span class="eye">Pedido</span>
-  <h2>Monte sua <em>encomenda</em></h2>
+  <span class="tag cl">Pedido</span>
+  <h2>monte sua <em>encomenda</em></h2>
   <p>Preencha e toque em enviar: a mensagem já chega pronta no WhatsApp da Selma.</p>
-  <ul><li>Atendimento de segunda a sábado, das 8h às 18h</li><li>Peça com antecedência, principalmente para bolos decorados</li><li>Valores e sabores são confirmados direto com a Selma</li></ul>
+  <ul><li>Segunda a sábado, das 8h às 18h</li><li>Peça com antecedência, principalmente bolos decorados</li><li>Valores e sabores confirmados direto com a Selma</li></ul>
  </div>
  <form id="form" class="surge" novalidate>
+  <p class="oi">Oi, Selma!</p>
   <div class="c2">
    <div><label for="nome">Seu nome</label><input id="nome" autocomplete="name" required></div>
    <div><label for="data">Para quando</label><input id="data" type="date" required></div>
@@ -326,9 +335,9 @@ form .btn{width:100%;padding:17px}
   <fieldset><legend>O que você deseja</legend>
    <div class="chips">
     <label><input type="checkbox" name="item" value="Bolo com renda de chocolate"><span>Bolo com renda de chocolate</span></label>
+    <label><input type="checkbox" name="item" value="Bolo decorado"><span>Bolo decorado</span></label>
     <label><input type="checkbox" name="item" value="Morangos com chocolate"><span>Morangos com chocolate</span></label>
     <label><input type="checkbox" name="item" value="Trufas"><span>Trufas</span></label>
-    <label><input type="checkbox" name="item" value="Bolo decorado"><span>Bolo decorado</span></label>
     <label><input type="checkbox" name="item" value="Doces para festa"><span>Doces para festa</span></label>
     <label><input type="checkbox" name="item" value="Salgados"><span>Salgados</span></label>
     <label><input type="checkbox" name="item" value="Bolo de strogonoff de nozes com prestigio"><span>Strogonoff de nozes com prestígio</span></label>
@@ -345,62 +354,54 @@ form .btn{width:100%;padding:17px}
 </div></section>
 
 <section class="aval" id="avaliacoes"><div class="w">
- <div class="cab surge">
-  <div><span class="eye">Quem já provou</span><h2>Palavras <em>doces</em></h2></div>
-  <div class="nota"><b>4,8</b><div><div class="estrelas">★★★★★</div>45 avaliações no Google</div></div>
- </div>
+ <div class="cab surge"><div><span class="tag vm">Quem já provou</span><h2>palavras <em>doces</em></h2></div><div class="placar"><b>4,8</b><div><div class="est">★★★★★</div>45 avaliações no Google</div></div></div>
  <div class="cards">
-  <article class="card surge"><p>Vim passar o aniversário do meu irmão na cidade e, como não conheço ninguém por aqui, encontrei a Selma pelo Google. Fui prontamente atendida, com muito carinho, atenção e profissionalismo... O bolo estava maravilhoso, simplesmente delicioso!</p><footer><b>Eva Vilma</b>Avaliação no Google</footer></article>
-  <article class="card surge"><p>Tudo maravilhoso, os doces, os salgados, a decoração do bolo, a atenção que nos foi dispensada pela Sra. Selma. O ambiente onde são preparados os doces é de extrema limpeza.</p><footer><b>Dinha</b>Avaliação no Google</footer></article>
-  <article class="card surge"><p>A Selma é maravilhosa e seus salgados, doces e bolo além de deliciosos, são muito lindos. Amamos!</p><footer><b>Giselle</b>Avaliação no Google</footer></article>
-  <article class="card surge"><p>Encomendei um bolo de strogonoff de nozes e prestígio, ficou maravilhoso!</p><footer><b>Vânia</b>Avaliação no Google</footer></article>
+  <article class="card surge"><div class="est">★★★★★</div><p>Vim passar o aniversário do meu irmão na cidade e, como não conheço ninguém por aqui, encontrei a Selma pelo Google. Fui prontamente atendida, com muito carinho, atenção e profissionalismo... O bolo estava maravilhoso, simplesmente delicioso!</p><footer><b>Eva Vilma</b>Avaliação no Google</footer></article>
+  <article class="card surge"><div class="est">★★★★★</div><p>Tudo maravilhoso, os doces, os salgados, a decoração do bolo, a atenção que nos foi dispensada pela Sra. Selma. O ambiente onde são preparados os doces é de extrema limpeza.</p><footer><b>Dinha</b>Avaliação no Google</footer></article>
+  <article class="card surge"><div class="est">★★★★★</div><p>A Selma é maravilhosa e seus salgados, doces e bolo além de deliciosos, são muito lindos. Amamos!</p><footer><b>Giselle</b>Avaliação no Google</footer></article>
+  <article class="card surge"><div class="est">★★★★★</div><p>Encomendei um bolo de strogonoff de nozes e prestígio, ficou maravilhoso!</p><footer><b>Vânia</b>Avaliação no Google</footer></article>
  </div>
- <div class="mais"><a class="btn lin" href="https://www.google.com/maps/place/?q=place_id:ChIJX6kr2mLR2JQREYmnoIqh7zc" target="_blank" rel="noopener">Ver todas no Google</a></div>
+ <div class="mais"><a class="btn" href="https://www.google.com/maps/place/?q=place_id:ChIJX6kr2mLR2JQREYmnoIqh7zc" target="_blank" rel="noopener">Ver todas no Google</a></div>
 </div></section>
 
-<section class="vis" id="visita"><div class="w">
- <div class="surge">
-  <span class="eye">Onde estamos</span>
-  <h2>Venha buscar <em>sua encomenda</em></h2>
-  <div class="dados">
-   <div><h3>Endereço</h3><p>Rua da Liberdade, 371, Centro<br>Penha - SC, 88385-000</p></div>
-   <div><h3>Horário</h3><p>Segunda a sábado, 8h às 18h<br>Domingo fechado</p></div>
-   <div><h3>WhatsApp</h3><p><a href="https://wa.me/5547984648445" target="_blank" rel="noopener">(47) 98464-8445</a></p></div>
+<section class="vis" id="visita">
+ <div class="w">
+  <div class="surge">
+   <span class="tag cl">Onde estamos</span>
+   <h2>venha buscar <em>sua encomenda</em></h2>
+   <div class="dados">
+    <div><h3>Endereço</h3><p>Rua da Liberdade, 371, Centro<br>Penha - SC, 88385-000</p></div>
+    <div><h3>Horário</h3><p>Segunda a sábado, 8h às 18h · Domingo fechado</p></div>
+    <div><h3>WhatsApp</h3><p><a href="https://wa.me/5547984648445" target="_blank" rel="noopener">(47) 98464-8445</a></p></div>
+   </div>
+   <div class="acoes"><a class="btn zap" href="https://wa.me/5547984648445" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a><a class="btn cl" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Liberdade+371+Penha+SC&destination_place_id=ChIJX6kr2mLR2JQREYmnoIqh7zc" target="_blank" rel="noopener">Como chegar</a></div>
   </div>
-  <div class="acoes"><a class="btn zap" href="https://wa.me/5547984648445" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a><a class="btn" style="background:var(--cacau);color:var(--creme);border-color:var(--cacau)" href="https://www.google.com/maps/dir/?api=1&destination=Rua+da+Liberdade+371+Penha+SC&destination_place_id=ChIJX6kr2mLR2JQREYmnoIqh7zc" target="_blank" rel="noopener">Como chegar</a></div>
+  <div class="mapa surge"><iframe title="Mapa: Rua da Liberdade, 371, Penha - SC" loading="lazy" src="https://www.google.com/maps?q=Rua+da+Liberdade,+371,+Centro,+Penha+-+SC,+88385-000&output=embed"></iframe></div>
  </div>
- <div class="mapa surge"><iframe title="Mapa: Rua da Liberdade, 371, Penha - SC" loading="lazy" src="https://www.google.com/maps?q=Rua+da+Liberdade,+371,+Centro,+Penha+-+SC,+88385-000&output=embed"></iframe></div>
-</div>
-<footer class="rod"><div class="w">
- <span style="display:flex;align-items:center;gap:12px"><svg class="mono" aria-hidden="true"><use href="#mono"/></svg>Selma Doces e Salgados · Selma Regina Bittencourt · Penha - SC</span>
- <a href="https://www.facebook.com/selmaregina.bittencourt" target="_blank" rel="noopener">Facebook</a>
-</div></footer>
+ <footer class="rod"><div class="w"><span class="assin">Selma</span><span>Selma Doces e Salgados · Selma Regina Bittencourt · Penha - SC</span><a href="https://www.facebook.com/selmaregina.bittencourt" target="_blank" rel="noopener">Facebook</a></div></footer>
 </section>
 
 <a class="flut" id="flut" href="https://wa.me/5547984648445" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg><use href="#zap"/></svg></a>
 
 <script>
-/* ====== FOTOS: para trocar, salve os arquivos em selma/fotos/ e ajuste "src" e "credito" ======
-   hero.webp (quadrada) e selma.webp (retrato) entram sozinhas se existirem. */
+/* FOTOS: arquivos em selma/fotos/. Para trocar, substitua o arquivo ou ajuste "src". */
 var VITRINE=[
- {t:'Renda de chocolate',d:'Renda de chocolate, morangos e brigadeiros.',v:'Bolo com renda de chocolate',src:'fotos/s-renda.webp',c:'#3D2318'},
- {t:'Te Amo',d:'Branquinho, com corações e borboleta.',v:'Bolo decorado',src:'fotos/s-teamo.webp',c:'#E4C98C'},
- {t:'Corações',d:'Vermelho intenso para quem você ama.',v:'Bolo decorado',src:'fotos/s-coracao.webp',c:'#6B3F2A'},
- {t:'Red velvet Te Amo',d:'Vermelho com topo de coração.',v:'Bolo decorado',src:'fotos/s-teamo-vermelho.webp',c:'#B8323F'},
- {t:'Dourado com rosas',d:'Acabamento dourado e flores de açúcar.',v:'Bolo decorado',src:'fotos/r-dourado.webp',c:'#C9A25A',g:1},
- {t:'Doces finos',d:'Bandejas de docinhos para a mesa.',v:'Doces para festa',src:'fotos/r-doces.webp',c:'#E4C98C',g:1}
+ {t:'Renda de chocolate',d:'Renda de chocolate, morangos e brigadeiros.',v:'Bolo com renda de chocolate',src:'fotos/s-renda.webp',c:'#F6B8C1'},
+ {t:'Te Amo',d:'Branquinho, com corações e borboleta.',v:'Bolo decorado',src:'fotos/s-teamo.webp',c:'#D62839',tx:'#fff'},
+ {t:'Corações',d:'Vermelho intenso para quem você ama.',v:'Bolo decorado',src:'fotos/s-coracao.webp',c:'#E8A928'},
+ {t:'Red velvet Te Amo',d:'Vermelho com topo de coração.',v:'Bolo decorado',src:'fotos/s-teamo-vermelho.webp',c:'#FFF3E3'},
+ {t:'Dourado com rosas',d:'Acabamento dourado e flores de açúcar.',v:'Bolo decorado',src:'fotos/r-dourado.webp',c:'#F6B8C1',g:1},
+ {t:'Doces finos',d:'Bandejas de docinhos para a mesa.',v:'Doces para festa',src:'fotos/r-doces.webp',c:'#E8A928',g:1}
 ];
-var ANEL=document.querySelector('.renda-anel').outerHTML;
-
 (function(){
- var tr=document.getElementById('trilho');
- tr.innerHTML=VITRINE.map(function(p){return '<article class="vc"><div class="vimg" style="--d:'+p.c+'"><div class="disco"></div>'+ANEL+'<img src="'+p.src+'" alt="'+p.t+'" loading="lazy" width="1100" height="900"></div><h3>'+p.t+'</h3><p>'+p.d+'</p><button class="quero" type="button" data-v="'+p.v+'">quero esse</button>'+(p.g?'<span class="cred">Foto: Selma Regina, no Google</span>':'')+'</article>'}).join('');
- function opc(id,src,alt){var im=new Image();im.onload=function(){var el=document.getElementById(id);im.alt=alt;el.innerHTML='';el.appendChild(im)};im.src=src}
+ var $=function(id){return document.getElementById(id)};
+ var tr=$('trilho');
+ tr.innerHTML=VITRINE.map(function(p,i){return '<article class="vc" style="--c:'+p.c+(p.tx?';--t:'+p.tx:'')+'"><span class="num">0'+(i+1)+'</span><figure><img src="'+p.src+'" alt="'+p.t+'" loading="lazy" width="900" height="900"></figure><h3>'+p.t+'</h3><p>'+p.d+'</p><button class="quero" type="button" data-v="'+p.v+'">quero esse →</button>'+(p.g?'<span class="cred">Foto: Selma Regina, no Google</span>':'')+'</article>'}).join('');
  /* topo interativo */
- var hero=document.getElementById('hero'),sls=[].slice.call(document.querySelectorAll('.sl')),pils=[].slice.call(document.querySelectorAll('.pil')),leg=document.getElementById('legenda'),palco=document.getElementById('palco'),atual=0;
+ var hero=$('hero'),sls=[].slice.call(document.querySelectorAll('.sl')),pils=[].slice.call(document.querySelectorAll('.pil')),leg=$('legenda'),palco=$('palco'),atual=-1;
  function faixa(){return Math.max(1,hero.offsetHeight-innerHeight)}
- function troca(){var p=Math.min(.999,Math.max(0,scrollY/faixa()));var i=Math.floor(p*sls.length);if(i===atual)return;atual=i;
-  sls.forEach(function(e,k){e.classList.toggle('on',k===i);e.classList.toggle('foi',k<i)});pils.forEach(function(e,k){e.setAttribute('aria-pressed',k===i)});leg.textContent=pils[i].textContent}
+ function mostra(i){if(i===atual)return;atual=i;sls.forEach(function(e,k){e.classList.toggle('on',k===i);e.classList.toggle('foi',k<i)});pils.forEach(function(e,k){e.setAttribute('aria-pressed',k===i)});leg.textContent=pils[i].textContent;palco.style.setProperty('--cor',sls[i].dataset.cor)}
+ function troca(){var p=Math.min(.999,Math.max(0,scrollY/faixa()));mostra(Math.floor(p*sls.length))}
  function vai(i){scrollTo({top:faixa()*((i+.5)/sls.length),behavior:'smooth'})}
  pils.forEach(function(b){b.addEventListener('click',function(){vai(+b.dataset.i)})});
  palco.addEventListener('click',function(){if(scrollY<faixa())vai((atual+1)%sls.length)});
@@ -409,17 +410,17 @@ var ANEL=document.querySelector('.renda-anel').outerHTML;
  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.target.closest('button'))return;ini=e.clientX;sx=tr.scrollLeft;tr.classList.add('arr')});
  addEventListener('pointermove',function(e){if(ini!==null)tr.scrollLeft=sx-(e.clientX-ini)});
  addEventListener('pointerup',function(){if(ini===null)return;ini=null;tr.classList.remove('arr')});
- document.querySelectorAll('.seta').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:+b.dataset.d*(tr.querySelector('.vc').offsetWidth+20),behavior:'smooth'})})});opc('retrato','fotos/selma.webp','Selma Regina Bittencourt');
+ document.querySelectorAll('.seta').forEach(function(b){b.addEventListener('click',function(){tr.scrollBy({left:+b.dataset.d*(tr.querySelector('.vc').offsetWidth+22),behavior:'smooth'})})});
  document.querySelectorAll('.quero').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('input[name=item]').forEach(function(c){if(c.value===b.dataset.v)c.checked=true});
-  document.getElementById('pedido').scrollIntoView({behavior:'smooth'})})});
- var top=document.getElementById('top'),flut=document.getElementById('flut'),form=document.getElementById('form');
- function rola(){troca();top.classList.toggle('s',scrollY>40);var r=form.getBoundingClientRect();flut.classList.toggle('on',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))}
- var tk=false;addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;rola()})}},{passive:true});addEventListener('resize',rola);rola();
+  $('pedido').scrollIntoView({behavior:'smooth'})})});
+ var flut=$('flut'),form=$('form'),tk=false;
+ function rola(){troca();var r=form.getBoundingClientRect();flut.classList.toggle('on',scrollY>faixa()&&!(r.top<innerHeight&&r.bottom>0))}
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(function(){tk=false;rola()})}},{passive:true});addEventListener('resize',rola);rola();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}})},{threshold:.1});
  document.querySelectorAll('.surge').forEach(function(el){io.observe(el)});
- var $=function(id){return document.getElementById(id)},data=$('data'),aviso=$('aviso');
- var hoje=new Date();data.min=new Date(hoje.getTime()-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ var data=$('data'),aviso=$('aviso'),hoje=new Date();
+ data.min=new Date(hoje.getTime()-hoje.getTimezoneOffset()*6e4).toISOString().slice(0,10);
  function dom(v){return new Date(v+'T12:00').getDay()===0}
  data.addEventListener('change',function(){aviso.textContent=data.value&&dom(data.value)?'Aos domingos a Selma não atende. Escolha outro dia, por favor.':''});
  form.addEventListener('submit',function(e){
