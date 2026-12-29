@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Selma Doces e Salgados · Bolos, doces e salgados por encomenda em Penha - SC</title>
 <meta name="description" content="Bolos com renda de chocolate, bolos decorados, doces e salgados por encomenda em Penha - SC. Nota 4,8 no Google. Peça pelo WhatsApp.">
-<meta name="theme-color" content="#FFF3E3">
+<meta name="theme-color" content="#FFF6EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23D62839%22/%3E%3Ctext x=%2251%22 y=%2270%22 text-anchor=%22middle%22 font-family=%22Georgia%22 font-style=%22italic%22 font-size=%2262%22 fill=%22%23FFF3E3%22%3ES%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Manrope:wght@400;500;600;700;800&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
-:root{--choco:#2A140C;--choco2:#45241A;--creme:#FFF3E3;--branco:#FFFBF5;--morango:#D62839;--morango2:#B21E2E;--rosa:#F6B8C1;--ouro:#E8A928;--zap:#1F8A4C;
+:root{--choco:#1E0E08;--choco2:#3B1D12;--creme:#FFF6EA;--branco:#FFFBF5;--morango:#E0263A;--morango2:#B8172A;--rosa:#F6B8C1;--ouro:#E8A928;--zap:#1F8A4C;
  --disp:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;--script:'Pinyon Script',cursive;--sombra:6px 6px 0 var(--choco)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -61,7 +61,7 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 
 /* nav */
 .top{position:fixed;z-index:60;left:0;right:0;top:14px;pointer-events:none}
-.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,251,245,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid var(--choco);border-radius:999px;padding:8px 8px 8px 10px;pointer-events:auto}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(255,251,245,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:2px solid var(--choco);border-radius:999px;padding:8px 8px 8px 10px;pointer-events:auto}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
 .marca i{width:40px;height:40px;border-radius:50%;background:var(--morango);color:var(--creme);display:grid;place-content:center;font:400 30px/1 var(--script);font-style:normal;padding:4px 2px 0 0}
 .marca b{font:800 22px/1 var(--disp);letter-spacing:-.03em}
@@ -118,7 +118,7 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 .faixa{background:var(--morango);color:#fff;border-block:2px solid var(--choco);overflow:hidden;padding:16px 0;transform:rotate(-1.2deg);margin:-14px 0 0;position:relative;z-index:6;width:100%}
 .faixa div{display:flex;width:max-content;animation:corre 30s linear infinite}
 .faixa span{font:800 clamp(26px,3.4vw,44px)/1 var(--disp);letter-spacing:-.03em;white-space:nowrap;padding-right:30px}
-.faixa span::after{content:'✦';margin-left:30px;color:var(--rosa)}
+.faixa span::after{content:'✦';margin-left:30px;color:var(--choco)}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* encomendas bento */
@@ -141,10 +141,10 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 .b1::after,.b2::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none}
 .b1::after{background:linear-gradient(0deg,var(--choco) 18%,transparent 55%)}
 .b2::after{background:linear-gradient(90deg,var(--morango) 40%,transparent 75%)}
-.b3{background:var(--rosa)}
+.b3{background:var(--branco)}
 .b3 .grande{position:absolute;top:18px;left:22px;font:400 64px/1 var(--script);color:var(--morango2)}
-.b4{background:var(--ouro)}
-.b4 .grande{position:absolute;top:14px;right:20px;font:800 64px/1 var(--disp);letter-spacing:-.05em;opacity:.25}
+.b4{background:var(--choco2);color:var(--creme)}
+.b4 .grande{position:absolute;top:14px;right:20px;font:800 64px/1 var(--disp);letter-spacing:-.05em;color:var(--morango)}
 @media (max-width:900px){.enc{padding:90px 0 80px}.bento{grid-template-columns:1fr 1fr;grid-auto-rows:210px;gap:14px}.b1{grid-row:span 2}.b2{grid-column:span 2}.bx{padding:18px;border-radius:22px}.bx h3{font-size:23px}.b3 p,.b4 p{display:none}.b2 h3,.b2 p,.b2 small{max-width:55%}.b2 img{height:92%;bottom:auto;top:4%;right:-10%}.b1 img{width:66%}}
 
 /* vitrine */
@@ -164,7 +164,7 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 .vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .vc:hover img{transform:scale(1.07)}
 .vc h3{font:800 28px/1 var(--disp);letter-spacing:-.03em}
-.vc p{font-size:14px;font-weight:500;margin-top:6px;flex:1;opacity:.85}
+.vc p{font-size:14px;font-weight:600;margin-top:6px;flex:1}
 .quero{margin-top:16px;align-self:flex-start;font:800 13px var(--sans);padding:10px 18px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer;transition:.25s}
 .quero:hover{background:var(--t,var(--choco));color:var(--c)}
 .cred{font-size:10.5px;margin-top:10px;opacity:.7}
@@ -185,11 +185,11 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 /* pedido */
 .ped{background:var(--morango);color:#fff;padding:100px 0 110px}
 .ped .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
-.ped h2 em{color:var(--rosa)}
+.ped h2 em{color:var(--choco)}
 .ped .lado p{font-size:18px;font-weight:500;margin-top:20px;max-width:36ch}
 .ped ul{list-style:none;margin-top:28px;display:grid;gap:10px}
 .ped li{font-weight:600;display:flex;gap:10px;align-items:center}
-.ped li::before{content:'✦';color:var(--rosa)}
+.ped li::before{content:'✦';color:var(--choco)}
 form{background:var(--branco);color:var(--choco);border:2px solid var(--choco);border-radius:28px;box-shadow:10px 10px 0 var(--choco);padding:34px;display:grid;gap:20px}
 form .oi{font:400 40px/1 var(--script);color:var(--morango)}
 .c2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -221,7 +221,7 @@ form .btn{width:100%;padding:17px}
 .est{color:var(--ouro);letter-spacing:3px}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;align-items:start}
 .card{background:var(--branco);border:2px solid var(--choco);border-radius:28px;padding:26px;box-shadow:var(--sombra)}
-.card:nth-child(2){background:var(--rosa)}.card:nth-child(3){background:var(--ouro)}
+.card:nth-child(2){background:var(--choco);color:var(--creme)}.card:nth-child(3){background:var(--morango);color:#fff}.card:nth-child(2) .est{color:var(--ouro)}.card:nth-child(3) .est{color:#fff}
 .card .est{color:var(--morango)}
 .card p{font:600 17px/1.45 var(--sans);margin-top:12px}
 .card footer{margin-top:18px;font-size:13px;font-weight:600}
@@ -265,11 +265,11 @@ form .btn{width:100%;padding:17px}
   <div class="palco" id="palco" title="Toque para ver o próximo">
    <div class="tilt" id="tilt"><div class="disco"></div>
    <svg class="renda" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor"><circle cx="192.0" cy="100.0" r="6.4"/><circle cx="190.9" cy="114.4" r="6.4"/><circle cx="187.5" cy="128.4" r="6.4"/><circle cx="182.0" cy="141.8" r="6.4"/><circle cx="174.4" cy="154.1" r="6.4"/><circle cx="165.1" cy="165.1" r="6.4"/><circle cx="154.1" cy="174.4" r="6.4"/><circle cx="141.8" cy="182.0" r="6.4"/><circle cx="128.4" cy="187.5" r="6.4"/><circle cx="114.4" cy="190.9" r="6.4"/><circle cx="100.0" cy="192.0" r="6.4"/><circle cx="85.6" cy="190.9" r="6.4"/><circle cx="71.6" cy="187.5" r="6.4"/><circle cx="58.2" cy="182.0" r="6.4"/><circle cx="45.9" cy="174.4" r="6.4"/><circle cx="34.9" cy="165.1" r="6.4"/><circle cx="25.6" cy="154.1" r="6.4"/><circle cx="18.0" cy="141.8" r="6.4"/><circle cx="12.5" cy="128.4" r="6.4"/><circle cx="9.1" cy="114.4" r="6.4"/><circle cx="8.0" cy="100.0" r="6.4"/><circle cx="9.1" cy="85.6" r="6.4"/><circle cx="12.5" cy="71.6" r="6.4"/><circle cx="18.0" cy="58.2" r="6.4"/><circle cx="25.6" cy="45.9" r="6.4"/><circle cx="34.9" cy="34.9" r="6.4"/><circle cx="45.9" cy="25.6" r="6.4"/><circle cx="58.2" cy="18.0" r="6.4"/><circle cx="71.6" cy="12.5" r="6.4"/><circle cx="85.6" cy="9.1" r="6.4"/><circle cx="100.0" cy="8.0" r="6.4"/><circle cx="114.4" cy="9.1" r="6.4"/><circle cx="128.4" cy="12.5" r="6.4"/><circle cx="141.8" cy="18.0" r="6.4"/><circle cx="154.1" cy="25.6" r="6.4"/><circle cx="165.1" cy="34.9" r="6.4"/><circle cx="174.4" cy="45.9" r="6.4"/><circle cx="182.0" cy="58.2" r="6.4"/><circle cx="187.5" cy="71.6" r="6.4"/><circle cx="190.9" cy="85.6" r="6.4"/></g><g fill="#FFF3E3"><circle cx="193.5" cy="100.0" r="2.1"/><circle cx="192.3" cy="114.6" r="2.1"/><circle cx="188.9" cy="128.9" r="2.1"/><circle cx="183.3" cy="142.4" r="2.1"/><circle cx="175.6" cy="155.0" r="2.1"/><circle cx="166.1" cy="166.1" r="2.1"/><circle cx="155.0" cy="175.6" r="2.1"/><circle cx="142.4" cy="183.3" r="2.1"/><circle cx="128.9" cy="188.9" r="2.1"/><circle cx="114.6" cy="192.3" r="2.1"/><circle cx="100.0" cy="193.5" r="2.1"/><circle cx="85.4" cy="192.3" r="2.1"/><circle cx="71.1" cy="188.9" r="2.1"/><circle cx="57.6" cy="183.3" r="2.1"/><circle cx="45.0" cy="175.6" r="2.1"/><circle cx="33.9" cy="166.1" r="2.1"/><circle cx="24.4" cy="155.0" r="2.1"/><circle cx="16.7" cy="142.4" r="2.1"/><circle cx="11.1" cy="128.9" r="2.1"/><circle cx="7.7" cy="114.6" r="2.1"/><circle cx="6.5" cy="100.0" r="2.1"/><circle cx="7.7" cy="85.4" r="2.1"/><circle cx="11.1" cy="71.1" r="2.1"/><circle cx="16.7" cy="57.6" r="2.1"/><circle cx="24.4" cy="45.0" r="2.1"/><circle cx="33.9" cy="33.9" r="2.1"/><circle cx="45.0" cy="24.4" r="2.1"/><circle cx="57.6" cy="16.7" r="2.1"/><circle cx="71.1" cy="11.1" r="2.1"/><circle cx="85.4" cy="7.7" r="2.1"/><circle cx="100.0" cy="6.5" r="2.1"/><circle cx="114.6" cy="7.7" r="2.1"/><circle cx="128.9" cy="11.1" r="2.1"/><circle cx="142.4" cy="16.7" r="2.1"/><circle cx="155.0" cy="24.4" r="2.1"/><circle cx="166.1" cy="33.9" r="2.1"/><circle cx="175.6" cy="45.0" r="2.1"/><circle cx="183.3" cy="57.6" r="2.1"/><circle cx="188.9" cy="71.1" r="2.1"/><circle cx="192.3" cy="85.4" r="2.1"/></g><g fill="none" stroke="#FFF3E3" stroke-width=".9" opacity=".8"><circle cx="185.7" cy="106.7" r="3.6"/><circle cx="179.5" cy="132.9" r="3.6"/><circle cx="165.4" cy="155.9" r="3.6"/><circle cx="144.9" cy="173.3" r="3.6"/><circle cx="120.1" cy="183.6" r="3.6"/><circle cx="93.3" cy="185.7" r="3.6"/><circle cx="67.1" cy="179.5" r="3.6"/><circle cx="44.1" cy="165.4" r="3.6"/><circle cx="26.7" cy="144.9" r="3.6"/><circle cx="16.4" cy="120.1" r="3.6"/><circle cx="14.3" cy="93.3" r="3.6"/><circle cx="20.5" cy="67.1" r="3.6"/><circle cx="34.6" cy="44.1" r="3.6"/><circle cx="55.1" cy="26.7" r="3.6"/><circle cx="79.9" cy="16.4" r="3.6"/><circle cx="106.7" cy="14.3" r="3.6"/><circle cx="132.9" cy="20.5" r="3.6"/><circle cx="155.9" cy="34.6" r="3.6"/><circle cx="173.3" cy="55.1" r="3.6"/><circle cx="183.6" cy="79.9" r="3.6"/></g></svg>
-   <div class="sl on" data-cor="#2A140C"><img src="fotos/s-renda.webp" alt="Bolo com renda de chocolate, morangos e brigadeiros" width="926" height="892"></div>
-   <div class="sl" data-cor="#F6B8C1"><img src="fotos/s-teamo.webp" alt="Bolo branco Te Amo com corações vermelhos" width="870" height="888" loading="lazy"></div>
-   <div class="sl" data-cor="#E8A928"><img src="fotos/s-coracao.webp" alt="Bolo vermelho com corações" width="916" height="933" loading="lazy"></div>
-   <div class="sl" data-cor="#45241A"><img src="fotos/s-teamo-vermelho.webp" alt="Bolo vermelho Te Amo" width="871" height="923" loading="lazy"></div>
-   <div class="sl" data-cor="#D62839"><img src="fotos/r-dourado.webp" alt="Bolo dourado com rosas" width="1100" height="1048" loading="lazy"></div>
+   <div class="sl on" data-cor="#E0263A"><img src="fotos/s-renda.webp" alt="Bolo com renda de chocolate, morangos e brigadeiros" width="926" height="892"></div>
+   <div class="sl" data-cor="#1E0E08"><img src="fotos/s-teamo.webp" alt="Bolo branco Te Amo com corações vermelhos" width="870" height="888" loading="lazy"></div>
+   <div class="sl" data-cor="#1E0E08"><img src="fotos/s-coracao.webp" alt="Bolo vermelho com corações" width="916" height="933" loading="lazy"></div>
+   <div class="sl" data-cor="#3B1D12"><img src="fotos/s-teamo-vermelho.webp" alt="Bolo vermelho Te Amo" width="871" height="923" loading="lazy"></div>
+   <div class="sl" data-cor="#E0263A"><img src="fotos/r-dourado.webp" alt="Bolo dourado com rosas" width="1100" height="1048" loading="lazy"></div>
    </div>
    <div class="granulado" aria-hidden="true"><i style="--g:#D62839;--r:30deg;left:-4%;top:28%;--d:0s"></i><i style="--g:#F6B8C1;--r:-40deg;right:-2%;top:18%;--d:-1.5s"></i><i class="b" style="--g:#E8A928;--s:18px;right:4%;bottom:30%;--d:-3s"></i><i style="--g:#FFF3E3;--r:70deg;left:6%;bottom:22%;--d:-2s"></i><i class="b" style="--g:#D62839;--s:12px;left:12%;top:8%;--d:-4s"></i><i style="--g:#2A140C;--r:-15deg;right:14%;top:2%;--d:-.8s"></i><i class="b" style="--g:#F6B8C1;--s:16px;left:-8%;bottom:44%;--d:-2.6s"></i><i style="--g:#E8A928;--r:50deg;right:-8%;bottom:52%;--d:-3.6s"></i></div>
    <span class="legenda" id="legenda">Renda de chocolate</span>
@@ -287,11 +287,11 @@ form .btn{width:100%;padding:17px}
   </div>
   <div class="dir" role="group" aria-label="Escolha o bolo em destaque">
    <p>role ou toque...</p>
-   <button class="pil" type="button" data-i="0" aria-pressed="true" style="--c:#2A140C"><i></i>Renda de chocolate</button>
-   <button class="pil" type="button" data-i="1" aria-pressed="false" style="--c:#F6B8C1"><i></i>Te Amo</button>
-   <button class="pil" type="button" data-i="2" aria-pressed="false" style="--c:#E8A928"><i></i>Corações</button>
-   <button class="pil" type="button" data-i="3" aria-pressed="false" style="--c:#45241A"><i></i>Red velvet Te Amo</button>
-   <button class="pil" type="button" data-i="4" aria-pressed="false" style="--c:#D62839"><i></i>Dourado com rosas</button>
+   <button class="pil" type="button" data-i="0" aria-pressed="true" style="--c:#E0263A"><i></i>Renda de chocolate</button>
+   <button class="pil" type="button" data-i="1" aria-pressed="false" style="--c:#1E0E08"><i></i>Te Amo</button>
+   <button class="pil" type="button" data-i="2" aria-pressed="false" style="--c:#1E0E08"><i></i>Corações</button>
+   <button class="pil" type="button" data-i="3" aria-pressed="false" style="--c:#3B1D12"><i></i>Red velvet Te Amo</button>
+   <button class="pil" type="button" data-i="4" aria-pressed="false" style="--c:#E0263A"><i></i>Dourado com rosas</button>
   </div>
  </div>
 </section>
@@ -399,12 +399,12 @@ form .btn{width:100%;padding:17px}
 <script>
 /* FOTOS: arquivos em selma/fotos/. Para trocar, substitua o arquivo ou ajuste "src". */
 var VITRINE=[
- {t:'Renda de chocolate',d:'Renda de chocolate, morangos e brigadeiros.',v:'Bolo com renda de chocolate',src:'fotos/s-renda.webp',c:'#F6B8C1'},
- {t:'Te Amo',d:'Branquinho, com corações e borboleta.',v:'Bolo decorado',src:'fotos/s-teamo.webp',c:'#D62839',tx:'#fff'},
- {t:'Corações',d:'Vermelho intenso para quem você ama.',v:'Bolo decorado',src:'fotos/s-coracao.webp',c:'#E8A928'},
- {t:'Red velvet Te Amo',d:'Vermelho com topo de coração.',v:'Bolo decorado',src:'fotos/s-teamo-vermelho.webp',c:'#FFF3E3'},
- {t:'Dourado com rosas',d:'Acabamento dourado e flores de açúcar.',v:'Bolo decorado',src:'fotos/r-dourado.webp',c:'#F6B8C1',g:1},
- {t:'Doces finos',d:'Bandejas de docinhos para a mesa.',v:'Doces para festa',src:'fotos/r-doces.webp',c:'#E8A928',g:1}
+ {t:'Renda de chocolate',d:'Renda de chocolate, morangos e brigadeiros.',v:'Bolo com renda de chocolate',src:'fotos/s-renda.webp',c:'#E0263A',tx:'#fff'},
+ {t:'Corações',d:'Vermelho intenso para quem você ama.',v:'Bolo decorado',src:'fotos/s-coracao.webp',c:'#FFF6EA'},
+ {t:'Te Amo',d:'Branquinho, com corações e borboleta.',v:'Bolo decorado',src:'fotos/s-teamo.webp',c:'#E0263A',tx:'#fff'},
+ {t:'Red velvet Te Amo',d:'Vermelho com topo de coração.',v:'Bolo decorado',src:'fotos/s-teamo-vermelho.webp',c:'#FFF6EA'},
+ {t:'Dourado com rosas',d:'Acabamento dourado e flores de açúcar.',v:'Bolo decorado',src:'fotos/r-dourado.webp',c:'#E0263A',tx:'#fff',g:1},
+ {t:'Doces finos',d:'Bandejas de docinhos para a mesa.',v:'Doces para festa',src:'fotos/r-doces.webp',c:'#FFF6EA',g:1}
 ];
 (function(){
  var $=function(id){return document.getElementById(id)};
