@@ -171,22 +171,8 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 .arraste{text-align:center;margin-top:20px;font:400 30px var(--script);color:var(--rosa)}
 @media (max-width:900px){.vit{padding:90px 0}.vc{flex-basis:78vw}.setas{display:none}}
 
-/* história */
-.hist{padding:120px 0}
-.hist .w{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
-.aspas{font:700 clamp(30px,3.6vw,50px)/1.08 var(--disp);letter-spacing:-.035em;margin:22px 0 26px}
-.aspas mark{background:var(--rosa);color:inherit;padding:0 .12em;border-radius:8px}
-.hist p{font-size:17px;font-weight:500;max-width:54ch;margin-top:12px}
-.ass{font:400 48px var(--script);color:var(--morango);margin-top:18px}
-.foto-h{position:relative;padding:0 0 70px 40px}
-.foto-h .principal{aspect-ratio:4/5;border:2px solid var(--choco);border-radius:28px;overflow:hidden;box-shadow:12px 12px 0 var(--morango);transform:rotate(2deg);background:var(--choco)}
-.foto-h .mini{position:absolute;left:0;bottom:0;width:48%;aspect-ratio:1;border:2px solid var(--choco);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--choco);transform:rotate(-6deg);background:var(--choco)}
-.foto-h img{width:100%;height:100%;object-fit:cover}
-.foto-h .adesivo{position:absolute;right:-12px;top:-14px;transform:rotate(8deg);background:var(--ouro);border:2px solid var(--choco);box-shadow:4px 4px 0 var(--choco);border-radius:16px;padding:12px 16px;font:800 18px/1.1 var(--disp);z-index:2}
-@media (max-width:900px){.hist{padding:90px 0}.hist .w{grid-template-columns:1fr;gap:40px}.foto-h{max-width:360px;width:calc(100% - 20px);margin:0 auto;padding:0 0 56px 28px}.foto-h .adesivo{right:-6px;font-size:15px;padding:9px 12px}}
-
 /* passos */
-.passos{padding:0 0 120px}
+.passos{padding:110px 0 120px}
 .passos .cab{margin-bottom:44px}
 .linha4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .ps{background:var(--branco);border:2px solid var(--choco);border-radius:28px;padding:26px 24px 28px;box-shadow:var(--sombra)}
@@ -194,7 +180,7 @@ h2 em{font:400 1.05em/0 var(--script);letter-spacing:0;color:var(--morango);padd
 .ps h3{font:800 24px/1.05 var(--disp);letter-spacing:-.02em;margin-top:16px}
 .ps p{font-size:15px;font-weight:500;margin-top:8px}
 .ps:nth-child(2){transform:translateY(24px)}.ps:nth-child(4){transform:translateY(24px)}
-@media (max-width:900px){.passos{padding:0 0 90px}.linha4{grid-template-columns:1fr 1fr;gap:14px}.ps{padding:20px 18px}.ps b{font-size:56px}.ps h3{font-size:20px}.ps p{font-size:14px}.ps:nth-child(n){transform:none}}
+@media (max-width:900px){.passos{padding:90px 0 90px}.linha4{grid-template-columns:1fr 1fr;gap:14px}.ps{padding:20px 18px}.ps b{font-size:56px}.ps h3{font-size:20px}.ps p{font-size:14px}.ps:nth-child(n){transform:none}}
 
 /* pedido */
 .ped{background:var(--morango);color:#fff;padding:100px 0 110px}
@@ -270,7 +256,7 @@ form .btn{width:100%;padding:17px}
 
 <header class="top"><div class="w">
  <a class="marca" href="#"><i>S</i><span><b>Selma</b><small>Doces e Salgados</small></span></a>
- <nav><a href="#encomendas">Encomendas</a><a href="#vitrine">Vitrine</a><a href="#historia">História</a><a href="#avaliacoes">Avaliações</a><a class="btn" href="#pedido">Encomendar</a></nav>
+ <nav><a href="#encomendas">Encomendas</a><a href="#vitrine">Vitrine</a><a href="#avaliacoes">Avaliações</a><a class="btn" href="#pedido">Encomendar</a></nav>
 </div></header>
 
 <section class="hero" id="hero">
@@ -333,17 +319,6 @@ form .btn{width:100%;padding:17px}
 </section>
 
 <span class="borda baixo" style="--bc:#2A140C" aria-hidden="true"></span>
-<section class="hist" id="historia"><div class="w">
- <div class="surge">
-  <span class="tag vm">Nossa história</span>
-  <blockquote class="aspas">“Com o dom que Deus me deu. Resolvi, depois de ficar sozinha com 2 filhos, <mark>iniciar nos bolos, doces e salgados.</mark>”</blockquote>
-  <p>Foi assim que a Selma Regina Bittencourt começou: com fé, coragem e as próprias mãos. Hoje cada encomenda que sai da cozinha dela em Penha leva o mesmo cuidado do primeiro bolo.</p>
-  <p>Quem prova costuma lembrar de duas coisas: o sabor e o capricho em cada detalhe, da renda de chocolate ao último salgadinho da bandeja.</p>
-  <div class="ass">Selma</div>
- </div>
- <div class="foto-h surge"><div class="principal"><img src="fotos/mesa.webp" alt="Mesa de festa com bolo e doces preparada pela Selma" width="720" height="900" loading="lazy"></div><div class="mini"><img src="fotos/selma.webp" alt="Bolo decorado com rosas" width="900" height="1125" loading="lazy"></div><div class="adesivo">feito à mão,<br>com fé</div></div>
-</div></section>
-
 <section class="passos" id="como"><div class="w">
  <div class="cab surge"><span class="tag">Simples assim</span><h2>como <em>encomendar</em></h2></div>
  <div class="linha4">
